@@ -37,6 +37,7 @@ const quizElements = {
     resultAccuracy: document.getElementById("quiz-result-accuracy"),
     resultNote: document.getElementById("quiz-result-note"),
     reviewList: document.getElementById("quiz-review-list"),
+    reviewBtn: document.getElementById("quiz-review-btn"),
     retryBtn: document.getElementById("quiz-retry-btn"),
     topBtn: document.getElementById("quiz-top-btn")
 };
@@ -110,6 +111,9 @@ function bindQuizEvents() {
         showQuizScreen("setup");
     });
     quizElements.nextBtn.addEventListener("click", goToNextQuizQuestion);
+    quizElements.reviewBtn.addEventListener("click", () => {
+        startQuizReviewSession(quizResults.filter(item => !item.isCorrect).map(item => item.id));
+    });
     quizElements.retryBtn.addEventListener("click", () => {
         if (!lastQuizSettings) {
             showQuizScreen("setup");
@@ -501,34 +505,27 @@ function renderQuizResults() {
         : `間違えた ${missedItems.length} 問を見直して、カテゴリの見分け方を固めましょう。`;
 
     quizElements.reviewList.innerHTML = "";
-    if (missedItems.length === 0) {
+    quizElements.reviewBtn.hidden = !incorrectCount;
+    quizElements.reviewBtn.textContent = `復習する（${incorrectCount}問）`;
+    quizElements.topBtn.className = incorrectCount ? "secondary-btn" : "primary-btn";
+    const memo = document.getElementById("quiz-memo");
+    memo.open = false;
+    memo.hidden = !incorrectCount;
+    missedItems.forEach((item) => {
         const card = document.createElement("div");
-        card.className = "review-card is-clean";
+        card.className = "review-card";
         card.innerHTML = `
             <div class="review-header">
-                <h3>復習候補はありません</h3>
-                <span class="review-priority">全問正解</span>
+                <h3>${escapeHtml(item.category)}</h3>
+                <span class="review-priority">${escapeHtml(item.section)}</span>
             </div>
-            <p>選んだ問題はすべて正解です。</p>
+            <p class="review-diff">${escapeHtml(item.question)}</p>
+            <p><strong>正解:</strong> ${escapeHtml(`${item.correctIndex + 1}. ${item.options[item.correctIndex]}`)}</p>
+            <p><strong>あなたの選択:</strong> ${escapeHtml(`${item.selectedIndex + 1}. ${item.options[item.selectedIndex]}`)}</p>
+            <p>${escapeHtml(item.explanation)}</p>
         `;
         quizElements.reviewList.appendChild(card);
-    } else {
-        missedItems.forEach((item) => {
-            const card = document.createElement("div");
-            card.className = "review-card";
-            card.innerHTML = `
-                <div class="review-header">
-                    <h3>${escapeHtml(item.category)}</h3>
-                    <span class="review-priority">${escapeHtml(item.section)}</span>
-                </div>
-                <p class="review-diff">${escapeHtml(item.question)}</p>
-                <p><strong>正解:</strong> ${escapeHtml(`${item.correctIndex + 1}. ${item.options[item.correctIndex]}`)}</p>
-                <p><strong>あなたの選択:</strong> ${escapeHtml(`${item.selectedIndex + 1}. ${item.options[item.selectedIndex]}`)}</p>
-                <p>${escapeHtml(item.explanation)}</p>
-            `;
-            quizElements.reviewList.appendChild(card);
-        });
-    }
+    });
 
     showQuizScreen("result");
 }

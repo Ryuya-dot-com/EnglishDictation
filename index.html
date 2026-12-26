@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <a href="#main" class="skip-link">本文へ移動</a>
@@ -194,15 +194,15 @@
                 <span id="mistake-count">解答中</span>
             </div>
 
-            <div class="focus-panel guidance">
-                <span class="feedback-label">聞くポイント</span>
+            <details id="listening-tip" class="focus-panel guidance" open>
+                <summary>聞くポイント</summary>
                 <p id="focus-summary" class="focus-summary"></p>
-            </div>
+            </details>
 
             <div class="question-area">
                 <p id="ja-text" class="ja-text">日本語の訳がここに表示されます</p>
                 <p id="en-display" class="en-text"></p>
-                <p id="en-hint" class="en-hint"></p>
+                <p id="en-hint" class="en-hint" aria-live="polite"></p>
                 <p id="live-feedback" class="live-feedback" aria-live="polite">聞こえたまま入力してください。</p>
             </div>
 
@@ -212,18 +212,18 @@
                     <button id="hint-btn" aria-describedby="hint-note" class="icon-btn">ヒントを表示</button>
                 </div>
                 <div id="input-area">
-                    <label class="visually-hidden" for="type-input">英語入力欄</label>
-                    <textarea id="type-input" lang="en" rows="2" placeholder="聞き取った英語を入力"
+                    <label for="type-input" class="help" id="input-label">解答（一致すると自動採点）</label>
+                    <textarea id="type-input" lang="en" rows="2" placeholder="英語で入力"
                         aria-describedby="en-display rules-box" autocomplete="off" autocapitalize="off"
                         autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
                 </div>
                 <div class="response-row">
-                    <button id="submit-btn" class="primary-btn" type="button">入力を採点</button>
-                    <button id="answer-btn" class="ghost-btn">答えを確認</button>
+                    <button id="submit-btn" class="primary-btn" type="button" disabled>解答を提出</button>
+                    <button id="answer-btn" class="ghost-btn" type="button">正解を見る</button>
                 </div>
                 <div id="rules-box" class="rules-box">
-                    <p>一致すると自動採点します。途中でも「入力を採点」か Enter で提出できます。大文字・小文字と句読点は問いません。</p>
-                    <p id="hint-note">ヒントを使って正解しても、最終正答率に含まれます。</p>
+                    <p>途中で採点するには「解答を提出」か Enter を押します。大文字・小文字、全角・半角、句読点の違いは問いません。</p>
+                    <p id="hint-note">ヒントを使った正答は最終正答率に含めます。正解を表示した問題は正答数に含めません。</p>
                 </div>
             </div>
 
@@ -318,6 +318,10 @@
                     <span id="independent-count" class="help"></span>
                 </div>
             </div>
+            <div class="result-actions">
+                <button id="retry-missed-btn" class="primary-btn hidden" type="button" aria-haspopup="dialog">復習する</button>
+                <button id="retry-btn" class="secondary-btn" type="button">次の練習へ</button>
+            </div>
             <p id="progress-note" class="progress-note"></p>
             <div id="score-breakdown" class="score-breakdown"></div>
             <div class="result-stats" id="activity-stats">
@@ -347,25 +351,18 @@
                 </div>
             </div>
 
-            <div class="panel result-section">
-                <h2>カテゴリ別の記録</h2>
+            <details class="panel result-section">
+                <summary><h2>カテゴリ別の記録</h2></summary>
                 <ul id="weakness-list" class="weakness-list"></ul>
-            </div>
-
-            <div class="panel result-section">
-                <h2>復習の内訳</h2>
+            </details>
+            <details class="panel result-section">
+                <summary><h2>復習の内訳</h2></summary>
                 <ul id="pattern-list" class="weakness-list"></ul>
-            </div>
-
-            <div class="panel result-section">
-                <h2>復習メモ</h2>
+            </details>
+            <details class="panel result-section" id="review-memo">
+                <summary><h2>復習メモ</h2></summary>
                 <div id="review-list" class="review-list"></div>
-            </div>
-
-            <div class="result-actions">
-                <button id="retry-missed-btn" class="secondary-btn hidden">復習だけ再挑戦</button>
-                <button id="retry-btn" class="primary-btn">ホームに戻る</button>
-            </div>
+            </details>
         </div>
     </main>
     <div class="next-action">
@@ -377,7 +374,27 @@
         <a href="https://github.com/Ryuya-dot-com/EnglishDictation/issues">不具合の報告（GitHub・公開）</a>
     </footer>
 
+    <dialog id="reveal-dialog" aria-labelledby="reveal-title" aria-describedby="reveal-note">
+        <h2 id="reveal-title">正解を表示しますか？</h2>
+        <p id="reveal-note"></p>
+        <div class="dialog-actions">
+            <button id="reveal-cancel" type="button" class="primary-btn" autofocus>問題に戻る</button>
+            <button id="reveal-confirm" type="button" class="ghost-btn">正解を見る</button>
+        </div>
+    </dialog>
+    <dialog id="review-dialog" aria-labelledby="review-title" aria-describedby="review-options review-note">
+        <h2 id="review-title">復習する問題</h2>
+        <p id="review-options"></p>
+        <p id="legacy-note" class="help" hidden>形式と速度の記録がない問題は0.75倍速で再生します。書き取りは穴埋めから始められます。</p>
+        <p id="review-note" class="help">開始すると音声が流れます。</p>
+        <div class="dialog-actions">
+            <button id="review-start" type="button" class="primary-btn">同じ形式で復習</button>
+            <button id="review-full" type="button" class="secondary-btn">全文に挑戦</button>
+            <button id="review-spoken" type="button" class="secondary-btn">シャドーイングを復習</button>
+            <button id="review-cancel" type="button" class="ghost-btn">キャンセル</button>
+        </div>
+    </dialog>
     <script src="progress.js?v=6"></script>
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
 </body>
 </html>

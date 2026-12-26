@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文法の1問チェック | English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
     <a href="#main" class="skip-link">本文へ移動</a>
@@ -180,18 +180,16 @@
                 </div>
             </div>
 
-            <p id="quiz-result-note" class="progress-note"></p>
-
-            <div class="panel result-section">
-                <h2>復習したい問題</h2>
-                <div id="quiz-review-list" class="review-list"></div>
-            </div>
-
             <div class="result-actions">
-                <a href="index.html" class="secondary-btn resource-link">ホームに戻る</a>
-                <button id="quiz-retry-btn" class="secondary-btn" type="button">同じ条件でもう一度</button>
-                <button id="quiz-top-btn" class="primary-btn" type="button">設定に戻る</button>
+                <button id="quiz-review-btn" class="primary-btn" type="button">復習する</button>
+                <button id="quiz-top-btn" class="secondary-btn" type="button">次の練習へ</button>
+                <button id="quiz-retry-btn" class="ghost-btn" type="button">同じ条件でもう一度</button>
             </div>
+            <p id="quiz-result-note" class="progress-note"></p>
+            <details class="panel result-section" id="quiz-memo">
+                <summary><h2>復習メモ</h2></summary>
+                <div id="quiz-review-list" class="review-list"></div>
+            </details>
         </div>
     </main>
     <div class="next-action"><button id="quiz-next-btn" class="primary-btn" type="button">次の問題へ</button></div>
@@ -201,6 +199,6 @@
     </footer>
 
     <script src="progress.js?v=6"></script>
-    <script src="grammar-quiz.js?v=6"></script>
+    <script src="grammar-quiz.js?v=7"></script>
 </body>
 </html>

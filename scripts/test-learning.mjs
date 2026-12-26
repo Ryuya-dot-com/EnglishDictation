@@ -10,6 +10,7 @@ function page(html, script, storage = new Map()) {
     const element = () => ({
         classList: { add() {}, remove() {}, toggle() {} },
         addEventListener(type, fn) { this[type] = fn; },
+        showModal() { this.open = true; }, close() { this.open = false; },
         appendChild() {}, focus() { this.focused = true; }, scrollIntoView() {}, querySelectorAll() { return []; },
         setAttribute(key, value) { this[key] = value; }
     });
@@ -47,6 +48,8 @@ nodes["setting-mode"].elements.mode.value = "practice";
 nodes["setting-mode"].change();
 assert.equal(nodes["setting-type"].disabled, false);
 for (const [i, q] of data.entries()) {
+    const fullWidth = q.en.replace(/[a-z0-9]/gi, c => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+    assert.ok(run(`answersMatch(${JSON.stringify(fullWidth + "。")}, data[${i}].en)`));
     const parts = run(`buildShadowingChunks(data[${i}])`);
     assert.equal(parts.map(x => x.text).join(" "), q.en);
     assert.ok(run(`LISTENING_CUES[data[${i}].category]`));
@@ -66,6 +69,11 @@ assert.equal(pcm.byteLength, 4844);
 for (let i = 44; i < pcm.byteLength; i += 2) assert.ok(pcm.getInt16(i, true) >= 0);
 assert.equal(pcm.getInt16(2044, true), 16384);
 
+assert.equal(run("answersMatch('Ｔｈｅｒｅ。', 'there')"), true);
+assert.equal(run("answersMatch('Ｉｆ', 'if')"), true);
+assert.equal(run("answersMatch('ｋｎｅｗ', 'knew')"), true);
+assert.equal(run("answersMatch('　「ｙｅｔ？」　', 'yet.')"), true);
+assert.equal(run("answersMatch('いｆ', 'if')"), false);
 assert.equal(run("answersMatch('I don’t.', 'i dont')"), true);
 assert.equal(run("classifyAttempt({audioPlays:0,hintsUsed:0}, 'correct', 'a', 'a')"), "unplayed");
 assert.equal(run("classifyAttempt({audioPlays:1,hintsUsed:0}, 'revealed', '', 'a')"), "reference");
@@ -75,6 +83,11 @@ for (const [i, outcome] of ["first", "replay", "hint", "reference", "incorrect"]
     await new Promise(resolve => setImmediate(resolve));
     if (i === 1) { await run("playAudio()"); await run("playAudio()"); }
     for (let h = 0; h < (i === 2 ? 1 : i === 3 ? 3 : 0); h++) nodes["hint-btn"].click();
+    if (outcome === "reference") {
+        assert.equal(nodes["reveal-dialog"].open, true);
+        assert.equal(run("currentQuestionState.hintsUsed"), 2);
+        nodes["reveal-confirm"].click();
+    }
     const field = nodes["type-input"];
     field.value = "typo";
     field.input({ target: field });
@@ -120,6 +133,17 @@ assert.equal(trial.run("playQueue.length"), 3);
 assert.equal(trial.run("settings.type"), "blank");
 assert.equal(trial.run("settings.speed"), 0.75);
 const queue = trial.run("playQueue.map(q => q.id).join()");
+const field = trial.nodes["type-input"];
+assert.equal(trial.nodes["submit-btn"].disabled, true);
+field.value = "　。！？";
+field.input({ target: field });
+assert.equal(trial.nodes["submit-btn"].disabled, true);
+field.keydown({ key: "Enter", preventDefault() {} });
+trial.nodes["submit-btn"].click();
+trial.nodes["answer-btn"].click();
+assert.equal(trial.nodes["reveal-dialog"].open, true);
+trial.nodes["reveal-cancel"].click();
+assert.equal(trial.run("results.length"), 0);
 trial.nodes["hint-btn"].click();
 trial.nodes["type-input"].value = "draft";
 trial.run("window.pagehide()");
@@ -135,7 +159,9 @@ assert.equal(draft.nodes["type-input"].value, "draft");
 assert.equal(draft.nodes["en-hint"].textContent, trial.nodes["en-hint"].textContent);
 assert.equal(draft.run("currentQuestionState.audioPlays"), 1);
 draft.nodes["type-input"].value = draft.run("playQueue[0].blankWord");
-draft.nodes["submit-btn"].click();
+draft.nodes["type-input"].input({isComposing: true});
+assert.equal(draft.run("results.length"), 0);
+draft.nodes["type-input"].compositionend({});
 const graded = resume();
 assert.equal(graded.run("results[0].outcome"), "hint");
 graded.nodes["next-btn"].click();
@@ -147,6 +173,34 @@ const denied = listening();
 denied.run("window.localStorage = null");
 assert.equal(denied.run("lessonProgress.offer()"), false);
 assert.equal(denied.nodes["save-notice"].hidden, false);
+
+const practice = listening();
+practice.nodes["trial-btn"].click();
+for (let i = 0; i < 3; i++) {
+    await new Promise(resolve => setImmediate(resolve));
+    practice.nodes["answer-btn"].click();
+    practice.nodes["reveal-confirm"].click();
+    practice.nodes["next-btn"].click();
+}
+assert.equal(practice.run("mistakeBank.every(e => e.type === 'blank' && e.speed === 0.75)"), true);
+practice.nodes["retry-missed-btn"].click();
+assert.equal(practice.nodes["review-dialog"].open, true);
+assert.match(practice.nodes["review-options"].textContent, /穴埋め（0.75倍速）　3問/);
+practice.nodes["review-full"].onclick();
+assert.equal(practice.run("settings.type"), "sentence");
+assert.equal(practice.run("settings.speed"), 0.75);
+practice.run("offerReview(getQuickReviewEntries('today-3').map(e => ({ ...e, question: questionLookup.get(e.questionId) })), settings)");
+practice.nodes["review-start"].onclick();
+assert.equal(practice.run("settings.type"), "blank");
+assert.equal(practice.run("settings.speed"), 0.75);
+practice.run(`beginReview([
+    { question: allQuestions[0], type: "sentence", speed: 1 },
+    { question: allQuestions[1], type: "blank", speed: 0.75 }
+], settings)`);
+assert.equal(practice.run("getTargetText(playQueue[0])"), data[0].en);
+assert.equal(practice.run("getTargetText(playQueue[1])"), data[1].blankWord);
+assert.equal(practice.run("formatFor(playQueue[1]).speed"), 0.75);
+assert.equal(practice.run("reviewFormat({question: allQuestions[0]}).type"), "blank");
 
 const quiz = page("grammar-quiz.html", "grammar-quiz.js");
 quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); quizItemLookup = new Map(allQuizItems.map(q => [q.id, q])); bindQuizEvents()`);
@@ -173,4 +227,13 @@ for (const category of categories) {
     assert.equal(quiz.nodes["quiz-result-heading"].focused, true);
 }
 assert.equal(quiz.run("quizProgress.offer()"), false);
+start();
+quiz.run("submitQuizAnswer((quizQueue[0].correctIndex + 1) % 4); goToNextQuizQuestion()");
+assert.equal(quiz.nodes["quiz-review-btn"].hidden, false);
+const missed = quiz.run("quizQueue[0].id");
+quiz.nodes["quiz-review-btn"].click();
+assert.equal(quiz.run("quizQueue.length"), 1);
+assert.equal(quiz.run("quizQueue[0].id"), missed);
+quiz.run("submitQuizAnswer(quizQueue[0].correctIndex); goToNextQuizQuestion()");
+assert.equal(quiz.nodes["quiz-review-btn"].hidden, true);
 console.log(`Passed resume, scoring, learning flows and all ${categories.length} grammar categories.`);

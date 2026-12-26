@@ -179,15 +179,24 @@ const elements = {
     settingTranslation: document.getElementById("setting-translation")
 };
 
+function formatFor(question) {
+    return settings.review?.[question.id] ?? settings;
+}
+
 const modeNames = { practice: "練習", test: "集中", shadowing: "シャドーイング" };
 const lessonProgress = createProgress("listening", validLesson, data => {
     const stage = data.answers.length > data.index ? "振り返り" : "解答中";
-    const type = data.settings.mode === "shadowing" ? "" : data.settings.type === "blank" ? "・穴埋め" : "・全文";
+    const current = data.settings.review?.[data.ids[data.index]] ?? data.settings;
+    const type = data.settings.mode === "shadowing" ? "" : current.type === "blank" ? "・穴埋め" : "・全文";
     return `${modeNames[data.settings.mode]}${type}　${data.index + 1} / ${data.ids.length}問目（${stage}）`;
 }, data => {
     settings = data.settings;
     startSession(data.ids.map(id => questionLookup.get(id)), data);
 });
+
+function validFormat(item) {
+    return item && ["sentence", "blank"].includes(item.type) && [0.75, 0.9, 1].includes(item.speed);
+}
 
 function validLesson(data) {
     const s = data.settings;
@@ -195,9 +204,9 @@ function validLesson(data) {
         && [a.audioPlays, a.hintsUsed, a.chunkPlays, a.scriptReveals].every(n => Number.isInteger(n) && n >= 0)
         && Array.isArray(a.chunkPlayCounts) && a.chunkPlayCounts.every(n => Number.isInteger(n) && n >= 0)
         && [null, "ready", "again"].includes(a.spokenConfidence);
-    return s && Object.hasOwn(modeNames, s.mode) && ["sentence", "blank"].includes(s.type)
-        && [0.75, 0.9, 1].includes(s.speed)
-        && Array.isArray(data.ids) && data.ids.every(id => questionLookup.has(id))
+    return s && Object.hasOwn(modeNames, s.mode) && validFormat(s)
+        && Array.isArray(data.ids) && data.ids.every(id => questionLookup.has(id)
+            && (!s.review || validFormat(s.review[id])))
         && Number.isInteger(data.index) && data.index >= 0 && data.index < data.ids.length
         && Array.isArray(data.answers) && [data.index, data.index + 1].includes(data.answers.length)
         && data.answers.every(a => validState(a) && ["correct", "submitted", "revealed", "shadowing"].includes(a.status))
@@ -246,27 +255,39 @@ function fitAnswer() {
     field.style.height = (field.scrollHeight + border) + "px";
 }
 
-// Keep the replay button, answer and submit action together above an on-screen keyboard.
+// Prefer the prompt and input together if the keyboard leaves too little space for all actions.
 function revealAnswerControls() {
     if (document.activeElement !== elements.typeInput) return;
     const viewport = window.visualViewport;
     const top = viewport?.offsetTop || 0;
     const height = viewport?.height || window.innerHeight;
-    const replay = elements.audioBtn.getBoundingClientRect();
+    const prompt = elements.enDisplay.getBoundingClientRect();
+    const field = elements.typeInput.getBoundingClientRect();
     const submit = elements.submitBtn.getBoundingClientRect();
-    const hint = elements.enHint.getBoundingClientRect();
-    const start = hint.height && submit.bottom - hint.top <= height ? hint.top : replay.top;
-    if (submit.bottom - start > height) {
-        elements.typeInput.scrollIntoView({ block: "nearest" });
-    } else if (start < top || submit.bottom > top + height) {
-        window.scrollBy(0, start - top - (height - (submit.bottom - start)) / 2);
+    let start = prompt.top;
+    let end = submit.bottom;
+    if (end - start > height) end = field.bottom;
+    if (end - start > height) start = elements.audioBtn.getBoundingClientRect().top;
+    if (end - start > height) start = field.top;
+    if (end - start <= height && (start < top || end > top + height)) {
+        window.scrollBy(0, (start + end - height) / 2 - top);
     }
 }
+
 window.addEventListener("resize", fitAnswer);
 window.visualViewport?.addEventListener("resize", revealAnswerControls);
 elements.typeInput.addEventListener("focus", () => {
-    if (window.matchMedia("(pointer: coarse)").matches) requestAnimationFrame(revealAnswerControls);
+    if (window.matchMedia("(pointer: coarse)").matches) {
+        document.getElementById("listening-tip").open = false;
+        requestAnimationFrame(revealAnswerControls);
+    }
 });
+// A replay tap can keep an existing keyboard open, but must never summon it.
+for (const control of [elements.audioBtn, elements.hintBtn]) {
+    control.addEventListener("pointerdown", event => {
+        if (document.activeElement === elements.typeInput) event.preventDefault();
+    });
+}
 
 function trialSettings() {
     return { mode: "practice", type: "blank", count: 3, category: "all", difficulty: "easy",
@@ -371,27 +392,39 @@ elements.startBtn.addEventListener("click", () => {
 });
 
 elements.audioBtn.addEventListener("click", () => {
-    if (!currentQuestionState) {
-        return;
-    }
-    playAudio();
-    if (settings.mode !== "shadowing") {
-        elements.typeInput.focus({ preventScroll: true });
-    }
+    if (currentQuestionState) playAudio();
+});
+
+const revealDialog = document.getElementById("reveal-dialog");
+
+function confirmReveal(practice) {
+    revealDialog.practice = practice;
+    document.getElementById("reveal-note").textContent = practice
+        ? "正解を見ながら入力を続けられます。この問題は正答数に含まれません。"
+        : "この問題の解答を終了します。正解を見ると、正答数には含まれません。";
+    document.getElementById("reveal-confirm").textContent = practice ? "正解を見て練習" : "正解を見る";
+    revealDialog.showModal();
+}
+
+document.getElementById("reveal-cancel").addEventListener("click", () => revealDialog.close());
+document.getElementById("reveal-confirm").addEventListener("click", () => {
+    revealDialog.close();
+    if (revealDialog.practice) useHint();
+    else finalizeQuestion("revealed");
 });
 
 elements.hintBtn.addEventListener("click", () => {
-    if (!currentQuestionState || currentQuestionState.finalized) {
-        return;
-    }
+    if (!currentQuestionState || currentQuestionState.finalized) return;
+    if (settings.mode !== "shadowing" && currentQuestionState.hintsUsed === 2) confirmReveal(true);
+    else useHint();
+});
 
-    const shadowing = settings.mode === "shadowing";
-    const level = ++currentQuestionState.hintsUsed;
-    displayHint(level, shadowing);
+function useHint() {
+    displayHint(++currentQuestionState.hintsUsed, settings.mode === "shadowing");
     updateQuestionStats();
     saveLesson();
-    if (!shadowing) elements.typeInput.focus({ preventScroll: true });
-});
+    revealAnswerControls();
+}
 
 function displayHint(level, shadowing) {
     currentQuestionState.hintVisible = true;
@@ -401,10 +434,13 @@ function displayHint(level, shadowing) {
         elements.liveFeedback.textContent = "フレーズを表示しました。";
     } else {
         elements.hintBtn.disabled = level >= 3;
-        if (level >= 2) elements.hintBtn.textContent = "解答を見て練習";
+        if (level >= 2) elements.hintBtn.textContent = "正解を見て練習";
+        if (level >= 3) {
+            elements.answerBtn.textContent = "練習を終える";
+            elements.answerBtn.setAttribute("aria-haspopup", "false");
+        }
         elements.liveFeedback.textContent = level >= 3
-            ? "ここからは解答を見ながらの練習です。"
-            : "このあと正解すると、最終正答率に含まれます。";
+            ? "正解を見ながらの練習です。" : "";
     }
 }
 
@@ -418,7 +454,8 @@ elements.answerBtn.addEventListener("click", () => {
         return;
     }
 
-    finalizeQuestion("revealed");
+    if (currentQuestionState.hintsUsed >= 3) finalizeQuestion("revealed");
+    else confirmReveal(false);
 });
 
 elements.feedbackAudioBtn.addEventListener("click", () => {
@@ -496,14 +533,9 @@ elements.retryBtn.addEventListener("click", () => {
 });
 
 elements.retryMissedBtn.addEventListener("click", () => {
-    const retryQueue = results
-        .filter((result) => result.needsReview)
-        .sort((left, right) => right.reviewPriority - left.reviewPriority)
-        .map((result) => result.question);
-    if (retryQueue.length === 0) {
-        return;
-    }
-    startSession(retryQueue);
+    const missed = results.filter(result => result.needsReview)
+        .sort((a, b) => b.reviewPriority - a.reviewPriority);
+    offerReview(missed, settings);
 });
 
 function returnToHome() {
@@ -522,26 +554,32 @@ function returnToHome() {
     renderStudyDashboard();
 }
 
-elements.submitBtn.addEventListener("click", () => finalizeQuestion("submitted"));
+function submitAnswer() {
+    if (normalizeForProgress(elements.typeInput.value)) finalizeQuestion("submitted");
+}
 
-elements.typeInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+elements.submitBtn.addEventListener("click", submitAnswer);
+elements.typeInput.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
         event.preventDefault();
-        finalizeQuestion("submitted");
+        submitAnswer();
     }
 });
 
-elements.typeInput.addEventListener("input", (event) => {
+function handleAnswerInput(event) {
     if (!currentQuestionState || currentQuestionState.finalized) return;
+    const input = elements.typeInput.value;
     fitAnswer();
     revealAnswerControls();
     clearTimeout(draftTimer);
     draftTimer = setTimeout(saveLesson, 200);
-    if (event.isComposing) return;
-    if (answersMatch(event.target.value, getTargetText(currentQuestionState.question))) {
+    elements.submitBtn.disabled = event.isComposing || !normalizeForProgress(input);
+    if (!event.isComposing && answersMatch(input, getTargetText(currentQuestionState.question))) {
         finalizeQuestion("correct");
     }
-});
+}
+elements.typeInput.addEventListener("input", handleAnswerInput);
+elements.typeInput.addEventListener("compositionend", handleAnswerInput);
 
 function prepareQuestions(rawQuestions) {
     const issues = [];
@@ -858,7 +896,7 @@ function renderQuickReviewActions(bankStats) {
     const actions = [
         {
             action: "today-3",
-            title: "今日の3問",
+            title: bankStats.counts.today3 ? `今日の${bankStats.counts.today3}問` : "今日の復習",
             subtitle: bankStats.counts.today3 > 0 ? `${bankStats.counts.today3}問だけ集中復習` : "復習候補がありません",
             count: bankStats.counts.today3
         },
@@ -912,6 +950,7 @@ function renderQuickReviewActions(bankStats) {
                 type="button"
                 class="quick-action-btn"
                 data-review-action="${item.action}"
+                aria-haspopup="${item.action === "grammar-quiz" ? "false" : "dialog"}"
                 ${item.count === 0 ? "disabled" : ""}
             >
                 <strong>${escapeHtml(item.title)}</strong>
@@ -927,31 +966,78 @@ function startQuickReviewSession(action) {
         return;
     }
 
-    const entries = getQuickReviewEntries(action);
-    if (entries.length === 0) {
-        alert("この復習条件に合う問題はありません。");
-        return;
-    }
-
-    applyQuickReviewDefaults(entries);
-    const queue = entries
-        .map((entry) => questionLookup.get(entry.questionId))
-        .filter(Boolean);
-
-    if (queue.length === 0) {
-        alert("復習バンクの問題が見つかりませんでした。");
-        return;
-    }
-
-    startSession(queue);
+    const entries = getQuickReviewEntries(action).map(entry => ({
+        ...entry, question: questionLookup.get(entry.questionId)
+    })).filter(entry => entry.question);
+    offerReview(entries, readSettings());
 }
 
-function applyQuickReviewDefaults(entries) {
-    const shadowingCount = entries.filter((entry) => isShadowingEntry(entry)).length;
-    elements.settingMode.elements.mode.value = shadowingCount === entries.length ? "shadowing" : "practice";
-    elements.settingType.value = "sentence";
-    syncModeDependentControls();
-    settings = readSettings();
+const reviewDialog = document.getElementById("review-dialog");
+const reviewStart = document.getElementById("review-start");
+const reviewFull = document.getElementById("review-full");
+const reviewSpoken = document.getElementById("review-spoken");
+
+function offerReview(entries, defaults) {
+    if (!entries.length) return;
+    const writing = entries.filter(entry => !isShadowingEntry(entry));
+    const spoken = entries.filter(isShadowingEntry);
+    const counts = new Map();
+    let hasBlanks = false;
+    const legacy = entries.some(entry => !validFormat(entry));
+    for (const entry of entries) {
+        const { type, speed } = reviewFormat(entry);
+        const label = isShadowingEntry(entry) ? "シャドーイング" : type === "blank" ? "穴埋め" : "全文";
+        const key = `${label}（${speed}倍速）`;
+        counts.set(key, (counts.get(key) || 0) + 1);
+        if (type === "blank") hasBlanks = true;
+    }
+    document.getElementById("review-title").textContent = `復習する問題（${entries.length}問）`;
+    document.getElementById("review-options").textContent = [...counts]
+        .map(([label, count]) => `${label}　${count}問`).join("\n");
+    document.getElementById("legacy-note").hidden = !legacy;
+    reviewDialog.setAttribute("aria-describedby", legacy ? "review-options legacy-note review-note" : "review-options review-note");
+    reviewStart.hidden = !writing.length;
+    reviewStart.textContent = legacy ? "表示した形式で復習" : "同じ形式で復習";
+    reviewFull.hidden = !hasBlanks;
+    reviewFull.textContent = writing.length && spoken.length ? `全文に挑戦（${writing.length}問）` : "全文に挑戦";
+    reviewSpoken.hidden = !spoken.length;
+    reviewSpoken.className = writing.length ? "secondary-btn" : "primary-btn";
+    reviewSpoken.textContent = `シャドーイングを復習（${spoken.length}問）`;
+    if (writing.length && spoken.length) {
+        reviewStart.textContent = `書き取りを復習（${writing.length}問）`;
+    }
+    reviewStart.onclick = () => beginReview(writing, defaults);
+    reviewFull.onclick = () => beginReview(writing, defaults, true);
+    reviewSpoken.onclick = () => beginReview(spoken, defaults);
+    reviewDialog.showModal();
+}
+
+document.getElementById("review-cancel").addEventListener("click", () => reviewDialog.close());
+
+function reviewFormat(entry) {
+    // Older review records had neither format nor speed.
+    const fallback = !isShadowingEntry(entry) && entry.question.canUseBlank ? "blank" : "sentence";
+    return validFormat(entry) ? { type: entry.type, speed: entry.speed } : { type: fallback, speed: 0.75 };
+}
+
+function beginReview(entries, defaults, full = false) {
+    reviewDialog.close();
+    if (!entries.length) return;
+    const review = {};
+    for (const entry of entries) {
+        const format = reviewFormat(entry);
+        if (full) format.type = "sentence";
+        review[entry.question.id] = format;
+    }
+    const mode = isShadowingEntry(entries[0]) ? "shadowing"
+        : entries.every(entry => entry.mode === "test") ? "test" : "practice";
+    const first = review[entries[0].question.id];
+    const mixed = Object.values(review).some(f => f.type !== first.type || f.speed !== first.speed);
+    settings = {
+        ...defaults, ...first, count: entries.length, mode,
+        review: mixed ? review : undefined
+    };
+    startSession(entries.map(entry => entry.question));
 }
 
 function getQuickReviewEntries(action) {
@@ -987,7 +1073,7 @@ function getSortedMistakeBankEntries() {
 }
 
 function comparableSession(item, latest) {
-    return Boolean(item.outcomes && latest.outcomes && item.sessionMode === latest.sessionMode &&
+    return Boolean(item.outcomes && latest.outcomes && !item.mixed && !latest.mixed && item.sessionMode === latest.sessionMode &&
         ["type", "translation", "difficulty", "speed", "category", "guidance"].every(
             (key) => item.settings[key] === latest.settings[key]
         ));
@@ -998,7 +1084,7 @@ function buildDashboardSummary(latest, recentCount, averageAccuracy, patterns) {
     if (latest.sessionMode === "shadowing") {
         return `前回の自己評価　「音読できた」${latest.totalReady} / ${latest.total}問`;
     }
-    const recent = recentCount > 1 ? ` 同じ設定でのヒントなし正答率は直近${recentCount}回の平均で${averageAccuracy}%です。` : "";
+    const recent = !latest.mixed && recentCount > 1 ? ` 同じ設定でのヒントなし正答率は直近${recentCount}回の平均で${averageAccuracy}%です。` : "";
     const notice = patterns.length ? ` 復習項目　${patterns.map((item) => getPatternLabel(item.pattern)).join("、")}` : "";
     const final = latest.finalAccuracy == null ? "" : `最終正答率 ${latest.finalAccuracy}%　`;
     return `前回　${final}ヒントなし正答率 ${latest.accuracy}%（${latest.correct} / ${latest.total}問）。${recent}${notice}`;
@@ -1057,6 +1143,7 @@ function loadQuestion(saved = null) {
     stopModelAudio();
     const question = playQueue[currentIndex];
     const isShadowing = settings.mode === "shadowing";
+    const blank = !isShadowing && formatFor(question).type === "blank";
     const metaHidden = settings.mode === "test";
     const shadowingChunks = isShadowing ? buildShadowingChunks(question) : [];
 
@@ -1084,6 +1171,7 @@ function loadQuestion(saved = null) {
         if (state.finalized) state.resultIndex = currentIndex;
     }
 
+    document.getElementById("listening-tip").open = !window.matchMedia("(max-width: 37.5em)").matches;
     elements.progressText.textContent = `問題 ${currentIndex + 1} / ${playQueue.length}`;
     const progress = document.getElementById("progress");
     progress.max = playQueue.length;
@@ -1093,11 +1181,11 @@ function loadQuestion(saved = null) {
     elements.focusSummary.textContent = LISTENING_CUES[question.category] || "";
     elements.focusSummary.parentElement.classList.toggle("hidden", metaHidden || !elements.focusSummary.textContent);
     elements.jaText.textContent = question.ja;
-    elements.enDisplay.lang = settings.type === "blank" && !isShadowing ? "en" : "ja";
+    elements.enDisplay.lang = blank ? "en" : "ja";
     elements.jaText.classList.toggle("hidden", settings.translation === "hide" || isShadowing);
     elements.enDisplay.textContent = isShadowing
         ? "音声を聞いて、声に出してみてください。"
-        : settings.type === "blank"
+        : blank
             ? maskBlankWord(question)
             : metaHidden ? "聞こえた英文を入力してください。" : `${question.wordCount}語の英文を入力してください。`;
     elements.enHint.textContent = "";
@@ -1106,19 +1194,22 @@ function loadQuestion(saved = null) {
         ? "英文を表示すると、元の音声をフレーズごとに再生できます。" : "";
 
     elements.typeInput.value = saved?.userAnswer ?? "";
-    elements.typeInput.placeholder = settings.type === "blank" ? "空欄の1語を入力" : "聞き取った英文を入力";
+    elements.typeInput.rows = blank ? 1 : 2;
+    document.getElementById("input-label").textContent = blank
+        ? "空欄の1語を入力（一致すると自動採点）" : "全文を入力（一致すると自動採点）";
     elements.typeInput.disabled = false;
     elements.inputArea.classList.toggle("hidden", isShadowing);
     elements.rulesBox.classList.toggle("hidden", isShadowing);
     elements.hintBtn.setAttribute("aria-describedby", isShadowing ? "shadowing-summary" : "hint-note");
     elements.submitBtn.classList.toggle("hidden", isShadowing);
-    elements.submitBtn.disabled = false;
+    elements.submitBtn.disabled = !normalizeForProgress(elements.typeInput.value);
     elements.audioBtn.disabled = false;
     elements.hintBtn.disabled = false;
     elements.answerBtn.disabled = false;
     elements.audioBtn.textContent = isShadowing || (saved && !saved.audioPlays) ? "音声を聞く" : "もう一度聞く";
     elements.hintBtn.textContent = isShadowing ? "キーフレーズ" : "ヒントを表示";
-    elements.answerBtn.textContent = isShadowing ? "スクリプト表示" : "答えを確認";
+    elements.answerBtn.textContent = isShadowing ? "スクリプト表示" : "正解を見る";
+    elements.answerBtn.setAttribute("aria-haspopup", isShadowing ? "false" : "dialog");
     elements.shadowingPanel.classList.toggle("hidden", !isShadowing);
     elements.shadowingChunkPractice.classList.add("hidden");
     elements.shadowingChunkButtons.innerHTML = "";
@@ -1220,7 +1311,7 @@ async function playAudio(options = {}) {
         } else {
             audio.src = src;
         }
-        audio.playbackRate = settings.speed;
+        audio.playbackRate = formatFor(state.question).speed;
         await audio.play();
         if (audio !== currentAudioElement || state !== currentQuestionState) return;
     } catch {
@@ -1295,7 +1386,7 @@ function updateQuestionStats() {
 }
 
 function getTargetText(question) {
-    return settings.type === "blank" ? question.blankWord : question.en;
+    return formatFor(question).type === "blank" ? question.blankWord : question.en;
 }
 
 function revealShadowingScript() {
@@ -1641,7 +1732,7 @@ function renderShadowingChunkButtons(container, chunks, counts, activeChunkIndex
 }
 
 function answersMatch(input, target) {
-    return normalizeForProgress(input).trim() === normalizeForProgress(target).trim();
+    return normalizeForProgress(input) === normalizeForProgress(target);
 }
 
 function classifyAttempt(state, status, input, target) {
@@ -1678,7 +1769,8 @@ function makeResult(question, state, status, userAnswer, elapsedMs) {
     const result = {
         question,
         mode: settings.mode,
-        type: settings.type,
+        type: formatFor(question).type,
+        speed: formatFor(question).speed,
         status,
         outcome,
         isCorrect,
@@ -1911,8 +2003,12 @@ function showResult() {
     renderPatternList();
     renderReviewList();
 
-    const hasReviewQueue = results.some((result) => result.needsReview);
-    elements.retryMissedBtn.classList.toggle("hidden", !hasReviewQueue);
+    const reviewCount = results.filter(result => result.needsReview).length;
+    elements.retryMissedBtn.classList.toggle("hidden", !reviewCount);
+    elements.retryMissedBtn.textContent = `復習する（${reviewCount}問）`;
+    elements.retryBtn.className = reviewCount ? "secondary-btn" : "primary-btn";
+    document.getElementById("review-memo").hidden = !reviewCount;
+    screens.result.querySelectorAll("details").forEach(panel => panel.open = false);
 
     updateMistakeBankFromResults(results);
     studyHistory = [sessionSummary, ...studyHistory].slice(0, MAX_HISTORY_ITEMS);
@@ -2041,7 +2137,8 @@ function buildSessionSummary() {
         totalRecordings: results.reduce((sum, result) => sum + Number(result.recordingTakes || 0), 0),
         totalSelfPlaybacks: results.reduce((sum, result) => sum + Number(result.selfPlaybackCount || 0), 0),
         totalShadowingAgain: results.filter((result) => result.spokenConfidence === "again").length,
-        settings: { ...settings },
+        mixed: Boolean(settings.review),
+        settings: { ...settings, review: undefined },
         categoryStats: calculateCategoryStats(results),
         patternStats: calculatePatternStats(results)
     };
@@ -2065,6 +2162,8 @@ function updateMistakeBankFromResults(sessionResults) {
         bankMap.set(result.question.id, {
             questionId: result.question.id,
             mode: result.mode,
+            type: result.type,
+            speed: result.speed,
             category: result.question.category,
             difficulty: result.question.difficulty,
             primaryError: result.analysis.primaryError,
@@ -2133,7 +2232,7 @@ function buildTokenDiffData(correctText, userText) {
 }
 
 function tokenizeForDiff(text) {
-    const normalized = normalizeForProgress(text).trim();
+    const normalized = normalizeForProgress(text);
     return normalized ? normalized.split(/\s+/).filter(Boolean) : [];
 }
 
@@ -2344,7 +2443,7 @@ function getHintText(question, level) {
         return currentQuestionState.shadowingChunks[level - 1]?.text || "";
     }
     if (level >= 3) return `解答　${getTargetText(question)}`;
-    if (settings.type === "blank") {
+    if (formatFor(question).type === "blank") {
         const word = question.blankWord;
         const n = Math.min(word.length - 1, 3);
         return level === 1 ? `最初の文字は ${word[0]} です。`
@@ -2393,11 +2492,11 @@ function escapeRegExp(value) {
 }
 
 function normalizeForProgress(text) {
-    return text
+    return text.normalize("NFKC")
         .toLowerCase()
-        .replace(/[.,!?;:"'’‘]/g, "")
+        .replace(/[.,!?;:"'’‘“”、。「」『』【】()\[\]…]/g, "")
         .replace(/\s+/g, " ")
-        .replace(/^\s+/, "");
+        .trim();
 }
 
 function deriveDifficulty(text) {
