@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <div class="container">
@@ -36,7 +36,18 @@
                             <option value="10" selected>10問</option>
                             <option value="20">20問</option>
                             <option value="50">50問</option>
+                            <option value="custom">自由入力</option>
                         </select>
+                        <input
+                            type="number"
+                            id="setting-custom-count"
+                            class="custom-count-input hidden"
+                            min="1"
+                            step="1"
+                            value="10"
+                            aria-label="自由入力の問題数"
+                        >
+                        <p class="setting-help">条件に合う問題数を超える場合は、自動で上限に合わせます。</p>
                     </div>
                     <div class="setting-item">
                         <label for="setting-category">カテゴリ</label>
@@ -62,22 +73,29 @@
                         </select>
                     </div>
                     <div class="setting-item">
-                        <label for="setting-translation">日本語ヒント</label>
+                        <label for="setting-translation">日本語訳</label>
                         <select id="setting-translation">
                             <option value="show" selected>表示する</option>
+                            <option value="hide">表示しない</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="setting-guidance">学習のアドバイス</label>
+                        <select id="setting-guidance">
+                            <option value="show">表示する</option>
                             <option value="hide">表示しない</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="settings-note">
-                    <p>採点ルール: 大文字・小文字と句読点は自動で無視します。</p>
-                    <p>シャドーイングモードでは、音声だけで聞く -> キーフレーズ -> スクリプト重ね読み -> フレーズ反復 -> 自分の音読を録音して聞き返す -> 音読自己評価の順で進みます。</p>
+                    <p id="mode-guide"></p>
+                    <p>学習履歴はこのブラウザに保存されます。録音はこの端末で聞き返すためのもので、送信されません。</p>
                 </div>
 
                 <div id="study-dashboard" class="study-dashboard hidden">
                     <div class="dashboard-header">
-                        <h2>Study Dashboard</h2>
+                        <h2>これまでの記録</h2>
                         <p id="history-summary" class="dashboard-summary"></p>
                     </div>
                     <div class="dashboard-grid">
@@ -95,21 +113,30 @@
 
                 <div class="study-tools">
                     <div class="dashboard-header">
-                        <h2>Grammar Tools</h2>
-                        <p class="dashboard-summary">文法の解説とは別に、カテゴリ別の 4 択チェックをブラウザ上で解けます。</p>
+                        <h2>文法の復習</h2>
+                        <p class="dashboard-summary">例文と解説を読んだり、カテゴリごとに4択問題を解いたりできます。</p>
                     </div>
                     <div class="resource-links">
+                        <a href="markdown-viewer.html?file=docs/grammar-review.md" class="ghost-btn resource-link">文法解説を読む</a>
                         <a href="grammar-quiz.html" class="secondary-btn resource-link">文法の1問チェックを開く</a>
-                        <a href="markdown-viewer.html?file=docs/grammar-review-quiz.md" class="ghost-btn resource-link">問題Markdownを見る</a>
+                        <a href="markdown-viewer.html?file=docs/grammar-review-quiz.md" class="ghost-btn resource-link">問題と解答の一覧</a>
                     </div>
                 </div>
 
                 <p id="setup-status" class="setup-status" aria-live="polite"></p>
-                <button id="start-btn" class="primary-btn">学習をスタート</button>
+                <button id="start-btn" class="primary-btn" disabled>学習をスタート</button>
             </div>
+            <footer class="resource-links site-info">
+                <a href="https://github.com/Ryuya-dot-com/EnglishDictation/commits/main/">更新履歴</a>
+                <a href="https://github.com/Ryuya-dot-com/EnglishDictation/issues">不具合の報告（GitHub・公開）</a>
+            </footer>
         </div>
 
         <div id="play-screen" class="screen">
+            <div class="quiz-top-nav session-top-nav">
+                <button id="home-btn" class="ghost-btn quiz-back-btn" type="button">ホームに戻る</button>
+            </div>
+
             <div class="header-info">
                 <span id="progress-text">問題: 1 / 10</span>
                 <div class="header-badges">
@@ -121,13 +148,12 @@
             <div class="session-stats">
                 <span id="audio-count">再生: 0回</span>
                 <span id="hint-count">ヒント: 0回</span>
-                <span id="mistake-count">ミス: 0回</span>
+                <span id="mistake-count">解答中</span>
             </div>
 
-            <div class="focus-panel">
-                <span class="feedback-label">Before Listening</span>
+            <div class="focus-panel guidance">
+                <span class="feedback-label">聞くポイント</span>
                 <p id="focus-summary" class="focus-summary"></p>
-                <p id="focus-plan" class="focus-plan"></p>
             </div>
 
             <div class="question-area">
@@ -157,14 +183,15 @@
             <div class="controls">
                 <button id="audio-btn" class="icon-btn">音声をもう一度聞く</button>
                 <button id="hint-btn" class="icon-btn">ヒントを表示</button>
+                <button id="submit-btn" class="secondary-btn" type="button">入力を採点</button>
                 <button id="answer-btn" class="ghost-btn">答えを確認</button>
             </div>
 
             <div id="shadowing-panel" class="shadowing-panel hidden">
-                <span class="feedback-label">Shadowing Practice</span>
+                <span class="feedback-label">シャドーイング</span>
                 <p id="shadowing-summary" class="feedback-summary"></p>
                 <div id="shadowing-chunk-practice" class="chunk-practice hidden">
-                    <span class="feedback-label">Phrase Repeat</span>
+                    <span class="feedback-label">フレーズ反復</span>
                     <p id="shadowing-chunk-summary" class="feedback-summary"></p>
                     <div id="shadowing-chunk-buttons" class="chunk-buttons"></div>
                 </div>
@@ -175,7 +202,15 @@
                 <h2 id="question-feedback-title">振り返り</h2>
                 <p id="question-feedback-summary" class="feedback-summary"></p>
 
-                <div class="feedback-columns">
+                <div id="answer-replay-panel" class="answer-replay-panel hidden">
+                    <div class="answer-replay-copy">
+                        <span id="answer-replay-label" class="feedback-label">Replay Answer</span>
+                        <p id="answer-replay-text" class="answer-replay-text"></p>
+                    </div>
+                    <button id="feedback-audio-btn" class="secondary-btn answer-replay-btn" type="button">この正解を聞く</button>
+                </div>
+
+                <div id="feedback-columns" class="feedback-columns">
                     <div class="feedback-block">
                         <span id="feedback-correct-label" class="feedback-label">正解</span>
                         <p id="feedback-correct-text"></p>
@@ -198,23 +233,22 @@
                         <div id="feedback-user-diff" class="diff-tokens"></div>
                     </div>
                 </div>
-                <p id="feedback-tip-text" class="feedback-tip"></p>
-                <p id="feedback-next-step" class="feedback-next-step"></p>
+                <p id="feedback-tip-text" class="feedback-tip guidance"></p>
+                <p id="feedback-next-step" class="feedback-next-step guidance"></p>
                 <div class="after-listening-panel">
-                    <span class="feedback-label">After Listening</span>
+                    <span class="feedback-label">音読の自己評価</span>
                     <p id="after-listening-summary" class="feedback-summary"></p>
                     <div class="after-actions">
-                        <button id="feedback-audio-btn" class="secondary-btn" type="button">正解を見ながらもう一度聞く</button>
                         <button id="shadowing-good-btn" class="after-btn" type="button">音読できた</button>
-                        <button id="shadowing-again-btn" class="after-btn" type="button">まだ不安</button>
+                        <button id="shadowing-again-btn" class="after-btn" type="button">もう一度練習</button>
                     </div>
                     <div id="feedback-chunk-practice" class="chunk-practice hidden">
-                        <span class="feedback-label">Phrase Repeat</span>
+                        <span class="feedback-label">フレーズ反復</span>
                         <p id="feedback-chunk-summary" class="feedback-summary"></p>
                         <div id="feedback-chunk-buttons" class="chunk-buttons"></div>
                     </div>
                     <div id="shadowing-recording-panel" class="recording-panel hidden">
-                        <span class="feedback-label">Speak & Compare</span>
+                        <span class="feedback-label">録音と聞き返し</span>
                         <p id="shadowing-recording-summary" class="feedback-summary"></p>
                         <div class="recording-actions">
                             <button id="shadowing-record-btn" class="secondary-btn" type="button">音読を録音</button>
@@ -227,7 +261,7 @@
         </div>
 
         <div id="result-screen" class="screen">
-            <h2>Session Review</h2>
+            <h2>今回の記録</h2>
 
             <div class="result-stats">
                 <div class="stat-card">
@@ -235,11 +269,11 @@
                     <strong id="res-total">0</strong>
                 </div>
                 <div class="stat-card">
-                    <span id="res-correct-label" class="stat-label">正答</span>
+                    <span id="res-correct-label" class="stat-label">ヒントなし正答</span>
                     <strong id="res-correct">0</strong>
                 </div>
                 <div class="stat-card">
-                    <span id="res-miss-label" class="stat-label">ミス</span>
+                    <span id="res-miss-label" class="stat-label">不一致</span>
                     <strong id="res-miss">0</strong>
                 </div>
                 <div class="stat-card">
@@ -247,24 +281,25 @@
                     <strong id="res-audio">0</strong>
                 </div>
                 <div class="stat-card">
-                    <span id="res-accuracy-label" class="stat-label">正答率</span>
+                    <span id="res-accuracy-label" class="stat-label">ヒントなし正答率</span>
                     <strong id="res-accuracy">0%</strong>
                 </div>
                 <div class="stat-card">
-                    <span id="res-shadowing-label" class="stat-label">要再音読</span>
+                    <span id="res-shadowing-label" class="stat-label">再音読を選択</span>
                     <strong id="res-shadowing">0</strong>
                 </div>
             </div>
 
+            <div id="score-breakdown" class="score-breakdown"></div>
             <p id="progress-note" class="progress-note"></p>
 
             <div class="result-section">
-                <h3>今回の弱点</h3>
+                <h3>カテゴリ別の記録</h3>
                 <ul id="weakness-list" class="weakness-list"></ul>
             </div>
 
             <div class="result-section">
-                <h3>今回のつまずき傾向</h3>
+                <h3>復習の内訳</h3>
                 <ul id="pattern-list" class="weakness-list"></ul>
             </div>
 
@@ -275,11 +310,11 @@
 
             <div class="result-actions">
                 <button id="retry-missed-btn" class="secondary-btn hidden">復習だけ再挑戦</button>
-                <button id="retry-btn" class="primary-btn">トップに戻る</button>
+                <button id="retry-btn" class="primary-btn">ホームに戻る</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>

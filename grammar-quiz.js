@@ -4,10 +4,14 @@ const quizScreens = {
     result: document.getElementById("quiz-result-screen")
 };
 
+const MISTAKE_BANK_KEY = "english-dictation-mistake-bank-v1";
+const GRAMMAR_QUIZ_SOURCE = "grammar-quiz";
+
 const quizElements = {
     sectionSelect: document.getElementById("quiz-section"),
     categorySelect: document.getElementById("quiz-category"),
     countSelect: document.getElementById("quiz-count"),
+    customCountInput: document.getElementById("quiz-custom-count"),
     orderSelect: document.getElementById("quiz-order"),
     setupStatus: document.getElementById("quiz-setup-status"),
     startBtn: document.getElementById("quiz-start-btn"),
@@ -38,6 +42,7 @@ const quizElements = {
 };
 
 let allQuizItems = [];
+let quizItemLookup = new Map();
 let quizQueue = [];
 let quizResults = [];
 let currentQuizIndex = 0;
@@ -50,21 +55,23 @@ async function initGrammarQuiz() {
     bindQuizEvents();
 
     try {
-        const response = await fetch("docs/grammar-review-quiz.md");
+        const response = await fetch("docs/grammar-review-quiz.md?v=3");
         if (!response.ok) {
             throw new Error("quiz markdown not loaded");
         }
 
         const markdown = await response.text();
         allQuizItems = parseQuizMarkdown(markdown);
+        quizItemLookup = new Map(allQuizItems.map((item) => [item.id, item]));
         populateSectionOptions();
         populateCategoryOptions();
         updateQuizSetupStatus();
         quizElements.startBtn.disabled = allQuizItems.length === 0;
+        maybeStartStoredQuizReview();
     } catch (error) {
         console.error(error);
         quizElements.startBtn.disabled = true;
-        quizElements.setupStatus.textContent = "問題データの読み込みに失敗しました。ローカルサーバー経由で開いてください。";
+        quizElements.setupStatus.textContent = "問題を読み込めませんでした。通信を確認し、ページを再読み込みしてください。";
     }
 }
 
@@ -75,8 +82,9 @@ function bindQuizEvents() {
     });
     quizElements.categorySelect.addEventListener("change", updateQuizSetupStatus);
     quizElements.countSelect.addEventListener("change", updateQuizSetupStatus);
+    quizElements.customCountInput.addEventListener("input", updateQuizSetupStatus);
     quizElements.orderSelect.addEventListener("change", updateQuizSetupStatus);
-    quizElements.startBtn.addEventListener("click", startQuizSession);
+    quizElements.startBtn.addEventListener("click", () => startQuizSession());
     quizElements.backToSetupBtn.addEventListener("click", () => showQuizScreen("setup"));
     quizElements.nextBtn.addEventListener("click", goToNextQuizQuestion);
     quizElements.retryBtn.addEventListener("click", () => {
@@ -153,7 +161,10 @@ function parseQuizMarkdown(markdown) {
         items.push(currentItem);
     }
 
-    return items;
+    return items.map((item, index) => ({
+        ...item,
+        id: makeQuizItemId(item, index)
+    }));
 }
 
 function isCompleteQuizItem(item) {
@@ -172,6 +183,15 @@ function stripInlineMarkdown(text) {
         .replace(/`([^`]+)`/g, "$1")
         .replace(/\*\*([^*]+)\*\*/g, "$1")
         .trim();
+}
+
+function makeQuizItemId(item) {
+    const sourceText = [item.section, item.category, item.question].join("|");
+    let hash = 0;
+    for (let i = 0; i < sourceText.length; i += 1) {
+        hash = ((hash << 5) - hash + sourceText.charCodeAt(i)) | 0;
+    }
+    return `${GRAMMAR_QUIZ_SOURCE}:${Math.abs(hash).toString(36)}`;
 }
 
 function populateSectionOptions() {
@@ -211,6 +231,7 @@ function readQuizSettings() {
         section: quizElements.sectionSelect.value,
         category: quizElements.categorySelect.value,
         count: quizElements.countSelect.value,
+        customCount: quizElements.customCountInput.value,
         order: quizElements.orderSelect.value
     };
 }
@@ -223,10 +244,58 @@ function getFilteredQuizItems(filters) {
     });
 }
 
+function syncQuizCustomCountControl() {
+    const isCustom = quizElements.countSelect.value === "custom";
+    quizElements.customCountInput.classList.toggle("hidden", !isCustom);
+    quizElements.customCountInput.disabled = !isCustom;
+
+    if (!isCustom && Number.isFinite(Number(quizElements.countSelect.value))) {
+        quizElements.customCountInput.value = quizElements.countSelect.value;
+    }
+}
+
+function readQuizQuestionCount(settings) {
+    if (settings.count === "all") {
+        return "all";
+    }
+
+    if (settings.count === "custom") {
+        const parsed = Number(settings.customCount);
+        return Number.isInteger(parsed) && parsed >= 1 ? parsed : null;
+    }
+
+    const parsed = Number(settings.count);
+    return Number.isInteger(parsed) && parsed >= 1 ? parsed : null;
+}
+
+function getQuizEffectiveQuestionCount(settings, poolLength) {
+    const requestedCount = readQuizQuestionCount(settings);
+    if (requestedCount === "all") {
+        return poolLength;
+    }
+
+    if (!Number.isInteger(requestedCount) || requestedCount < 1 || poolLength < 1) {
+        return 0;
+    }
+
+    return Math.min(requestedCount, poolLength);
+}
+
 function updateQuizSetupStatus() {
+    syncQuizCustomCountControl();
+
     const settings = readQuizSettings();
     const pool = getFilteredQuizItems(settings);
-    const count = settings.count === "all" ? pool.length : Math.min(Number(settings.count), pool.length);
+    const requestedCount = readQuizQuestionCount(settings);
+    const count = getQuizEffectiveQuestionCount(settings, pool.length);
+
+    quizElements.customCountInput.max = String(Math.max(pool.length, 1));
+
+    if (requestedCount === null) {
+        quizElements.setupStatus.textContent = "問題数は1問以上の整数で入力してください。";
+        quizElements.startBtn.disabled = true;
+        return;
+    }
 
     if (pool.length === 0) {
         quizElements.setupStatus.textContent = "条件に合う問題がありません。セクションやカテゴリを見直してください。";
@@ -235,10 +304,20 @@ function updateQuizSetupStatus() {
     }
 
     quizElements.startBtn.disabled = false;
-    quizElements.setupStatus.textContent = `${pool.length}問から${count}問を出題します。`;
+    const countNotice = requestedCount === "all"
+        ? `${pool.length}問すべて`
+        : requestedCount > pool.length
+            ? `選んだ ${requestedCount}問は上限を超えるため、${count}問`
+            : `${count}問`;
+    quizElements.setupStatus.textContent = `${pool.length}問から${countNotice}を出題します。`;
 }
 
 function startQuizSession(forcedSettings) {
+    if (forcedSettings && Array.isArray(forcedSettings.reviewIds)) {
+        startQuizReviewSession(forcedSettings.reviewIds);
+        return;
+    }
+
     const settings = forcedSettings || readQuizSettings();
     const pool = getFilteredQuizItems(settings);
 
@@ -248,10 +327,33 @@ function startQuizSession(forcedSettings) {
     }
 
     const orderedPool = settings.order === "random" ? shuffleArray(pool) : [...pool];
-    const count = settings.count === "all" ? orderedPool.length : Math.min(Number(settings.count), orderedPool.length);
+    const count = getQuizEffectiveQuestionCount(settings, orderedPool.length);
 
-    lastQuizSettings = { ...settings };
-    quizQueue = orderedPool.slice(0, count);
+    if (count === 0) {
+        updateQuizSetupStatus();
+        return;
+    }
+
+    startQuizQueue(orderedPool.slice(0, count), { ...settings });
+}
+
+function startQuizReviewSession(reviewIds) {
+    const queue = reviewIds
+        .map((id) => quizItemLookup.get(id))
+        .filter(Boolean);
+
+    if (queue.length === 0) {
+        quizElements.setupStatus.textContent = "復習バンクに残っている文法クイズの問題が見つかりません。";
+        showQuizScreen("setup");
+        return;
+    }
+
+    startQuizQueue(queue, { reviewIds: queue.map((item) => item.id) });
+}
+
+function startQuizQueue(queue, sessionSettings) {
+    lastQuizSettings = { ...sessionSettings };
+    quizQueue = queue;
     quizResults = [];
     currentQuizIndex = 0;
     currentAnsweredIndex = null;
@@ -275,7 +377,7 @@ function renderQuizQuestion() {
     quizElements.remainingText.textContent = `残り: ${quizQueue.length - currentQuizIndex}問`;
     quizElements.instruction.textContent = `${item.category} の見分け方を確認してください。`;
     quizElements.questionText.textContent = item.question;
-    quizElements.liveFeedback.textContent = "最も適切なものを 1 つ選んでください。";
+    quizElements.liveFeedback.textContent = item.question.includes("入らない") ? "入らないものを一つ選んでください。" : "最も適切なものを一つ選んでください。";
     quizElements.feedbackPanel.classList.add("hidden");
     quizElements.options.innerHTML = "";
 
@@ -344,6 +446,8 @@ function renderQuizResults() {
     const accuracy = quizResults.length === 0 ? 0 : Math.round((correctCount / quizResults.length) * 100);
     const missedItems = quizResults.filter((result) => !result.isCorrect);
 
+    updateQuizMistakeBankFromResults(quizResults);
+
     quizElements.resultTotal.textContent = String(quizResults.length);
     quizElements.resultCorrect.textContent = String(correctCount);
     quizElements.resultIncorrect.textContent = String(incorrectCount);
@@ -361,7 +465,7 @@ function renderQuizResults() {
                 <h4>復習候補はありません</h4>
                 <span class="review-priority">All Correct</span>
             </div>
-            <p>今回の範囲では迷いが少ない状態です。条件を変えてもう一度試せます。</p>
+            <p>選んだ問題はすべて正解です。</p>
         `;
         quizElements.reviewList.appendChild(card);
     } else {
@@ -385,9 +489,108 @@ function renderQuizResults() {
     showQuizScreen("result");
 }
 
+function maybeStartStoredQuizReview() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("review") !== "missed") {
+        return;
+    }
+
+    const reviewIds = getStoredGrammarQuizMistakes()
+        .sort((left, right) => {
+            if (Number(right.score || 0) !== Number(left.score || 0)) {
+                return Number(right.score || 0) - Number(left.score || 0);
+            }
+            return Number(right.lastSeenAt || 0) - Number(left.lastSeenAt || 0);
+        })
+        .map((entry) => entry.questionId);
+
+    if (reviewIds.length === 0) {
+        quizElements.setupStatus.textContent = "復習バンクに文法クイズの誤答はありません。新しいチェックから始められます。";
+        return;
+    }
+
+    startQuizReviewSession(reviewIds);
+}
+
+function updateQuizMistakeBankFromResults(sessionResults) {
+    const bankMap = new Map(loadMistakeBank().map((entry) => [entry.questionId, entry]));
+
+    sessionResults.forEach((result) => {
+        const questionId = result.id || makeQuizItemId(result, 0);
+
+        if (result.isCorrect) {
+            const existing = bankMap.get(questionId);
+            if (isGrammarQuizBankEntry(existing)) {
+                bankMap.delete(questionId);
+            }
+            return;
+        }
+
+        const existing = bankMap.get(questionId);
+        const previousScore = existing ? Number(existing.score || 0) : 0;
+        const nextScore = Math.min(Math.ceil(previousScore * 0.45) + 8, 40);
+
+        bankMap.set(questionId, {
+            source: GRAMMAR_QUIZ_SOURCE,
+            questionId,
+            mode: GRAMMAR_QUIZ_SOURCE,
+            category: result.category,
+            section: result.section,
+            primaryError: "grammar-quiz",
+            score: nextScore,
+            reviewPriority: 8,
+            lastSeenAt: Date.now(),
+            lastStatus: "wrong",
+            question: result.question,
+            options: [...result.options],
+            correctIndex: result.correctIndex,
+            selectedIndex: result.selectedIndex,
+            correctText: `${result.correctIndex + 1}. ${result.options[result.correctIndex]}`,
+            selectedText: `${result.selectedIndex + 1}. ${result.options[result.selectedIndex]}`,
+            explanation: result.explanation
+        });
+    });
+
+    const nextBank = [...bankMap.values()]
+        .sort((left, right) => Number(right.lastSeenAt || 0) - Number(left.lastSeenAt || 0))
+        .slice(0, 100);
+    persistMistakeBank(nextBank);
+}
+
+function getStoredGrammarQuizMistakes() {
+    return loadMistakeBank().filter(isGrammarQuizBankEntry);
+}
+
+function isGrammarQuizBankEntry(entry) {
+    return Boolean(entry && (entry.source === GRAMMAR_QUIZ_SOURCE || entry.mode === GRAMMAR_QUIZ_SOURCE));
+}
+
+function loadMistakeBank() {
+    try {
+        const rawValue = window.localStorage.getItem(MISTAKE_BANK_KEY);
+        if (!rawValue) {
+            return [];
+        }
+        const parsed = JSON.parse(rawValue);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (error) {
+        console.warn("Failed to load mistake bank.", error);
+        return [];
+    }
+}
+
+function persistMistakeBank(nextBank) {
+    try {
+        window.localStorage.setItem(MISTAKE_BANK_KEY, JSON.stringify(nextBank));
+    } catch (error) {
+        console.warn("Failed to persist mistake bank.", error);
+    }
+}
+
 function showQuizScreen(screenName) {
     Object.values(quizScreens).forEach((screen) => screen.classList.remove("active"));
     quizScreens[screenName].classList.add("active");
+    window.scrollTo(0, 0);
 }
 
 function shuffleArray(items) {

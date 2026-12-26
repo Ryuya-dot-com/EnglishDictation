@@ -3,2116 +3,4508 @@
     "en": "It is important to finish your homework before dinner.",
     "ja": "夕食前に宿題を終えることは重要です。",
     "blankWord": "important",
-    "category": "It to構文"
+    "category": "It to構文",
+    "explanation": "It は形式主語です。「to finish your homework before dinner」が important の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.978
+      },
+      {
+        "after": 7,
+        "time": 2.22
+      }
+    ]
   },
   {
     "en": "It is difficult to understand this math problem.",
     "ja": "この数学の問題を理解するのは難しいです。",
     "blankWord": "difficult",
-    "category": "It to構文"
+    "category": "It to構文",
+    "explanation": "It は形式主語です。「to understand this math problem」が difficult の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.94
+      }
+    ]
   },
   {
     "en": "The book that I borrowed from the library was interesting.",
     "ja": "私が図書館から借りた本は面白かったです。",
     "blankWord": "that",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "that の後ろに主語と動詞が続きます。先行詞はその動詞の目的語です。",
+    "phraseBreaks": [
+      {
+        "after": 8,
+        "time": 2.18
+      }
+    ]
   },
   {
     "en": "This is the student who won the speech contest.",
     "ja": "こちらがスピーチコンテストで優勝した生徒です。",
     "blankWord": "who",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "who が後ろの節の主語です。「who won the speech contest」は直前の名詞を説明しています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.154
+      }
+    ]
   },
   {
     "en": "The cake which she made was delicious.",
     "ja": "彼女が作ったケーキはおいしかったです。",
     "blankWord": "which",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "which の後ろに主語と動詞が続きます。先行詞はその動詞の目的語です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.252
+      }
+    ]
   },
   {
     "en": "Walking along the river, I saw a beautiful sunset.",
     "ja": "川沿いを歩いていると、美しい夕日を見ました。",
     "blankWord": "Walking",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "「Walking along the river」は主節と同じ人の動作を表します。Walking の語尾は -ing です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.606
+      }
+    ]
   },
   {
     "en": "Having finished my homework, I went out to play.",
     "ja": "宿題を終えてから、遊びに出かけました。",
     "blankWord": "Having",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "「Having finished my homework」の Having と過去分詞は、主節よりも前の出来事を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.766
+      }
+    ]
   },
   {
     "en": "If I were you, I would study harder.",
     "ja": "もし私があなたなら、もっと一生懸命勉強するでしょう。",
     "blankWord": "were",
-    "category": "仮定法過去"
+    "category": "仮定法過去",
+    "explanation": "「If I were you」は今の事実と異なる仮定です。主節は I would で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.058
+      }
+    ]
   },
   {
     "en": "If she had studied more, she would have passed the test.",
     "ja": "もっと勉強していれば、彼女は試験に合格していたでしょう。",
     "blankWord": "had",
-    "category": "仮定法過去完了"
+    "category": "仮定法過去完了",
+    "explanation": "「If she had studied more」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.676
+      }
+    ]
   },
   {
     "en": "This problem is easier than I expected.",
     "ja": "この問題は思ったより簡単です。",
     "blankWord": "easier",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "比較の基準は「than I expected」の部分です。than の前に比較級があります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.496
+      }
+    ]
   },
   {
     "en": "He runs faster than anyone else in his class.",
     "ja": "彼はクラスの誰よりも速く走ります。",
     "blankWord": "faster",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "比較の基準は「than anyone else in his class」の部分です。than の前に比較級があります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.214
+      }
+    ]
   },
   {
     "en": "Never have I seen such a beautiful place.",
     "ja": "こんなに美しい場所は見たことがありません。",
     "blankWord": "Never",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "文頭の Never を受けて「Never have I」の順になります。助動詞が主語より先に来ます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.068
+      }
+    ]
   },
   {
     "en": "Only then did I realize my mistake.",
     "ja": "そのときになって初めて自分の間違いに気づきました。",
     "blankWord": "did",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "「Only then」を文頭に出したので、後ろは did I ＋動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.756
+      }
+    ]
   },
   {
     "en": "I want to learn how to speak English fluently.",
     "ja": "英語を流暢に話す方法を学びたいです。",
     "blankWord": "how",
-    "category": "疑問詞＋to不定詞"
+    "category": "疑問詞＋to不定詞",
+    "explanation": "「how to speak English fluently」は疑問詞と to 不定詞のまとまりです。how の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.8
+      }
+    ]
   },
   {
     "en": "She decided to go to the library after school.",
     "ja": "彼女は放課後に図書館へ行くことに決めました。",
     "blankWord": "decided",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「decided to go」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.072
+      }
+    ]
   },
   {
     "en": "I enjoy listening to music in my free time.",
     "ja": "私は自由時間に音楽を聴くのを楽しみます。",
     "blankWord": "listening",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「enjoy listening」の listening は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.702
+      }
+    ]
   },
   {
     "en": "He stopped playing the game to study.",
     "ja": "彼は勉強するためにゲームをやめました。",
     "blankWord": "playing",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "stopped playing は「遊ぶのをやめた」。後ろの to study はやめた目的を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.522
+      }
+    ]
   },
   {
     "en": "The boy playing soccer is my brother.",
     "ja": "サッカーをしている少年は私の弟です。",
     "blankWord": "playing",
-    "category": "現在分詞"
+    "category": "現在分詞",
+    "explanation": "playing 以下は「boy」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.49
+      }
+    ]
   },
   {
     "en": "The broken window was repaired yesterday.",
     "ja": "壊れた窓は昨日修理されました。",
     "blankWord": "broken",
-    "category": "過去分詞"
+    "category": "過去分詞",
+    "explanation": "broken は window の状態を表します。文の述語は was repaired です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.13
+      }
+    ]
   },
   {
     "en": "She made me clean the classroom.",
     "ja": "彼女は私に教室を掃除させました。",
     "blankWord": "made",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「She made me」の後ろは clean です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.742
+      }
+    ]
   },
   {
     "en": "I had my hair cut yesterday.",
     "ja": "昨日髪を切ってもらいました。",
     "blankWord": "had",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "had my hair cut は「髪を切ってもらった」。cut は my hair が受けた動作を表す過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.418
+      }
+    ]
   },
   {
     "en": "You must finish this report by tomorrow.",
     "ja": "明日までにこのレポートを終えなければなりません。",
     "blankWord": "must",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「must finish」の must は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.716
+      }
+    ]
   },
   {
     "en": "You should listen to your teacher carefully.",
     "ja": "先生の話をよく聞くべきです。",
     "blankWord": "should",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「should listen」の should は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.856
+      }
+    ]
   },
   {
     "en": "He can speak three languages.",
     "ja": "彼は3か国語を話すことができます。",
     "blankWord": "can",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「can speak」の can は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.858
+      }
+    ]
   },
   {
     "en": "This book is more interesting than that one.",
     "ja": "この本はあの本より面白いです。",
     "blankWord": "more",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "比較の基準は「than that one」の部分です。than の前に比較級があります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.63
+      }
+    ]
   },
   {
     "en": "She is the tallest student in her class.",
     "ja": "彼女はクラスで一番背が高いです。",
     "blankWord": "tallest",
-    "category": "最上級"
+    "category": "最上級",
+    "explanation": "「She is the tallest student」に最上級があります。「in her class」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.558
+      }
+    ]
   },
   {
     "en": "As soon as I got home, I started my homework.",
     "ja": "家に帰るとすぐに宿題を始めました。",
     "blankWord": "soon",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "As soon as で「〜するとすぐに」。最初の節は「As soon as I got home」までです。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.664
+      }
+    ]
   },
   {
     "en": "Although it was raining, we played soccer.",
     "ja": "雨が降っていましたが、私たちはサッカーをしました。",
     "blankWord": "Although",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "「Although it was raining」は「〜にもかかわらず」という譲歩の節です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.358
+      }
+    ]
   },
   {
     "en": "If it rains tomorrow, the game will be canceled.",
     "ja": "明日雨が降れば、試合は中止されます。",
     "blankWord": "If",
-    "category": "条件文"
+    "category": "条件文",
+    "explanation": "「If it rains tomorrow」が条件を表す節です。この if 節では現在形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.436
+      }
+    ]
   },
   {
     "en": "I will call you when I arrive at the station.",
     "ja": "駅に着いたら電話します。",
     "blankWord": "when",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "when が導く「when I arrive at the station」は、もう一方の出来事が起こる時を示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.85
+      }
+    ]
   },
   {
     "en": "She is so kind that everyone likes her.",
     "ja": "彼女はとても親切なので、みんなに好かれています。",
     "blankWord": "that",
-    "category": "結果構文"
+    "category": "結果構文",
+    "explanation": "「She is so kind」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.078
+      }
+    ]
   },
   {
     "en": "He was too tired to walk any further.",
     "ja": "彼は疲れすぎてこれ以上歩けませんでした。",
     "blankWord": "too",
-    "category": "too〜to構文"
+    "category": "too〜to構文",
+    "explanation": "「He was too tired」の too は度が過ぎることを表します。「to walk any further」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.168
+      }
+    ]
   },
   {
     "en": "This box is big enough to hold all the books.",
     "ja": "この箱はすべての本を入れるのに十分な大きさです。",
     "blankWord": "enough",
-    "category": "enough構文"
+    "category": "enough構文",
+    "explanation": "「This box is big enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.484
+      }
+    ]
   },
   {
     "en": "I remember meeting her at the party.",
     "ja": "私はパーティーで彼女に会ったことを覚えています。",
     "blankWord": "meeting",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "remember meeting は、以前に会ったことを覚えているという意味です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.31
+      }
+    ]
   },
   {
     "en": "Please remember to lock the door.",
     "ja": "ドアに鍵をかけるのを忘れないでください。",
     "blankWord": "remember",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "remember to lock は、これから忘れずに鍵をかけるという意味です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.882
+      }
+    ]
   },
   {
     "en": "The more you practice, the better you become.",
     "ja": "練習すればするほど、上達します。",
     "blankWord": "more",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "「The more you practice」と後半の the ＋比較級が対になり、「〜すればするほど」を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.362
+      }
+    ]
   },
   {
     "en": "Hardly had I started studying when he called me.",
     "ja": "勉強を始めたばかりのときに彼から電話がありました。",
     "blankWord": "Hardly",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "文頭の Hardly を受けて「Hardly had I」の順になります。助動詞が主語より先に来ます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.9
+      }
+    ]
   },
   {
     "en": "There is a student waiting for you.",
     "ja": "あなたを待っている生徒がいます。",
     "blankWord": "There",
-    "category": "存在構文"
+    "category": "存在構文",
+    "explanation": "「There is a student」は存在を表す構文です。動詞の形は後ろの名詞「student」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.97
+      }
+    ]
   },
   {
     "en": "It seems that he is busy today.",
     "ja": "彼は今日忙しいようです。",
     "blankWord": "seems",
-    "category": "形式主語"
+    "category": "形式主語",
+    "explanation": "「It seems」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.668
+      }
+    ]
   },
   {
     "en": "She is used to getting up early.",
     "ja": "彼女は早起きすることに慣れています。",
     "blankWord": "used",
-    "category": "慣用表現"
+    "category": "慣用表現",
+    "explanation": "be used to は「慣れている」。to は前置詞なので後ろは -ing 形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.768
+      }
+    ]
   },
   {
     "en": "I am looking forward to seeing you.",
     "ja": "あなたに会うのを楽しみにしています。",
     "blankWord": "seeing",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "look forward to の to は前置詞です。後ろは seeing のように -ing 形になります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.194
+      }
+    ]
   },
   {
     "en": "He kept talking during the class.",
     "ja": "彼は授業中ずっと話し続けました。",
     "blankWord": "talking",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "kept talking は「話し続けた」。keep に -ing 形が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.072
+      }
+    ]
   },
   {
     "en": "She was made to apologize for her mistake.",
     "ja": "彼女は自分のミスについて謝らされました。",
     "blankWord": "made",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "能動態の make 人 ＋原形は、受け身では was made to apologize のように to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.79
+      }
+    ]
   },
   {
     "en": "English is spoken all over the world.",
     "ja": "英語は世界中で話されています。",
     "blankWord": "spoken",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「is spoken」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.2
+      }
+    ]
   },
   {
     "en": "The homework must be finished by tonight.",
     "ja": "宿題は今夜までに終わらせなければなりません。",
     "blankWord": "must",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「must be finished」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.712
+      }
+    ]
   },
   {
     "en": "I wish I could speak English better.",
     "ja": "もっと英語が上手に話せたらいいのに。",
     "blankWord": "wish",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "I wish に続く「I could speak English better」は、今の事実と異なる願いを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.5
+      }
+    ]
   },
   {
     "en": "If only I had more time to study.",
     "ja": "もっと勉強する時間があればいいのに。",
     "blankWord": "only",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "If only は「〜でさえあれば」。後ろの「I had more time to study」で願いを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.6
+      }
+    ]
   },
   {
     "en": "He behaves as if he were a teacher.",
     "ja": "彼はまるで先生であるかのように振る舞います。",
     "blankWord": "were",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "「as if he were a teacher」の as if は「まるで〜のように」。後ろに主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.8
+      }
+    ]
   },
   {
     "en": "No matter what happens, I will support you.",
     "ja": "何が起こっても、私はあなたを支えます。",
     "blankWord": "matter",
-    "category": "譲歩表現"
+    "category": "譲歩表現",
+    "explanation": "「No matter what happens」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.49
+      }
+    ]
   },
   {
     "en": "This is the place where we first met.",
     "ja": "ここが私たちが初めて会った場所です。",
     "blankWord": "where",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "where は直前の「place」を受け、後ろの節に場所の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.03
+      }
+    ]
   },
   {
     "en": "This is the reason why he was absent from school.",
     "ja": "これが彼が学校を休んだ理由です。",
     "blankWord": "why",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "why は直前の「reason」を受け、後ろの節に理由の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.08
+      }
+    ]
   },
   {
     "en": "The day when we met was very special.",
     "ja": "私たちが出会った日はとても特別でした。",
     "blankWord": "when",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "when は直前の「day」を受け、後ろの節に時の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.12
+      }
+    ]
   },
   {
     "en": "The way he solved the problem was impressive.",
     "ja": "彼がその問題を解いた方法は印象的でした。",
     "blankWord": "way",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "The way he solved the problem は「彼がその問題を解いた方法」。the way の直後に how は置きません。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.69
+      }
+    ]
   },
   {
     "en": "She speaks English as if she were a native speaker.",
     "ja": "彼女はまるでネイティブのように英語を話します。",
     "blankWord": "were",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "「as if she were a native speaker」の as if は「まるで〜のように」。後ろに主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.28
+      }
+    ]
   },
   {
     "en": "I would rather stay home than go out tonight.",
     "ja": "今夜は外出するより家にいたいです。",
     "blankWord": "rather",
-    "category": "慣用表現"
+    "category": "慣用表現",
+    "explanation": "would rather stay home than go out は、外出より家にいるほうを選ぶ表現です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.4
+      }
+    ]
   },
   {
     "en": "He not only plays the piano but also sings well.",
     "ja": "彼はピアノを弾くだけでなく、歌も上手です。",
     "blankWord": "not",
-    "category": "相関接続詞"
+    "category": "相関接続詞",
+    "explanation": "「not only … but also」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.944
+      }
+    ]
   },
   {
     "en": "Either you or your brother has to clean the room.",
     "ja": "あなたかあなたの兄弟のどちらかが部屋を掃除しなければなりません。",
     "blankWord": "Either",
-    "category": "相関接続詞"
+    "category": "相関接続詞",
+    "explanation": "「Either … or」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.402
+      }
+    ]
   },
   {
     "en": "Neither he nor I am responsible for the mistake.",
     "ja": "彼も私もそのミスに責任はありません。",
     "blankWord": "Neither",
-    "category": "相関接続詞"
+    "category": "相関接続詞",
+    "explanation": "「Neither … nor」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.11
+      }
+    ]
   },
   {
     "en": "All you have to do is follow the instructions.",
     "ja": "あなたがしなければならないのは指示に従うことだけです。",
     "blankWord": "All",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "All と you の間に目的格の that を補えます。All you have to do 全体が主語です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.08
+      }
+    ]
   },
   {
     "en": "What he said surprised everyone in the class.",
     "ja": "彼が言ったことはクラスの全員を驚かせました。",
     "blankWord": "What",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "What he said は「彼が言ったこと」。what は先行詞の意味も含みます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.71
+      }
+    ]
   },
   {
     "en": "I found it easy to solve this problem.",
     "ja": "この問題を解くのは簡単だとわかりました。",
     "blankWord": "it",
-    "category": "形式目的語"
+    "category": "形式目的語",
+    "explanation": "「I found it easy」の it は形式目的語です。後ろの「to solve this problem」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.042
+      }
+    ]
   },
   {
     "en": "She made it clear that she disagreed with the idea.",
     "ja": "彼女はその考えに反対であることを明確にしました。",
     "blankWord": "clear",
-    "category": "形式目的語"
+    "category": "形式目的語",
+    "explanation": "「She made it clear」の it は形式目的語です。後ろの「that she disagreed with the idea」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.126
+      }
+    ]
   },
   {
     "en": "It is necessary that you submit the report today.",
     "ja": "今日レポートを提出することが必要です。",
     "blankWord": "necessary",
-    "category": "It that構文"
+    "category": "It that構文",
+    "explanation": "「It is necessary」の It は形式主語です。that 以下の内容について「necessary」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.192
+      }
+    ]
   },
   {
     "en": "He suggested that we take a short break.",
     "ja": "彼は私たちに短い休憩を取るよう提案しました。",
     "blankWord": "suggested",
-    "category": "仮定法現在"
+    "category": "仮定法現在",
+    "explanation": "提案や必要性を示す that 節で「we take」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.996
+      }
+    ]
   },
   {
     "en": "It is said that this temple is very old.",
     "ja": "この寺はとても古いと言われています。",
     "blankWord": "said",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「is said」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.65
+      }
+    ]
   },
   {
     "en": "He is known to be a great scientist.",
     "ja": "彼は偉大な科学者として知られています。",
     "blankWord": "known",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「is known」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.724
+      }
+    ]
   },
   {
     "en": "I saw him crossing the street.",
     "ja": "私は彼が通りを渡っているのを見ました。",
     "blankWord": "crossing",
-    "category": "知覚動詞"
+    "category": "知覚動詞",
+    "explanation": "「saw him crossing」では、crossing の動作をする人や物が知覚動詞の目的語です。ここでは進行中の場面を -ing 形で示します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.702
+      }
+    ]
   },
   {
     "en": "She heard someone calling her name.",
     "ja": "彼女は誰かが自分の名前を呼んでいるのを聞きました。",
     "blankWord": "calling",
-    "category": "知覚動詞"
+    "category": "知覚動詞",
+    "explanation": "「heard someone calling」では、calling の動作をする人や物が知覚動詞の目的語です。ここでは進行中の場面を -ing 形で示します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.044
+      }
+    ]
   },
   {
     "en": "He kept me waiting for an hour.",
     "ja": "彼は私を1時間待たせました。",
     "blankWord": "waiting",
-    "category": "使役動詞"
+    "category": "慣用表現",
+    "explanation": "kept me waiting は「私を待たせ続けた」。me が waiting の動作をする人です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.168
+      }
+    ]
   },
   {
     "en": "I had him fix my bicycle.",
     "ja": "私は彼に自転車を修理してもらいました。",
     "blankWord": "had",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「I had him」の後ろは fix です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.668
+      }
+    ]
   },
   {
     "en": "The more carefully you read, the more you understand.",
     "ja": "注意深く読めば読むほど、理解が深まります。",
     "blankWord": "more",
     "blankOccurrence": 1,
-    "category": "比較"
+    "category": "比較",
+    "explanation": "「The more carefully you read」と後半の the ＋比較級が対になり、「〜すればするほど」を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.824
+      }
+    ]
   },
   {
     "en": "He is as tall as his father.",
     "ja": "彼は父親と同じくらい背が高いです。",
     "blankWord": "as",
     "blankOccurrence": 1,
-    "category": "比較"
+    "category": "比較",
+    "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as his father」です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.95
+      }
+    ]
   },
   {
     "en": "She is not as busy as she was last week.",
     "ja": "彼女は先週ほど忙しくはありません。",
     "blankWord": "as",
     "blankOccurrence": 1,
-    "category": "比較"
+    "category": "比較",
+    "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as she was last week」です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.28
+      }
+    ]
   },
   {
     "en": "This is by far the best movie I have ever seen.",
     "ja": "これは今まで見た中で断然最高の映画です。",
     "blankWord": "best",
-    "category": "最上級"
+    "category": "最上級",
+    "explanation": "by far は最上級の the best を強めます。I have ever seen はこれまでに見た映画の範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 1.968
+      }
+    ]
   },
   {
     "en": "He has lived here for ten years.",
     "ja": "彼はここに10年間住んでいます。",
     "blankWord": "for",
-    "category": "現在完了"
+    "category": "現在完了",
+    "explanation": "「has lived」が現在完了の形です。for ten years は期間を示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.066
+      }
+    ]
   },
   {
     "en": "I have just finished my homework.",
     "ja": "私はちょうど宿題を終えたところです。",
     "blankWord": "just",
-    "category": "現在完了"
+    "category": "現在完了",
+    "explanation": "「have just finished」が現在完了の形です。just は完了した直後を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.116
+      }
+    ]
   },
   {
     "en": "She has never been to Kyoto.",
     "ja": "彼女は京都に行ったことがありません。",
     "blankWord": "never",
-    "category": "現在完了"
+    "category": "現在完了",
+    "explanation": "「has never been」が現在完了の形です。never は経験がないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.11
+      }
+    ]
   },
   {
     "en": "Have you ever seen this movie?",
     "ja": "この映画を見たことがありますか。",
     "blankWord": "ever",
-    "category": "現在完了"
+    "category": "現在完了",
+    "explanation": "「Have you ever seen」が現在完了の形です。ever はこれまでの経験を尋ねる語です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.698
+      }
+    ]
   },
   {
     "en": "By the time I arrived, the meeting had already started.",
     "ja": "私が到着した時には、会議はすでに始まっていました。",
     "blankWord": "had",
-    "category": "過去完了"
+    "category": "過去完了",
+    "explanation": "「had already started」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.534
+      }
+    ]
   },
   {
     "en": "If it had not been for your help, I would have failed.",
     "ja": "あなたの助けがなければ、私は失敗していたでしょう。",
     "blankWord": "not",
-    "category": "仮定法過去完了"
+    "category": "仮定法過去完了",
+    "explanation": "「If it had not been for your help」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 8,
+        "time": 1.914
+      }
+    ]
   },
   {
     "en": "He is studying hard so that he can pass the exam.",
     "ja": "彼は試験に合格できるように一生懸命勉強しています。",
     "blankWord": "so",
-    "category": "目的構文"
+    "category": "目的構文",
+    "explanation": "「so that he can pass the exam」が目的を表します。so that の後ろには主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.3
+      }
+    ]
   },
   {
     "en": "She spoke loudly so that everyone could hear her.",
     "ja": "みんなに聞こえるように彼女は大きな声で話しました。",
     "blankWord": "that",
-    "category": "目的構文"
+    "category": "目的構文",
+    "explanation": "「so that everyone could hear her」が目的を表します。so that の後ろには主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.264
+      }
+    ]
   },
   {
     "en": "I will finish this work no matter how long it takes.",
     "ja": "どれだけ時間がかかっても、この仕事を終わらせます。",
     "blankWord": "matter",
-    "category": "譲歩表現"
+    "category": "譲歩表現",
+    "explanation": "「no matter how long it takes」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.466
+      }
+    ]
   },
   {
     "en": "Whatever you say, I will not change my mind.",
     "ja": "あなたが何を言っても、私は考えを変えません。",
     "blankWord": "Whatever",
-    "category": "譲歩表現"
+    "category": "譲歩表現",
+    "explanation": "「Whatever you say」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.169
+      }
+    ]
   },
   {
     "en": "He came to school even though he was sick.",
     "ja": "彼は病気にもかかわらず学校に来ました。",
     "blankWord": "though",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "「even though he was sick」は「〜にもかかわらず」という譲歩の節です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.1
+      }
+    ]
   },
   {
     "en": "Because it was raining, we stayed inside.",
     "ja": "雨が降っていたので、私たちは中にいました。",
     "blankWord": "Because",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "Because 以下が屋内にいた理由です。it was raining は主語と動詞のある節です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.434
+      }
+    ]
   },
   {
     "en": "Unless you hurry, you will miss the train.",
     "ja": "急がないと電車に乗り遅れます。",
     "blankWord": "Unless",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "Unless は「〜しなければ」。条件の部分は「Unless you hurry」までです。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.286
+      }
+    ]
   },
   {
     "en": "He worked hard in order to achieve his goal.",
     "ja": "彼は目標を達成するために一生懸命働きました。",
     "blankWord": "order",
-    "category": "目的構文"
+    "category": "目的構文",
+    "explanation": "「in order to achieve his goal」が目的を表します。to の後ろには動詞の原形が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.966
+      }
+    ]
   },
   {
     "en": "She is too young to travel alone.",
     "ja": "彼女は一人で旅行するには若すぎます。",
     "blankWord": "young",
-    "category": "too〜to構文"
+    "category": "too〜to構文",
+    "explanation": "「She is too young」の too は度が過ぎることを表します。「to travel alone」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.06
+      }
+    ]
   },
   {
     "en": "This problem is easy enough for anyone to solve.",
     "ja": "この問題は誰でも解けるほど簡単です。",
     "blankWord": "enough",
-    "category": "enough構文"
+    "category": "enough構文",
+    "explanation": "「This problem is easy enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.662
+      }
+    ]
   },
   {
     "en": "He is said to have been a famous actor.",
     "ja": "彼は有名な俳優だったと言われています。",
     "blankWord": "have",
-    "category": "完了不定詞"
+    "category": "完了不定詞",
+    "explanation": "「to have been」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.684
+      }
+    ]
   },
   {
     "en": "I am glad to have met you.",
     "ja": "あなたに会えてうれしいです。",
     "blankWord": "met",
-    "category": "完了不定詞"
+    "category": "完了不定詞",
+    "explanation": "「to have met」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.69
+      }
+    ]
   },
   {
     "en": "She pretended to be sleeping when I entered the room.",
     "ja": "私が部屋に入ったとき、彼女は寝ているふりをしました。",
     "blankWord": "pretended",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「pretended to be sleeping」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.76
+      }
+    ]
   },
   {
     "en": "He seems to know the answer.",
     "ja": "彼はその答えを知っているようです。",
     "blankWord": "seems",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「seems to know」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.674
+      }
+    ]
   },
   {
     "en": "There used to be a park here.",
     "ja": "ここには以前公園がありました。",
     "blankWord": "used",
-    "category": "慣用表現"
+    "category": "慣用表現",
+    "explanation": "used to be は「以前はあった」。used to の後ろに動詞の原形が来ます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.85
+      }
+    ]
   },
   {
     "en": "I am about to leave the house.",
     "ja": "私は今まさに家を出るところです。",
     "blankWord": "about",
-    "category": "慣用表現"
+    "category": "慣用表現",
+    "explanation": "be about to leave は「今まさに出かけようとしている」です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.672
+      }
+    ]
   },
   {
     "en": "He is likely to win the game.",
     "ja": "彼はその試合に勝ちそうです。",
     "blankWord": "likely",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「is likely to win」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.892
+      }
+    ]
   },
   {
     "en": "She is sure to succeed in the future.",
     "ja": "彼女は将来きっと成功するでしょう。",
     "blankWord": "sure",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「is sure to succeed」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.708
+      }
+    ]
   },
   {
     "en": "It turned out that he was right.",
     "ja": "結局、彼が正しかったことが分かりました。",
     "blankWord": "turned",
-    "category": "形式主語"
+    "category": "形式主語",
+    "explanation": "「It turned out」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.748
+      }
+    ]
   },
   {
     "en": "What is important is that you keep trying.",
     "ja": "重要なのは挑戦し続けることです。",
     "blankWord": "What",
-    "category": "名詞節"
+    "category": "名詞節",
+    "explanation": "What is important が主語、that you keep trying が補語です。二つの名詞節を is が結びます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.028
+      }
+    ]
   },
   {
     "en": "That he passed the exam surprised everyone.",
     "ja": "彼が試験に合格したことは皆を驚かせました。",
     "blankWord": "That",
-    "category": "名詞節"
+    "category": "名詞節",
+    "explanation": "「That he passed the exam」が名詞節です。この文では主語です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.504
+      }
+    ]
   },
   {
     "en": "I wonder if she will come to the party.",
     "ja": "彼女がパーティーに来るかどうか気になります。",
     "blankWord": "if",
-    "category": "名詞節"
+    "category": "名詞節",
+    "explanation": "「if she will come to the party」が名詞節です。この文ではwonder の目的語です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.59
+      }
+    ]
   },
   {
     "en": "Please tell me where you bought this bag.",
     "ja": "このバッグをどこで買ったのか教えてください。",
     "blankWord": "where",
-    "category": "間接疑問"
+    "category": "間接疑問",
+    "explanation": "「where you bought this bag」では、疑問詞の後ろが「you bought」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.75
+      }
+    ]
   },
   {
     "en": "I don't know when he will arrive.",
     "ja": "彼がいつ到着するのか分かりません。",
     "blankWord": "when",
-    "category": "間接疑問"
+    "category": "間接疑問",
+    "explanation": "「when he will arrive」では、疑問詞の後ろが「he will arrive」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.61
+      }
+    ]
   },
   {
     "en": "The girl whose bike was stolen is my friend.",
     "ja": "自転車を盗まれた少女は私の友達です。",
     "blankWord": "whose",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "whose bike は「その女の子の自転車」。whose は所有を表します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.848
+      }
+    ]
   },
   {
     "en": "This is the house in which he was born.",
     "ja": "ここが彼が生まれた家です。",
     "blankWord": "which",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "in which は「その家で」という場所を表します。where に置き換えられます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.062
+      }
+    ]
   },
   {
     "en": "The man to whom I spoke was very kind.",
     "ja": "私が話しかけた男性はとても親切でした。",
     "blankWord": "whom",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "to whom は spoke to の相手を表します。前置詞を先に置いた形です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.5
+      }
+    ]
   },
   {
     "en": "She has a friend who lives in Canada.",
     "ja": "彼女にはカナダに住んでいる友達がいます。",
     "blankWord": "who",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "who が後ろの節の主語です。「who lives in Canada」は直前の名詞を説明しています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.986
+      }
+    ]
   },
   {
     "en": "I visited the city where my father grew up.",
     "ja": "私は父が育った町を訪れました。",
     "blankWord": "where",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "where は直前の「city」を受け、後ろの節に場所の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.24
+      }
+    ]
   },
   {
     "en": "He studied hard, hoping to pass the exam.",
     "ja": "彼は試験に合格することを願って一生懸命勉強しました。",
     "blankWord": "hoping",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "hoping の主語は He です。試験に合格したいという気持ちが勉強の動作に伴っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.32
+      }
+    ]
   },
   {
     "en": "Being tired, she went to bed early.",
     "ja": "疲れていたので、彼女は早く寝ました。",
     "blankWord": "Being",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "Being tired は、早く寝た理由を表します。疲れていたのは主節の she です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 1.07
+      }
+    ]
   },
   {
     "en": "If I had known the truth, I would not have trusted him.",
     "ja": "もし真実を知っていたら、彼を信頼しなかったでしょう。",
     "blankWord": "known",
-    "category": "仮定法過去完了"
+    "category": "仮定法過去完了",
+    "explanation": "「If I had known the truth」の had は過去の仮定を示します。主節の would not have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.634
+      }
+    ]
   },
   {
     "en": "If I were rich, I could travel around the world.",
     "ja": "もしお金持ちなら、世界中を旅行できるのに。",
     "blankWord": "were",
-    "category": "仮定法過去"
+    "category": "仮定法過去",
+    "explanation": "「If I were rich」は今の事実と異なる仮定です。主節は I could で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.116
+      }
+    ]
   },
   {
     "en": "He speaks English better than I do.",
     "ja": "彼は私より英語を上手に話します。",
     "blankWord": "better",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "better は well の比較級です。than I do の do は speak English の代わりです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.548
+      }
+    ]
   },
   {
     "en": "This is the most interesting book I have ever read.",
     "ja": "これは今まで読んだ中で最も面白い本です。",
     "blankWord": "most",
-    "category": "最上級"
+    "category": "最上級",
+    "explanation": "「This is the most interesting book」に最上級があります。「I have ever read」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.786
+      }
+    ]
   },
   {
     "en": "Little did I know that my life would change that day.",
     "ja": "その日、自分の人生が変わるとは全く知りませんでした。",
     "blankWord": "Little",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "文頭の Little を受けて「Little did I」の順になります。助動詞が主語より先に来ます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.038
+      }
+    ]
   },
   {
     "en": "So tired was he that he fell asleep immediately.",
     "ja": "彼はとても疲れていたので、すぐに眠ってしまいました。",
     "blankWord": "So",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "So tired が先に出て、主語 he の前に was が来ています。後半の that 節が結果です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.236
+      }
+    ]
   },
   {
     "en": "I am happy to help you with your homework.",
     "ja": "あなたの宿題を手伝えてうれしいです。",
     "blankWord": "happy",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「happy to help」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.75
+      }
+    ]
   },
   {
     "en": "She wants to become a teacher in the future.",
     "ja": "彼女は将来教師になりたいと思っています。",
     "blankWord": "become",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「wants to become」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.69
+      }
+    ]
   },
   {
     "en": "I enjoy playing tennis after school.",
     "ja": "私は放課後にテニスをするのを楽しみます。",
     "blankWord": "playing",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「enjoy playing」の playing は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.496
+      }
+    ]
   },
   {
     "en": "He finished writing the report last night.",
     "ja": "彼は昨夜レポートを書き終えました。",
     "blankWord": "writing",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「finished writing」の writing は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.774
+      }
+    ]
   },
   {
     "en": "The students studying in the library are very quiet.",
     "ja": "図書館で勉強している生徒たちはとても静かです。",
     "blankWord": "studying",
-    "category": "現在分詞"
+    "category": "現在分詞",
+    "explanation": "studying 以下は「students」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.172
+      }
+    ]
   },
   {
     "en": "The homework given by the teacher was difficult.",
     "ja": "先生に出された宿題は難しかったです。",
     "blankWord": "given",
-    "category": "過去分詞"
+    "category": "過去分詞",
+    "explanation": "given 以下は「homework」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.898
+      }
+    ]
   },
   {
     "en": "My teacher made me rewrite the essay.",
     "ja": "先生は私にその作文を書き直させました。",
     "blankWord": "made",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「My teacher made me」の後ろは rewrite です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.16
+      }
+    ]
   },
   {
     "en": "I let him use my computer.",
     "ja": "私は彼に自分のコンピューターを使わせました。",
     "blankWord": "let",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「I let him」の後ろは use です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.578
+      }
+    ]
   },
   {
     "en": "You must not use your phone during the test.",
     "ja": "試験中に携帯電話を使ってはいけません。",
     "blankWord": "must",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "must not use は「使ってはいけない」という禁止です。not の位置は must と use の間です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.576
+      }
+    ]
   },
   {
     "en": "You had better finish your homework now.",
     "ja": "今すぐ宿題を終えたほうがいいです。",
     "blankWord": "better",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "had better は助言を表すまとまりです。直後の finish は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.796
+      }
+    ]
   },
   {
     "en": "She can play the piano very well.",
     "ja": "彼女はピアノをとても上手に弾けます。",
     "blankWord": "can",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「can play」の can は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.454
+      }
+    ]
   },
   {
     "en": "This movie is less interesting than I expected.",
     "ja": "この映画は思ったほど面白くありません。",
     "blankWord": "less",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "比較の基準は「than I expected」の部分です。than の前に比較級があります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.904
+      }
+    ]
   },
   {
     "en": "He is the fastest runner on the team.",
     "ja": "彼はチームで一番速いランナーです。",
     "blankWord": "fastest",
-    "category": "最上級"
+    "category": "最上級",
+    "explanation": "「He is the fastest runner」に最上級があります。「on the team」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.528
+      }
+    ]
   },
   {
     "en": "As long as you try, you will improve.",
     "ja": "努力し続ければ、上達します。",
     "blankWord": "long",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "As long as は「〜する限り」。三語で一つの条件を導きます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.494
+      }
+    ]
   },
   {
     "en": "Even if it is difficult, you should not give up.",
     "ja": "たとえ難しくても、あきらめるべきではありません。",
     "blankWord": "Even",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "Even if で「たとえ〜でも」。条件が変わっても後半の内容は変わりません。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.513
+      }
+    ]
   },
   {
     "en": "When I was a child, I often played outside.",
     "ja": "子どもの頃、よく外で遊びました。",
     "blankWord": "When",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "when が導く「When I was a child」は、もう一方の出来事が起こる時を示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.325
+      }
+    ]
   },
   {
     "en": "She is so busy that she cannot join us.",
     "ja": "彼女はとても忙しいので、私たちに参加できません。",
     "blankWord": "so",
-    "category": "結果構文"
+    "category": "結果構文",
+    "explanation": "「She is so busy」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.18
+      }
+    ]
   },
   {
     "en": "He was too nervous to speak in front of the class.",
     "ja": "彼は緊張しすぎてクラスの前で話せませんでした。",
     "blankWord": "too",
-    "category": "too〜to構文"
+    "category": "too〜to構文",
+    "explanation": "「He was too nervous」の too は度が過ぎることを表します。「to speak in front of the class」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.194
+      }
+    ]
   },
   {
     "en": "This room is large enough for everyone.",
     "ja": "この部屋は全員にとって十分広いです。",
     "blankWord": "enough",
-    "category": "enough構文"
+    "category": "enough構文",
+    "explanation": "「This room is large enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.43
+      }
+    ]
   },
   {
     "en": "I regret not studying harder for the exam.",
     "ja": "試験のためにもっと勉強しなかったことを後悔しています。",
     "blankWord": "studying",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「regret not studying」の studying は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.906
+      }
+    ]
   },
   {
     "en": "Please stop talking during the lesson.",
     "ja": "授業中は話すのをやめてください。",
     "blankWord": "talking",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「stop talking」の talking は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.212
+      }
+    ]
   },
   {
     "en": "He was seen leaving the building.",
     "ja": "彼が建物を出るところを見られていました。",
     "blankWord": "seen",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「was seen」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.71
+      }
+    ]
   },
   {
     "en": "The project will be completed by next week.",
     "ja": "そのプロジェクトは来週までに完了する予定です。",
     "blankWord": "completed",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「will be completed」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.764
+      }
+    ]
   },
   {
     "en": "I wish I had more friends to talk with.",
     "ja": "もっと話せる友達がいればいいのに。",
     "blankWord": "wish",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "I wish に続く「I had more friends to talk with」は、今の事実と異なる願いを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.5
+      }
+    ]
   },
   {
     "en": "If only I were better at math.",
     "ja": "もっと数学が得意だったらいいのに。",
     "blankWord": "only",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "If only は「〜でさえあれば」。後ろの「I were better at math」で願いを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.61
+      }
+    ]
   },
   {
     "en": "He acts as if he knew everything.",
     "ja": "彼はまるですべてを知っているかのように振る舞います。",
     "blankWord": "knew",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "「as if he knew everything」の as if は「まるで〜のように」。後ろに主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.578
+      }
+    ]
   },
   {
     "en": "No matter how busy you are, you should take a rest.",
     "ja": "どんなに忙しくても、休憩を取るべきです。",
     "blankWord": "matter",
-    "category": "譲歩表現"
+    "category": "譲歩表現",
+    "explanation": "「No matter how busy you are」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.867
+      }
+    ]
   },
   {
     "en": "This is the school where I studied English.",
     "ja": "ここが私が英語を勉強した学校です。",
     "blankWord": "where",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "where は直前の「school」を受け、後ろの節に場所の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.08
+      }
+    ]
   },
   {
     "en": "It is said that he can solve any problem.",
     "ja": "彼はどんな問題でも解けると言われています。",
     "blankWord": "said",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「is said」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.664
+      }
+    ]
   },
   {
     "en": "He seems to have finished the work.",
     "ja": "彼はその仕事を終えたようです。",
     "blankWord": "seems",
-    "category": "完了不定詞"
+    "category": "完了不定詞",
+    "explanation": "「to have finished」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.662
+      }
+    ]
   },
   {
     "en": "It is easy for students to understand this rule.",
     "ja": "この規則は生徒にとって理解しやすいです。",
     "blankWord": "easy",
-    "category": "It to構文"
+    "category": "It to構文",
+    "explanation": "for students は understand の意味上の主語です。規則を理解するのは学生です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.788
+      }
+    ]
   },
   {
     "en": "It is important that you arrive on time.",
     "ja": "時間通りに到着することが重要です。",
     "blankWord": "important",
-    "category": "It that構文"
+    "category": "It that構文",
+    "explanation": "「It is important」の It は形式主語です。that 以下の内容について「important」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.982
+      }
+    ]
   },
   {
     "en": "The teacher whom we met yesterday was very kind.",
     "ja": "昨日会った先生はとても親切でした。",
     "blankWord": "whom",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "whom の後ろに主語と動詞が続きます。先行詞はその動詞の目的語です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.97
+      }
+    ]
   },
   {
     "en": "The car which is parked over there is mine.",
     "ja": "あそこに止めてある車は私のものです。",
     "blankWord": "which",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "「which is parked over there」が car を説明します。which はこの節の主語です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 1.78
+      }
+    ]
   },
   {
     "en": "The boy who is running in the park is my cousin.",
     "ja": "公園で走っている少年は私のいとこです。",
     "blankWord": "who",
-    "category": "関係代名詞"
+    "category": "関係代名詞",
+    "explanation": "「who is running in the park」が boy を説明します。who はこの節の主語です。",
+    "phraseBreaks": [
+      {
+        "after": 8,
+        "time": 1.818
+      }
+    ]
   },
   {
     "en": "Turning the corner, I saw my friend.",
     "ja": "角を曲がると、友達に会いました。",
     "blankWord": "Turning",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "「Turning the corner」は主節と同じ人の動作を表します。Turning の語尾は -ing です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.174
+      }
+    ]
   },
   {
     "en": "Having done the work, she went home.",
     "ja": "仕事を終えて、彼女は家に帰りました。",
     "blankWord": "Having",
-    "category": "分詞構文"
+    "category": "分詞構文",
+    "explanation": "「Having done the work」の Having と過去分詞は、主節よりも前の出来事を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.273
+      }
+    ]
   },
   {
     "en": "If I were taller, I could play basketball better.",
     "ja": "もっと背が高ければ、もっと上手にバスケットボールができるのに。",
     "blankWord": "were",
-    "category": "仮定法過去"
+    "category": "仮定法過去",
+    "explanation": "「If I were taller」は今の事実と異なる仮定です。主節は I could で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.213
+      }
+    ]
   },
   {
     "en": "If he had left earlier, he would have caught the train.",
     "ja": "もっと早く出発していれば、電車に間に合ったでしょう。",
     "blankWord": "had",
-    "category": "仮定法過去完了"
+    "category": "仮定法過去完了",
+    "explanation": "「If he had left earlier」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.56
+      }
+    ]
   },
   {
     "en": "This question is more difficult than the last one.",
     "ja": "この問題は前のものより難しいです。",
     "blankWord": "more",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "比較の基準は「than the last one」の部分です。than の前に比較級があります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.83
+      }
+    ]
   },
   {
     "en": "She is the most hardworking student in the class.",
     "ja": "彼女はクラスで最も努力家の生徒です。",
     "blankWord": "most",
-    "category": "最上級"
+    "category": "最上級",
+    "explanation": "「She is the most hardworking student」に最上級があります。「in the class」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.084
+      }
+    ]
   },
   {
     "en": "Never did he give up on his dream.",
     "ja": "彼は決して夢をあきらめませんでした。",
     "blankWord": "Never",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "文頭の Never を受けて「Never did he」の順になります。助動詞が主語より先に来ます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.19
+      }
+    ]
   },
   {
     "en": "Only after the meeting did I understand the problem.",
     "ja": "会議の後になって初めてその問題を理解しました。",
     "blankWord": "did",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "「Only after the meeting」を文頭に出したので、後ろは did I ＋動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.35
+      }
+    ]
   },
   {
     "en": "I want to know how to solve this equation.",
     "ja": "この方程式の解き方を知りたいです。",
     "blankWord": "how",
-    "category": "疑問詞＋to不定詞"
+    "category": "疑問詞＋to不定詞",
+    "explanation": "「how to solve this equation」は疑問詞と to 不定詞のまとまりです。how の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.712
+      }
+    ]
   },
   {
     "en": "She plans to study abroad next year.",
     "ja": "彼女は来年留学する予定です。",
     "blankWord": "plans",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「plans to study」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.72
+      }
+    ]
   },
   {
     "en": "I like reading books before going to bed.",
     "ja": "寝る前に本を読むのが好きです。",
     "blankWord": "reading",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「like reading」の reading は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.276
+      }
+    ]
   },
   {
     "en": "He stopped to talk to his teacher.",
     "ja": "彼は先生と話すために立ち止まりました。",
     "blankWord": "talk",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "stopped to talk は「話すために立ち止まった」。stopped talking なら「話すのをやめた」です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.672
+      }
+    ]
   },
   {
     "en": "The girl singing on the stage is my sister.",
     "ja": "ステージで歌っている少女は私の妹です。",
     "blankWord": "singing",
-    "category": "現在分詞"
+    "category": "現在分詞",
+    "explanation": "singing 以下は「girl」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.662
+      }
+    ]
   },
   {
     "en": "The letter written by him was very touching.",
     "ja": "彼によって書かれた手紙はとても感動的でした。",
     "blankWord": "written",
-    "category": "過去分詞"
+    "category": "過去分詞",
+    "explanation": "written 以下は「letter」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.41
+      }
+    ]
   },
   {
     "en": "My parents made me clean my room.",
     "ja": "両親は私に部屋を掃除させました。",
     "blankWord": "made",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「My parents made me」の後ろは clean です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.204
+      }
+    ]
   },
   {
     "en": "I had my friend check my homework.",
     "ja": "私は友達に宿題を確認してもらいました。",
     "blankWord": "had",
-    "category": "使役動詞"
+    "category": "使役動詞",
+    "explanation": "「I had my friend」の後ろは check です。人を表す目的語に続く動詞は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.044
+      }
+    ]
   },
   {
     "en": "You must be quiet in the library.",
     "ja": "図書館では静かにしなければなりません。",
     "blankWord": "must",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「must be」の must は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.13
+      }
+    ]
   },
   {
     "en": "You should finish your work before leaving.",
     "ja": "帰る前に仕事を終えるべきです。",
     "blankWord": "should",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「should finish」の should は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.422
+      }
+    ]
   },
   {
     "en": "He can solve this problem easily.",
     "ja": "彼はこの問題を簡単に解くことができます。",
     "blankWord": "can",
-    "category": "助動詞"
+    "category": "助動詞",
+    "explanation": "「can solve」の can は助動詞です。続く動詞は原形になります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.82
+      }
+    ]
   },
   {
     "en": "This bag is as heavy as that one.",
     "ja": "このバッグはあのバッグと同じくらい重いです。",
     "blankWord": "as",
     "blankOccurrence": 1,
-    "category": "比較"
+    "category": "比較",
+    "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as that one」です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.4
+      }
+    ]
   },
   {
     "en": "She is not as tall as her sister.",
     "ja": "彼女は姉ほど背が高くありません。",
     "blankWord": "as",
     "blankOccurrence": 1,
-    "category": "比較"
+    "category": "比較",
+    "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as her sister」です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.23
+      }
+    ]
   },
   {
     "en": "As soon as the bell rang, the students left the classroom.",
     "ja": "ベルが鳴るとすぐに、生徒たちは教室を出ました。",
     "blankWord": "soon",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "As soon as で「〜するとすぐに」。最初の節は「As soon as the bell rang」までです。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.626
+      }
+    ]
   },
   {
     "en": "Although he was tired, he continued working.",
     "ja": "疲れていましたが、彼は働き続けました。",
     "blankWord": "Although",
-    "category": "接続詞"
+    "category": "接続詞",
+    "explanation": "「Although he was tired」は「〜にもかかわらず」という譲歩の節です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.408
+      }
+    ]
   },
   {
     "en": "If you study hard, you will succeed.",
     "ja": "一生懸命勉強すれば成功します。",
     "blankWord": "If",
-    "category": "条件文"
+    "category": "条件文",
+    "explanation": "「If you study hard」が条件を表す節です。この if 節では現在形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.375
+      }
+    ]
   },
   {
     "en": "I will help you if you need it.",
     "ja": "必要なら手伝います。",
     "blankWord": "if",
-    "category": "条件文"
+    "category": "条件文",
+    "explanation": "「if you need it」が条件を表す節です。この if 節では現在形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.85
+      }
+    ]
   },
   {
     "en": "She was so tired that she fell asleep quickly.",
     "ja": "彼女はとても疲れていたので、すぐに眠ってしまいました。",
     "blankWord": "so",
-    "category": "結果構文"
+    "category": "結果構文",
+    "explanation": "「She was so tired」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.244
+      }
+    ]
   },
   {
     "en": "He is too young to understand this issue.",
     "ja": "彼はこの問題を理解するには若すぎます。",
     "blankWord": "too",
-    "category": "too〜to構文"
+    "category": "too〜to構文",
+    "explanation": "「He is too young」の too は度が過ぎることを表します。「to understand this issue」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.042
+      }
+    ]
   },
   {
     "en": "This box is small enough to carry easily.",
     "ja": "この箱は簡単に運べるほど小さいです。",
     "blankWord": "enough",
-    "category": "enough構文"
+    "category": "enough構文",
+    "explanation": "「This box is small enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.598
+      }
+    ]
   },
   {
     "en": "I remember seeing him at the station.",
     "ja": "駅で彼を見かけたことを覚えています。",
     "blankWord": "seeing",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "「remember seeing」の seeing は動詞に -ing を付け、動作を名詞として表した形です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.3
+      }
+    ]
   },
   {
     "en": "Please try to finish this task today.",
     "ja": "この課題を今日終わらせるようにしてください。",
     "blankWord": "try",
-    "category": "不定詞"
+    "category": "不定詞",
+    "explanation": "「try to finish」の to の直後は動詞の原形です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.628
+      }
+    ]
   },
   {
     "en": "The more you read, the smarter you become.",
     "ja": "読めば読むほど賢くなります。",
     "blankWord": "more",
-    "category": "比較"
+    "category": "比較",
+    "explanation": "「The more you read」と後半の the ＋比較級が対になり、「〜すればするほど」を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.184
+      }
+    ]
   },
   {
     "en": "Hardly had we started when it began to rain.",
     "ja": "私たちが始めた途端に雨が降り始めました。",
     "blankWord": "Hardly",
-    "category": "倒置"
+    "category": "倒置",
+    "explanation": "文頭の Hardly を受けて「Hardly had we」の順になります。助動詞が主語より先に来ます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.456
+      }
+    ]
   },
   {
     "en": "There are many students studying in the library.",
     "ja": "図書館で勉強している生徒がたくさんいます。",
     "blankWord": "There",
-    "category": "存在構文"
+    "category": "存在構文",
+    "explanation": "「There are many students」は存在を表す構文です。動詞の形は後ろの名詞「students」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.28
+      }
+    ]
   },
   {
     "en": "It seems that she knows the answer.",
     "ja": "彼女はその答えを知っているようです。",
     "blankWord": "seems",
-    "category": "形式主語"
+    "category": "形式主語",
+    "explanation": "「It seems」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.66
+      }
+    ]
   },
   {
     "en": "He is used to playing soccer every day.",
     "ja": "彼は毎日サッカーをすることに慣れています。",
     "blankWord": "used",
-    "category": "慣用表現"
+    "category": "慣用表現",
+    "explanation": "be used to は「慣れている」。to は前置詞なので後ろは -ing 形です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.76
+      }
+    ]
   },
   {
     "en": "I am looking forward to meeting you again.",
     "ja": "またあなたに会うのを楽しみにしています。",
     "blankWord": "meeting",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "look forward to の to は前置詞です。後ろは meeting のように -ing 形になります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.184
+      }
+    ]
   },
   {
     "en": "He kept running despite the heavy rain.",
     "ja": "大雨にもかかわらず、彼は走り続けました。",
     "blankWord": "running",
-    "category": "動名詞"
+    "category": "動名詞",
+    "explanation": "kept running は「走り続けた」。despite の後ろは名詞句 the heavy rain です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.04
+      }
+    ]
   },
   {
     "en": "She was asked to answer the question.",
     "ja": "彼女はその質問に答えるよう求められました。",
     "blankWord": "asked",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「was asked」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.82
+      }
+    ]
   },
   {
     "en": "The homework should be completed by tomorrow.",
     "ja": "宿題は明日までに終わらせるべきです。",
     "blankWord": "completed",
-    "category": "受動態"
+    "category": "受動態",
+    "explanation": "「should be completed」が受け身の部分です。be 動詞に過去分詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.762
+      }
+    ]
   },
   {
     "en": "I wish I could play the guitar.",
     "ja": "ギターが弾けたらいいのに。",
     "blankWord": "wish",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "I wish に続く「I could play the guitar」は、今の事実と異なる願いを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.494
+      }
+    ]
   },
   {
     "en": "If only I had studied harder for the test.",
     "ja": "もっと試験のために勉強していればよかったのに。",
     "blankWord": "only",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "If only の後ろは過去完了の had studied です。過去にもっと勉強すればよかったという後悔を表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.6
+      }
+    ]
   },
   {
     "en": "He talks as if he were an expert.",
     "ja": "彼はまるで専門家のように話します。",
     "blankWord": "were",
-    "category": "仮定法"
+    "category": "仮定法",
+    "explanation": "「as if he were an expert」の as if は「まるで〜のように」。後ろに主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.66
+      }
+    ]
   },
   {
     "en": "No matter what you choose, I will support you.",
     "ja": "何を選んでも、私はあなたを応援します。",
     "blankWord": "matter",
-    "category": "譲歩表現"
+    "category": "譲歩表現",
+    "explanation": "「No matter what you choose」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.645
+      }
+    ]
   },
   {
     "en": "This is the place where we used to play.",
     "ja": "ここは私たちがよく遊んだ場所です。",
     "blankWord": "where",
-    "category": "関係副詞"
+    "category": "関係副詞",
+    "explanation": "where は直前の「place」を受け、後ろの節に場所の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.05
+      }
+    ]
   },
   {
     "en": "It is exciting to learn about different cultures through English.",
     "ja": "英語を通してさまざまな文化について学ぶのはわくわくします。",
     "blankWord": "exciting",
-    "category": "It to構文"
+    "category": "It to構文",
+    "explanation": "It は形式主語です。「to learn about different cultures through English」が exciting の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.962
+      },
+      {
+        "after": 8,
+        "time": 2.686
+      }
+    ]
   },
   {
     "en": "It was careless of me to leave my notebook on the train.",
     "ja": "電車にノートを置き忘れたのは私の不注意でした。",
     "blankWord": "careless",
-    "category": "It to構文"
+    "category": "It to構文",
+    "explanation": "It は形式主語です。「to leave my notebook on the train」が careless の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.3
+      },
+      {
+        "after": 9,
+        "time": 2.308
+      }
+    ]
   },
   {
     "en": "The doctor suggested that he stay in bed for a few days.",
     "ja": "医者は彼が2、3日ベッドで休むように勧めました。",
     "blankWord": "stay",
-    "category": "仮定法現在"
+    "category": "仮定法現在",
+    "explanation": "提案や必要性を示す that 節で「he stay」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.462
+      },
+      {
+        "after": 8,
+        "time": 2.506
+      }
+    ]
   },
   {
     "en": "It is essential that every student be on time for the presentation.",
     "ja": "発表にはすべての生徒が時間通りに来ることが不可欠です。",
     "blankWord": "be",
-    "category": "仮定法現在"
+    "category": "仮定法現在",
+    "explanation": "提案や必要性を示す that 節で「every student be」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.004
+      },
+      {
+        "after": 9,
+        "time": 2.68
+      }
+    ]
   },
   {
     "en": "She had already left when I called her.",
     "ja": "私が彼女に電話したとき、彼女はすでに出発していました。",
     "blankWord": "had",
-    "category": "過去完了"
+    "category": "過去完了",
+    "explanation": "「had already left」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.274
+      }
+    ]
   },
   {
     "en": "I realized that I had forgotten my wallet at home.",
     "ja": "私は財布を家に忘れてきたことに気づきました。",
     "blankWord": "forgotten",
-    "category": "過去完了"
+    "category": "過去完了",
+    "explanation": "「had forgotten」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.82
+      }
+    ]
   },
   {
     "en": "It was Tom that broke the window during practice.",
     "ja": "練習中に窓を割ったのはトムでした。",
     "blankWord": "that",
-    "category": "It that構文"
+    "category": "強調構文",
+    "explanation": "It was Tom that ... は Tom を強調する構文です。Tom broke the window ... の主語を取り出しています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.79
+      }
+    ]
   },
   {
     "en": "It is in this room that we usually practice speaking English.",
     "ja": "私たちが普段英語を話す練習をしているのはこの部屋です。",
     "blankWord": "that",
-    "category": "It that構文"
+    "category": "強調構文",
+    "explanation": "It is in this room that ... は場所を強調する構文です。強調されるのは in this room 全体です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.18
+      }
+    ]
   },
   {
     "en": "Can you tell me what time the store closes?",
     "ja": "その店が何時に閉まるのか教えてくれますか。",
     "blankWord": "what",
-    "category": "間接疑問"
+    "category": "間接疑問",
+    "explanation": "「what time the store closes」では、疑問詞の後ろが「the store closes」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.81
+      }
+    ]
   },
   {
     "en": "Do you remember how long the movie was?",
     "ja": "その映画がどのくらいの長さだったか覚えていますか。",
     "blankWord": "how",
-    "category": "間接疑問"
+    "category": "間接疑問",
+    "explanation": "「how long the movie was」では、疑問詞の後ろが「the movie was」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.906
+      }
+    ]
   },
   {
     "en": "He taught me where to get affordable textbooks.",
     "ja": "彼は手ごろな教科書をどこで手に入れられるか教えてくれました。",
     "blankWord": "where",
-    "category": "疑問詞＋to不定詞"
+    "category": "疑問詞＋to不定詞",
+    "explanation": "「where to get affordable textbooks」は疑問詞と to 不定詞のまとまりです。where の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.69
+      }
+    ]
   },
   {
     "en": "We discussed what to write in the final paragraph.",
     "ja": "私たちは最後の段落に何を書くべきか話し合いました。",
     "blankWord": "what",
-    "category": "疑問詞＋to不定詞"
+    "category": "疑問詞＋to不定詞",
+    "explanation": "「what to write in the final paragraph」は疑問詞と to 不定詞のまとまりです。what の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.842
+      }
+    ]
   },
   {
     "en": "The new schedule made it possible for us to practice every day.",
     "ja": "新しい予定表のおかげで、私たちは毎日練習できるようになりました。",
     "blankWord": "possible",
-    "category": "形式目的語"
+    "category": "形式目的語",
+    "explanation": "「The new schedule made it possible」の it は形式目的語です。後ろの「for us to practice every day」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.048
+      }
+    ]
   },
   {
     "en": "I consider it important that everyone share their ideas.",
     "ja": "私はみんなが自分の考えを共有することが重要だと考えています。",
     "blankWord": "important",
-    "category": "形式目的語"
+    "category": "形式目的語",
+    "explanation": "「I consider it important」の it は形式目的語です。後ろの「that everyone share their ideas」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.512
+      }
+    ]
   },
   {
     "en": "There were several questions left at the end of the class.",
     "ja": "授業の終わりには、いくつかの質問が残っていました。",
     "blankWord": "There",
-    "category": "存在構文"
+    "category": "存在構文",
+    "explanation": "「There were several questions left」は存在を表す構文です。動詞の形は後ろの名詞「questions」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.802
+      }
+    ]
   },
   {
     "en": "There has been a big change in my study routine this month.",
     "ja": "今月、私の勉強習慣には大きな変化がありました。",
     "blankWord": "There",
-    "category": "存在構文"
+    "category": "存在構文",
+    "explanation": "「There has been a big change」は存在を表す構文です。動詞の形は後ろの名詞「change」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.46
+      },
+      {
+        "after": 10,
+        "time": 2.692
+      }
+    ]
   },
   {
     "en": "We watched the birds fly over the lake.",
     "ja": "私たちは鳥たちが湖の上を飛ぶのを眺めました。",
     "blankWord": "fly",
-    "category": "知覚動詞"
+    "category": "知覚動詞",
+    "explanation": "「watched the birds fly」では、fly の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.31
+      }
+    ]
   },
   {
     "en": "I felt the ground shake during the earthquake.",
     "ja": "地震の間、私は地面が揺れるのを感じました。",
     "blankWord": "shake",
-    "category": "知覚動詞"
+    "category": "知覚動詞",
+    "explanation": "「felt the ground shake」では、shake の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.42
+      }
+    ]
   },
   {
     "en": "It is important to finish your homework before dinner.",
     "ja": "夕食前に宿題を終えることは重要です。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to finish your homework before dinner」が important の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.978
+      },
+      {
+        "after": 7,
+        "time": 2.22
+      }
+    ]
   },
   {
     "en": "It was surprising that he passed the exam.",
     "ja": "彼が試験に合格したのは驚きだった。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It was surprising」の It は形式主語です。that 以下の内容について「surprising」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.15
+      }
+    ]
   },
   {
     "en": "I don’t know where she bought that book.",
     "ja": "彼女がその本をどこで買ったのか分からない。",
     "blankWord": "where",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「where she bought that book」では、疑問詞の後ろが「she bought」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.6
+      }
+    ]
   },
   {
     "en": "He asked me what to do next.",
     "ja": "彼は次に何をすべきか私に尋ねた。",
     "blankWord": "what",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「what to do next」は疑問詞と to 不定詞のまとまりです。what の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.73
+      }
+    ]
   },
   {
     "en": "I found it difficult to understand the lecture.",
     "ja": "その講義を理解するのは難しいと感じた。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「I found it difficult」の it は形式目的語です。後ろの「to understand the lecture」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.194
+      }
+    ]
   },
   {
     "en": "There are many students in the library after school.",
     "ja": "放課後、図書館には多くの生徒がいる。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「There are many students」は存在を表す構文です。動詞の形は後ろの名詞「students」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.264
+      }
+    ]
   },
   {
     "en": "I saw him enter the classroom quietly.",
     "ja": "私は彼が静かに教室に入るのを見た。",
     "blankWord": "enter",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「saw him enter」では、enter の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.69
+      }
+    ]
   },
   {
     "en": "It is necessary that every student be on time.",
     "ja": "すべての生徒が時間通りに来ることが必要だ。",
     "blankWord": "be",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「every student be」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.19
+      }
+    ]
   },
   {
     "en": "She had already left when I arrived at the station.",
     "ja": "私が駅に着いたとき、彼女はすでに出発していた。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「had already left」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.294
+      }
+    ]
   },
   {
     "en": "It is fun to play soccer with my friends after school.",
     "ja": "放課後に友達とサッカーをするのは楽しい。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to play soccer with my friends after school」が fun の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.666
+      },
+      {
+        "after": 6,
+        "time": 1.5
+      }
+    ]
   },
   {
     "en": "It is true that he practices every day.",
     "ja": "彼が毎日練習しているのは本当だ。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It is true」の It は形式主語です。that 以下の内容について「true」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.7
+      }
+    ]
   },
   {
     "en": "Do you know how she solved the problem?",
     "ja": "彼女がその問題をどう解いたのか知っていますか。",
     "blankWord": "how",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「how she solved the problem」では、疑問詞の後ろが「she solved」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.6
+      }
+    ]
   },
   {
     "en": "He couldn’t decide which to choose for his project.",
     "ja": "彼はプロジェクトのためにどれを選ぶべきか決められなかった。",
     "blankWord": "which",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「which to choose for his project」は疑問詞と to 不定詞のまとまりです。which の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.088
+      }
+    ]
   },
   {
     "en": "She made it clear that she would join the club.",
     "ja": "彼女はそのクラブに入るつもりだと明らかにした。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「She made it clear」の it は形式目的語です。後ろの「that she would join the club」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.104
+      }
+    ]
   },
   {
     "en": "There was a meeting in the classroom yesterday.",
     "ja": "昨日、その教室で会議があった。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「There was a meeting」は存在を表す構文です。動詞の形は後ろの名詞「meeting」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.89
+      }
+    ]
   },
   {
     "en": "I heard someone call my name in the hallway.",
     "ja": "廊下で誰かが私の名前を呼ぶのを聞いた。",
     "blankWord": "call",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「heard someone call」では、call の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.63
+      }
+    ]
   },
   {
     "en": "It is essential that he study for the final exam.",
     "ja": "彼が期末試験のために勉強することは不可欠だ。",
     "blankWord": "study",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「he study」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.006
+      }
+    ]
   },
   {
     "en": "By the time the class started, I had finished my report.",
     "ja": "授業が始まるまでに、私はレポートを終えていた。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「had finished」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.85
+      }
+    ]
   },
   {
     "en": "It is hard to speak English in front of many people.",
     "ja": "多くの人の前で英語を話すのは難しい。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to speak English in front of many people」が hard の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.65
+      },
+      {
+        "after": 6,
+        "time": 1.668
+      }
+    ]
   },
   {
     "en": "It is obvious that she is the best player on the team.",
     "ja": "彼女がチームで一番の選手であることは明らかだ。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It is obvious」の It は形式主語です。that 以下の内容について「obvious」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.002
+      },
+      {
+        "after": 9,
+        "time": 2.34
+      }
+    ]
   },
   {
     "en": "It is difficult to remember all the new words.",
     "ja": "すべての新しい単語を覚えるのは難しい。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to remember all the new words」が difficult の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.926
+      }
+    ]
   },
   {
     "en": "It was clear that the teacher was angry.",
     "ja": "先生が怒っていたのは明らかだった。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It was clear」の It は形式主語です。that 以下の内容について「clear」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.81
+      }
+    ]
   },
   {
     "en": "Can you tell me why he was absent yesterday?",
     "ja": "なぜ彼が昨日欠席したのか教えてくれますか。",
     "blankWord": "why",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「why he was absent yesterday」では、疑問詞の後ろが「he was」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.8
+      }
+    ]
   },
   {
     "en": "She is thinking about where to spend her summer vacation.",
     "ja": "彼女は夏休みをどこで過ごすか考えている。",
     "blankWord": "where",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「where to spend her summer vacation」は疑問詞と to 不定詞のまとまりです。where の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.154
+      }
+    ]
   },
   {
     "en": "I consider it important to review lessons every day.",
     "ja": "毎日復習することが重要だと私は考える。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「I consider it important」の it は形式目的語です。後ろの「to review lessons every day」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.486
+      }
+    ]
   },
   {
     "en": "There is a new student in our class.",
     "ja": "私たちのクラスに新しい生徒がいる。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「There is a new student」は存在を表す構文です。動詞の形は後ろの名詞「student」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.228
+      }
+    ]
   },
   {
     "en": "We watched the players practice on the field.",
     "ja": "私たちは選手たちがグラウンドで練習するのを見た。",
     "blankWord": "practice",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「watched the players practice」では、practice の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.308
+      }
+    ]
   },
   {
     "en": "It is important that she arrive early for the meeting.",
     "ja": "彼女が会議に早く到着することが重要だ。",
     "blankWord": "arrive",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「she arrive」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.998
+      }
+    ]
   },
   {
     "en": "He had finished his homework before dinner.",
     "ja": "彼は夕食前に宿題を終えていた。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「had finished」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.612
+      }
+    ]
   },
   {
     "en": "It is exciting to learn new things in science class.",
     "ja": "理科の授業で新しいことを学ぶのはわくわくする。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to learn new things in science class」が exciting の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.972
+      },
+      {
+        "after": 7,
+        "time": 1.94
+      }
+    ]
   },
   {
     "en": "It seems that he forgot his notebook.",
     "ja": "彼はノートを忘れたようだ。",
     "blankWord": "that",
-    "category": "It that構文",
-    "difficulty": "medium"
+    "category": "形式主語",
+    "difficulty": "medium",
+    "explanation": "「It seems」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.654
+      }
+    ]
   },
   {
     "en": "I wonder when the next test will be held.",
     "ja": "次のテストがいつ行われるのか気になる。",
     "blankWord": "when",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「when the next test will be held」では、疑問詞の後ろが「the next test will be held」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.59
+      }
+    ]
   },
   {
     "en": "He doesn’t know how to use this software.",
     "ja": "彼はこのソフトの使い方を知らない。",
     "blankWord": "how",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「how to use this software」は疑問詞と to 不定詞のまとまりです。how の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.83
+      }
+    ]
   },
   {
     "en": "The teacher made it easy to understand the problem.",
     "ja": "先生はその問題を理解しやすくした。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「The teacher made it easy」の it は形式目的語です。後ろの「to understand the problem」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.432
+      }
+    ]
   },
   {
     "en": "There were many books on the desk.",
     "ja": "机の上にはたくさんの本があった。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「There were many books」は存在を表す構文です。動詞の形は後ろの名詞「books」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.058
+      }
+    ]
   },
   {
     "en": "I felt the ground shake during the earthquake.",
     "ja": "地震の間、地面が揺れるのを感じた。",
     "blankWord": "shake",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「felt the ground shake」では、shake の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.42
+      }
+    ]
   },
   {
     "en": "It is necessary that he be careful with his work.",
     "ja": "彼が仕事で注意深くあることが必要だ。",
     "blankWord": "be",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「he be」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.186
+      }
+    ]
   },
   {
     "en": "She had never seen such a beautiful view before.",
     "ja": "彼女はそれまでそんなに美しい景色を見たことがなかった。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「had never seen」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.192
+      }
+    ]
   },
   {
     "en": "It is useful to take notes during the lesson.",
     "ja": "授業中にメモを取ることは役に立つ。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to take notes during the lesson」が useful の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.936
+      }
+    ]
   },
   {
     "en": "It is certain that they will win the game.",
     "ja": "彼らが試合に勝つのは確実だ。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It is certain」の It は形式主語です。that 以下の内容について「certain」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.81
+      }
+    ]
   },
   {
     "en": "It is essential to consider all possible outcomes before making a decision.",
     "ja": "決定を下す前にすべての可能な結果を考慮することは不可欠だ。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "It は形式主語です。「to consider all possible outcomes before making a decision」が essential の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.986
+      },
+      {
+        "after": 8,
+        "time": 3.148
+      }
+    ]
   },
   {
     "en": "It was unexpected that the presentation ended so quickly.",
     "ja": "発表がこんなに早く終わったのは予想外だった。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It was unexpected」の It は形式主語です。that 以下の内容について「unexpected」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.36
+      }
+    ]
   },
   {
     "en": "I have no idea why he refused to join the discussion.",
     "ja": "なぜ彼が議論への参加を拒否したのか全く分からない。",
     "blankWord": "why",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「why he refused to join the discussion」では、疑問詞の後ろが「he refused」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.14
+      }
+    ]
   },
   {
     "en": "She couldn’t decide which to choose among the many options.",
     "ja": "多くの選択肢の中からどれを選ぶべきか決められなかった。",
     "blankWord": "which",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「which to choose among the many options」は疑問詞と to 不定詞のまとまりです。which の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.152
+      }
+    ]
   },
   {
     "en": "The teacher made it clear that cheating would not be tolerated.",
     "ja": "不正行為は許されないことを先生は明確にした。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「The teacher made it clear」の it は形式目的語です。後ろの「that cheating would not be tolerated」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.512
+      }
+    ]
   },
   {
     "en": "There remains a serious problem that must be solved immediately.",
     "ja": "すぐに解決しなければならない重大な問題が残っている。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "「There remains a serious problem」は存在を表す構文です。動詞の形は後ろの名詞「problem」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 2.0
+      }
+    ]
   },
   {
     "en": "I noticed him leave the room without saying anything.",
     "ja": "彼が何も言わずに部屋を出るのに気づいた。",
     "blankWord": "leave",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「noticed him leave」では、leave の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.642
+      }
+    ]
   },
   {
     "en": "It is vital that every participant follow the instructions carefully.",
     "ja": "すべての参加者が指示に注意深く従うことが重要だ。",
     "blankWord": "follow",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「every participant follow」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.844
+      }
+    ]
   },
   {
     "en": "By the time the teacher arrived, the students had already started the discussion.",
     "ja": "先生が到着したときには、生徒たちはすでに議論を始めていた。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「had already started」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.984
+      }
+    ]
   },
   {
     "en": "It is challenging to express complex ideas in a foreign language.",
     "ja": "外国語で複雑な考えを表現するのは難しい。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "It は形式主語です。「to express complex ideas in a foreign language」が challenging の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.05
+      },
+      {
+        "after": 7,
+        "time": 2.934
+      }
+    ]
   },
   {
     "en": "It appears that the results were influenced by external factors.",
     "ja": "結果は外的要因の影響を受けたようだ。",
     "blankWord": "that",
-    "category": "It that構文",
-    "difficulty": "medium"
+    "category": "形式主語",
+    "difficulty": "medium",
+    "explanation": "「It appears」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.73
+      },
+      {
+        "after": 7,
+        "time": 2.332
+      }
+    ]
   },
   {
     "en": "Can you explain how the experiment was conducted?",
     "ja": "その実験がどのように行われたのか説明できますか。",
     "blankWord": "how",
     "category": "間接疑問",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「how the experiment was conducted」では、疑問詞の後ろが「the experiment was conducted」という主語・動詞の順です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.02
+      }
+    ]
   },
   {
     "en": "He is unsure what to write in his report.",
     "ja": "彼はレポートに何を書くべきか分かっていない。",
     "blankWord": "what",
     "category": "疑問詞＋to不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「what to write in his report」は疑問詞と to 不定詞のまとまりです。what の直後に to が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.9
+      }
+    ]
   },
   {
     "en": "We found it impossible to complete the task within the time limit.",
     "ja": "制限時間内にその課題を終えるのは不可能だと分かった。",
     "blankWord": "it",
     "category": "形式目的語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「We found it impossible」の it は形式目的語です。後ろの「to complete the task within the time limit」が具体的な内容です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.478
+      },
+      {
+        "after": 8,
+        "time": 2.674
+      }
+    ]
   },
   {
     "en": "There exists a strong relationship between effort and achievement.",
     "ja": "努力と成果の間には強い関係が存在する。",
     "blankWord": "There",
     "category": "存在構文",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "「There exists a strong relationship」は存在を表す構文です。動詞の形は後ろの名詞「relationship」に対応します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 2.116
+      }
+    ]
   },
   {
     "en": "She heard someone knock on the door late at night.",
     "ja": "彼女は夜遅くに誰かがドアをノックするのを聞いた。",
     "blankWord": "knock",
     "category": "知覚動詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「heard someone knock」では、knock の動作をする人や物が知覚動詞の目的語です。ここでは動詞の原形を使います。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 1.85
+      }
+    ]
   },
   {
     "en": "It is crucial that the data be analyzed with great care.",
     "ja": "そのデータは細心の注意を払って分析されることが重要だ。",
     "blankWord": "be",
     "category": "仮定法現在",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "提案や必要性を示す that 節で「the data be analyzed」と動詞の原形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.934
+      },
+      {
+        "after": 8,
+        "time": 2.354
+      }
+    ]
   },
   {
     "en": "He had never experienced such difficulty before he started the project.",
     "ja": "そのプロジェクトを始める前、彼はそのような困難を経験したことがなかった。",
     "blankWord": "had",
     "category": "過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「had never experienced」は過去完了です。過去の基準時点より前の出来事や経験を表します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.624
+      }
+    ]
   },
   {
     "en": "It is beneficial to review your notes regularly.",
     "ja": "定期的にノートを見直すことは有益だ。",
     "blankWord": "to",
     "category": "It to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "It は形式主語です。「to review your notes regularly」が beneficial の対象です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.176
+      }
+    ]
   },
   {
     "en": "It is evident that practice plays a key role in language learning.",
     "ja": "練習が言語学習において重要な役割を果たすことは明らかだ。",
     "blankWord": "that",
     "category": "It that構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It is evident」の It は形式主語です。that 以下の内容について「evident」と述べています。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.888
+      },
+      {
+        "after": 9,
+        "time": 2.57
+      }
+    ]
   },
   {
     "en": "If I had more free time, I would learn another language.",
     "ja": "もっと自由な時間があれば、別の言語を学ぶだろう。",
     "blankWord": "had",
     "category": "仮定法過去",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If I had more free time」は今の事実と異なる仮定です。主節は I would で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.762
+      }
+    ]
   },
   {
     "en": "If he were more careful, he would not make so many mistakes.",
     "ja": "彼がもっと注意深ければ、そんなに多くのミスはしないだろう。",
     "blankWord": "were",
     "category": "仮定法過去",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If he were more careful」は今の事実と異なる仮定です。主節は he would で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.502
+      }
+    ]
   },
   {
     "en": "If we lived closer to the station, we could walk there.",
     "ja": "もし駅の近くに住んでいれば、そこまで歩いて行けるのに。",
     "blankWord": "lived",
     "category": "仮定法過去",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If we lived closer to the station」は今の事実と異なる仮定です。主節は we could で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.266
+      }
+    ]
   },
   {
     "en": "If they had followed the map, they would not have gotten lost.",
     "ja": "もし彼らが地図に従っていたら、道に迷わなかっただろう。",
     "blankWord": "had",
     "category": "仮定法過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If they had followed the map」の had は過去の仮定を示します。主節の would not have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.678
+      }
+    ]
   },
   {
     "en": "If I had brought my umbrella, I would have stayed dry.",
     "ja": "もし傘を持ってきていたら、ぬれずに済んだだろう。",
     "blankWord": "brought",
     "category": "仮定法過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If I had brought my umbrella」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.785
+      }
+    ]
   },
   {
     "en": "If she had listened to your advice, she would have avoided the problem.",
     "ja": "もし彼女があなたの助言を聞いていたら、その問題を避けられただろう。",
     "blankWord": "listened",
     "category": "仮定法過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If she had listened to your advice」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.105
+      }
+    ]
   },
   {
     "en": "I have already read that book twice.",
     "ja": "私はすでにその本を2回読んだことがある。",
     "blankWord": "already",
     "category": "現在完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「have already read」が現在完了の形です。twice が回数を表します。read は過去分詞で、発音は red と同じです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.028
+      }
+    ]
   },
   {
     "en": "We have known each other since elementary school.",
     "ja": "私たちは小学校以来ずっと知り合いだ。",
     "blankWord": "since",
     "category": "現在完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「have known」が現在完了の形です。since は始点を示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.244
+      }
+    ]
   },
   {
     "en": "Have you finished your project yet?",
     "ja": "あなたはもうプロジェクトを終えましたか。",
     "blankWord": "yet",
     "category": "現在完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「Have you finished」が現在完了の形です。文末の yet は「もう」という意味です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.9
+      }
+    ]
   },
   {
     "en": "What she said made everyone laugh.",
     "ja": "彼女が言ったことはみんなを笑わせた。",
     "blankWord": "What",
     "category": "名詞節",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「What she said」が名詞節です。この文では主語です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.77
+      }
+    ]
   },
   {
     "en": "Whether we can finish on time depends on the weather.",
     "ja": "時間通りに終えられるかどうかは天気次第だ。",
     "blankWord": "Whether",
     "category": "名詞節",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Whether we can finish on time」が名詞節です。この文では主語です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.86
+      }
+    ]
   },
   {
     "en": "The problem is that nobody knows the answer.",
     "ja": "問題は、だれもその答えを知らないことだ。",
     "blankWord": "that",
     "category": "名詞節",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「that nobody knows the answer」が名詞節です。この文では補語です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.852
+      }
+    ]
   },
   {
     "en": "It seems that the meeting has been canceled.",
     "ja": "会議は中止になったようだ。",
     "blankWord": "seems",
     "category": "形式主語",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It seems」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.662
+      }
+    ]
   },
   {
     "en": "It appears that someone left the window open.",
     "ja": "だれかが窓を開けたままにしたようだ。",
     "blankWord": "appears",
     "category": "形式主語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It appears」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.71
+      }
+    ]
   },
   {
     "en": "It turned out that the keys were in my bag.",
     "ja": "結局、鍵は私のかばんの中にあったことが分かった。",
     "blankWord": "turned",
     "category": "形式主語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It turned out」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.732
+      }
+    ]
   },
   {
     "en": "Unless you leave now, you will miss the last bus.",
     "ja": "今出発しなければ、終バスに乗り遅れるだろう。",
     "blankWord": "Unless",
     "category": "条件文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "Unless は「〜しなければ」。条件の部分は「Unless you leave now」までです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.528
+      }
+    ]
   },
   {
     "en": "You may use this room provided that you keep it clean.",
     "ja": "きれいに使うなら、この部屋を使ってよい。",
     "blankWord": "provided",
     "category": "条件文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "provided that は「〜という条件で」。部屋を使ってよい条件が後ろに続きます。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.328
+      }
+    ]
   },
   {
     "en": "If you heat ice, it melts.",
     "ja": "氷を熱すると、それは溶ける。",
     "blankWord": "If",
     "category": "条件文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「If you heat ice」が条件を表す節です。この if 節では現在形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.134
+      }
+    ]
   },
   {
     "en": "The man talking with our teacher is my uncle.",
     "ja": "私たちの先生と話している男性は私のおじです。",
     "blankWord": "talking",
     "category": "現在分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "talking 以下は「man」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.782
+      }
+    ]
   },
   {
     "en": "Look at the children running in the park.",
     "ja": "公園を走っている子どもたちを見てください。",
     "blankWord": "running",
     "category": "現在分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "running 以下は「children」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.18
+      }
+    ]
   },
   {
     "en": "The train arriving at platform 3 is bound for Sendai.",
     "ja": "3番線に到着する電車は仙台行きです。",
     "blankWord": "arriving",
     "category": "現在分詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "arriving 以下は「train」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.22
+      }
+    ]
   },
   {
     "en": "The pictures taken during the trip were beautiful.",
     "ja": "旅行中に撮られた写真は美しかった。",
     "blankWord": "taken",
     "category": "過去分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "taken 以下は「pictures」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.932
+      }
+    ]
   },
   {
     "en": "The language spoken in that region is difficult for me.",
     "ja": "その地域で話されている言語は私には難しい。",
     "blankWord": "spoken",
     "category": "過去分詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "spoken 以下は「language」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.09
+      }
+    ]
   },
   {
     "en": "The report written in English was easy to read.",
     "ja": "英語で書かれたその報告書は読みやすかった。",
     "blankWord": "written",
     "category": "過去分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "written 以下は「report」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.736
+      }
+    ]
   },
   {
     "en": "She saved money so that she could study abroad.",
     "ja": "彼女は留学できるようにお金をためた。",
     "blankWord": "so",
     "category": "目的構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「so that she could study abroad」が目的を表します。so that の後ろには主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.11
+      }
+    ]
   },
   {
     "en": "I got up early in order to catch the first train.",
     "ja": "始発電車に乗るために私は早起きした。",
     "blankWord": "order",
     "category": "目的構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「in order to catch the first train」が目的を表します。to の後ろには動詞の原形が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.03
+      }
+    ]
   },
   {
     "en": "He practiced every day to improve his pronunciation.",
     "ja": "彼は発音を良くするために毎日練習した。",
     "blankWord": "to",
     "category": "目的構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「to improve his pronunciation」が目的を表します。to の後ろには動詞の原形が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.51
+      }
+    ]
   },
   {
     "en": "The box was so heavy that I could not lift it.",
     "ja": "その箱はとても重かったので、私は持ち上げることができなかった。",
     "blankWord": "so",
     "category": "結果構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「The box was so heavy」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.524
+      }
+    ]
   },
   {
     "en": "It was such an interesting story that I read it twice.",
     "ja": "それはとても面白い話だったので、私は2回読んだ。",
     "blankWord": "such",
     "category": "結果構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It was such an interesting story」の such の後ろは冠詞・形容詞・名詞の順です。that 以下が結果です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.906
+      }
+    ]
   },
   {
     "en": "He spoke so fast that I could not understand him.",
     "ja": "彼はとても速く話したので、私は理解できなかった。",
     "blankWord": "fast",
     "category": "結果構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「He spoke so fast」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.412
+      }
+    ]
   },
   {
     "en": "Both reading and writing are important for language learning.",
     "ja": "読むことと書くことの両方が語学学習には重要だ。",
     "blankWord": "Both",
     "category": "相関接続詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「Both … and」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.44
+      }
+    ]
   },
   {
     "en": "Whether you win or lose, you should do your best.",
     "ja": "勝っても負けても、最善を尽くすべきだ。",
     "blankWord": "Whether",
     "category": "相関接続詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Whether … or」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.662
+      }
+    ]
   },
   {
     "en": "Not only did she apologize, but she also fixed the mistake.",
     "ja": "彼女は謝っただけでなく、その間違いも直した。",
     "blankWord": "Not",
     "category": "相関接続詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "Not only が先頭にあるので、前半は did she apologize と倒置し、後半は she also fixed の順です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 2.096
+      }
+    ]
   },
   {
     "en": "She was happy to have passed the entrance exam.",
     "ja": "彼女は入学試験に合格していてうれしかった。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「to have passed」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.896
+      }
+    ]
   },
   {
     "en": "The thief is believed to have escaped through the window.",
     "ja": "その泥棒は窓から逃げたと考えられている。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "hard"
+    "difficulty": "hard",
+    "explanation": "「to have escaped」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.202
+      }
+    ]
   },
   {
     "en": "I am sorry to have caused you so much trouble.",
     "ja": "あなたにそんなに迷惑をかけてしまって申し訳ありません。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「to have caused」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.77
+      }
+    ]
   },
   {
     "en": "She appears to have forgotten the appointment.",
     "ja": "彼女はその約束を忘れてしまったようだ。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「to have forgotten」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.79
+      }
+    ]
   },
   {
     "en": "He is old enough to travel by himself.",
     "ja": "彼は一人で旅行できるほど十分に大人だ。",
     "blankWord": "enough",
     "category": "enough構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「He is old enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.01
+      }
+    ]
   },
   {
     "en": "The water was warm enough to swim in.",
     "ja": "その水は泳げるほど十分に暖かかった。",
     "blankWord": "enough",
     "category": "enough構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「The water was warm enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.488
+      }
+    ]
   },
   {
     "en": "She spoke slowly enough for everyone to understand.",
     "ja": "彼女はみんなが理解できるほど十分にゆっくり話した。",
     "blankWord": "enough",
     "category": "enough構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「She spoke slowly enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.54
+      }
+    ]
   },
   {
     "en": "The bag was too heavy for me to carry.",
     "ja": "そのかばんは私が運ぶには重すぎた。",
     "blankWord": "too",
     "category": "too〜to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「The bag was too heavy」の too は度が過ぎることを表します。「for me to carry」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.422
+      }
+    ]
   },
   {
     "en": "It was too dark to read the sign.",
     "ja": "暗すぎてその標識を読むことができなかった。",
     "blankWord": "too",
     "category": "too〜to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It was too dark」の too は度が過ぎることを表します。「to read the sign」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.02
+      }
+    ]
   },
   {
     "en": "She was too busy to answer my email.",
     "ja": "彼女は忙しすぎて私のメールに返事ができなかった。",
     "blankWord": "too",
     "category": "too〜to構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「She was too busy」の too は度が過ぎることを表します。「to answer my email」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.192
+      }
+    ]
   },
   {
     "en": "You had better finish your homework now.",
     "ja": "今すぐ宿題を終えたほうがよい。",
     "blankWord": "better",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "had better は助言を表すまとまりです。直後の finish は原形です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.796
+      }
+    ]
   },
   {
     "en": "I cannot help laughing when I hear that joke.",
     "ja": "その冗談を聞くと笑わずにはいられない。",
     "blankWord": "help",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "cannot help laughing は「笑わずにはいられない」。help に -ing 形が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.44
+      }
+    ]
   },
   {
     "en": "You are supposed to wear a uniform at this school.",
     "ja": "この学校では制服を着ることになっている。",
     "blankWord": "supposed",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "be supposed to wear は、着用する決まりがあることを表します。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 1.998
+      }
+    ]
   },
   {
     "en": "Mt. Fuji is the highest mountain in Japan.",
     "ja": "富士山は日本で最も高い山です。",
     "blankWord": "highest",
     "category": "最上級",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "the highest mountain は「最も高い山」。比較する範囲は in Japan です。Mt. は Mount の略です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.15
+      }
+    ]
   },
   {
     "en": "This was the most difficult question on the test.",
     "ja": "これはそのテストで最も難しい問題だった。",
     "blankWord": "most",
     "category": "最上級",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「This was the most difficult question」に最上級があります。「on the test」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.05
+      }
+    ]
   },
   {
     "en": "Sunday is the busiest day of the week for this store.",
     "ja": "日曜日はこの店にとって一週間で最も忙しい日だ。",
     "blankWord": "busiest",
     "category": "最上級",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Sunday is the busiest day of the week」に最上級があります。「for this store」の部分が比較する範囲を示します。",
+    "phraseBreaks": [
+      {
+        "after": 8,
+        "time": 2.198
+      }
+    ]
   },
   {
     "en": "Even if it rains tomorrow, we will go on the trip.",
     "ja": "たとえ明日雨が降っても、私たちはその旅行に行くつもりだ。",
     "blankWord": "Even",
     "category": "譲歩表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "Even if で「たとえ〜でも」。条件が変わっても後半の内容は変わりません。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.731
+      }
+    ]
   },
   {
     "en": "However hard he tried, he could not open the jar.",
     "ja": "どんなに彼が頑張っても、その瓶を開けることはできなかった。",
     "blankWord": "However",
     "category": "譲歩表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「However hard he tried」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.64
+      }
+    ]
   },
   {
     "en": "Whoever wins the game, we will celebrate together.",
     "ja": "だれが試合に勝っても、私たちは一緒に祝うつもりだ。",
     "blankWord": "Whoever",
     "category": "譲歩表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Whoever wins the game」は、どんな場合でももう一方の内容が変わらないことを示します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.605
+      }
+    ]
   },
   {
     "en": "Please take care of your health during the winter.",
     "ja": "冬の間は健康に気をつけてください。",
     "blankWord": "care",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "take care of は「〜を大切にする」。care と目的語の間に of が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.528
+      }
+    ]
   },
   {
     "en": "He finally made up his mind to tell the truth.",
     "ja": "彼はついに本当のことを話す決心をした。",
     "blankWord": "mind",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "made up his mind は「決心した」。決めたことが to tell 以下に続きます。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.78
+      }
+    ]
   },
   {
     "en": "We will do our best to finish the project on time.",
     "ja": "私たちは時間通りにそのプロジェクトを終えるために最善を尽くします。",
     "blankWord": "best",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "do our best は「ベストを尽くす」。主語 We に対応するのは our です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.214
+      }
+    ]
   },
   {
     "en": "All of a sudden, the dog started barking loudly.",
     "ja": "突然、その犬が大きな声でほえ始めた。",
     "blankWord": "sudden",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "All of a sudden は「突然」。of と sudden の間に a が入ります。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.144
+      }
+    ]
   },
   {
     "en": "By the way, where did you buy that notebook?",
     "ja": "ところで、そのノートはどこで買ったのですか。",
     "blankWord": "way",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "By the way は話題を変えるときの「ところで」です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.88
+      }
+    ]
   },
   {
     "en": "In the end, everyone agreed with her opinion.",
     "ja": "結局、みんなが彼女の意見に賛成した。",
     "blankWord": "end",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "In the end は「最終的に」。出来事の結末を導きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.85
+      }
+    ]
   },
   {
     "en": "I see my cousins from time to time.",
@@ -2120,147 +4512,294 @@
     "blankWord": "time",
     "blankOccurrence": 2,
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "from time to time は「時々」。time が二度出てきます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.28
+      }
+    ]
   },
   {
     "en": "He got to the station just in time for the train.",
     "ja": "彼は列車にちょうど間に合うように駅に着いた。",
     "blankWord": "time",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "just in time は「ぎりぎり間に合って」。for the train が何に間に合ったかを示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.392
+      }
+    ]
   },
   {
     "en": "To my surprise, she remembered my birthday.",
     "ja": "驚いたことに、彼女は私の誕生日を覚えていた。",
     "blankWord": "surprise",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "To my surprise は「驚いたことに」。驚いた人を my で示します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 1.237
+      }
+    ]
   },
   {
     "en": "The meeting was put off because of the storm.",
     "ja": "嵐のため会議は延期された。",
     "blankWord": "off",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "put off は「延期する」。ここでは was put off という受け身です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.316
+      }
+    ]
   },
   {
     "en": "My father is good at fixing broken bikes.",
     "ja": "父は壊れた自転車を修理するのが得意だ。",
     "blankWord": "good",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "be good at は「〜が得意」。at に続く動作は fixing です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.134
+      }
+    ]
   },
   {
     "en": "I am tired of hearing the same excuse.",
     "ja": "私は同じ言い訳を聞くのにうんざりしている。",
     "blankWord": "tired",
     "category": "慣用表現",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "be tired of は「〜にうんざりしている」。of の直後は hearing です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.766
+      }
+    ]
   },
   {
     "en": "She is proud of her daughter's achievement.",
     "ja": "彼女は娘の功績を誇りに思っている。",
     "blankWord": "proud",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "be proud of は「〜を誇りに思う」。of が誇りに思う対象を導きます。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.786
+      }
+    ]
   },
   {
     "en": "This school is famous for its brass band.",
     "ja": "この学校は吹奏楽部で有名だ。",
     "blankWord": "famous",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "be famous for は「〜で有名」。for の後ろが有名な理由です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.39
+      }
+    ]
   },
   {
     "en": "Your answer is different from mine.",
     "ja": "あなたの答えは私のものと違う。",
     "blankWord": "different",
     "category": "慣用表現",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "different from は「〜と違う」。mine は my answer を指します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.306
+      }
+    ]
   },
   {
     "en": "If I knew her phone number, I would call her now.",
     "ja": "もし彼女の電話番号を知っていたら、今すぐ彼女に電話するのに。",
     "blankWord": "knew",
     "category": "仮定法過去",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If I knew her phone number」は今の事実と異なる仮定です。主節は I would で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.617
+      }
+    ]
   },
   {
     "en": "If it were not so cold, we could go hiking.",
     "ja": "もしこんなに寒くなければ、私たちはハイキングに行けるのに。",
     "blankWord": "were",
     "category": "仮定法過去",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If it were not so cold」は今の事実と異なる仮定です。主節は we could で始まります。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.632
+      }
+    ]
   },
   {
     "en": "Looking out of the window, I saw snow falling.",
     "ja": "窓の外を見ると、雪が降っているのが見えた。",
     "blankWord": "Looking",
     "category": "分詞構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Looking out of the window」は主節と同じ人の動作を表します。Looking の語尾は -ing です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.518
+      }
+    ]
   },
   {
     "en": "Having lost his wallet, he went to the police station.",
     "ja": "財布をなくしてしまったので、彼は警察署へ行った。",
     "blankWord": "Having",
     "category": "分詞構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Having lost his wallet」の Having と過去分詞は、主節よりも前の出来事を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.568
+      }
+    ]
   },
   {
     "en": "Why she said that remains a mystery.",
     "ja": "なぜ彼女がそんなことを言ったのかは謎のままだ。",
     "blankWord": "Why",
     "category": "名詞節",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Why she said that」が名詞節です。この文では主語です。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 0.96
+      }
+    ]
   },
   {
     "en": "The truth is that he never received the email.",
     "ja": "真実は、彼がそのメールを一度も受け取っていなかったということだ。",
     "blankWord": "that",
     "category": "名詞節",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「that he never received the email」が名詞節です。この文では補語です。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.75
+      }
+    ]
   },
   {
     "en": "It seems that the train is running late.",
     "ja": "電車は遅れているようだ。",
     "blankWord": "seems",
     "category": "形式主語",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「It seems」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.658
+      }
+    ]
   },
   {
     "en": "It happened that I met her at the station.",
     "ja": "たまたま私は駅で彼女に会った。",
     "blankWord": "happened",
     "category": "形式主語",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It happened」の It は特定の物を指しません。出来事の内容は that 以下にあります。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.706
+      }
+    ]
   },
   {
     "en": "If you press this button, the door will open automatically.",
     "ja": "このボタンを押せば、ドアは自動で開きます。",
     "blankWord": "If",
     "category": "条件文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「If you press this button」が条件を表す節です。この if 節では現在形を使っています。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.52
+      }
+    ]
   },
   {
     "en": "As long as you keep practicing, you will improve.",
     "ja": "練習を続ける限り、あなたは上達するだろう。",
     "blankWord": "long",
     "category": "条件文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "As long as は「〜する限り」。三語で一つの条件を導きます。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.005
+      }
+    ]
   },
   {
     "en": "The woman carrying a red bag is my aunt.",
     "ja": "赤いかばんを持っている女性は私のおばです。",
     "blankWord": "carrying",
     "category": "現在分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "carrying 以下は「woman」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.822
+      }
+    ]
   },
   {
     "en": "Students waiting outside the room should be quiet.",
     "ja": "部屋の外で待っている生徒たちは静かにすべきだ。",
     "blankWord": "waiting",
     "category": "現在分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "waiting 以下は「Students」がしている動作を表します。名詞を後ろから説明する現在分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.972
+      }
+    ]
   },
   {
     "en": "She went to the bakery to buy some bread.",
@@ -2268,139 +4807,279 @@
     "blankWord": "to",
     "blankOccurrence": 2,
     "category": "目的構文",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "最初の to は行き先の the bakery を導く前置詞です。二つ目の to buy はパンを買う目的を示します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.396
+      }
+    ]
   },
   {
     "en": "We used a map so that we would not get lost.",
     "ja": "道に迷わないように、私たちは地図を使った。",
     "blankWord": "so",
     "category": "目的構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「so that we would not get lost」が目的を表します。so that の後ろには主語と動詞が続きます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.024
+      }
+    ]
   },
   {
     "en": "Neither the teacher nor the students were ready.",
     "ja": "先生も生徒たちも準備ができていなかった。",
     "blankWord": "Neither",
     "category": "相関接続詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Neither … nor」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.082
+      }
+    ]
   },
   {
     "en": "Not only Tom but also his sister can speak French.",
     "ja": "トムだけでなく彼の姉もフランス語を話せる。",
     "blankWord": "Not",
     "category": "相関接続詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「Not only … but also」が二つの要素を結んでいます。後半の接続表現までが一組です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.45
+      }
+    ]
   },
   {
     "en": "The movie was so boring that many people left early.",
     "ja": "その映画はとても退屈だったので、多くの人が早く帰った。",
     "blankWord": "so",
     "category": "結果構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「The movie was so boring」の so が程度を示し、後ろの that 節が結果を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.63
+      }
+    ]
   },
   {
     "en": "It was such a cold day that the lake froze.",
     "ja": "とても寒い日だったので、その湖は凍った。",
     "blankWord": "such",
     "category": "結果構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「It was such a cold day」の such の後ろは冠詞・形容詞・名詞の順です。that 以下が結果です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.436
+      }
+    ]
   },
   {
     "en": "The cake baked by my mother was delicious.",
     "ja": "母によって焼かれたケーキはおいしかった。",
     "blankWord": "baked",
     "category": "過去分詞",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "baked 以下は「cake」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 1.64
+      }
+    ]
   },
   {
     "en": "The questions asked in the interview were difficult.",
     "ja": "面接で尋ねられた質問は難しかった。",
     "blankWord": "asked",
     "category": "過去分詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "asked 以下は「questions」を後ろから説明します。その名詞は動作を受ける側です。",
+    "phraseBreaks": [
+      {
+        "after": 6,
+        "time": 2.0
+      }
+    ]
   },
   {
     "en": "The hall is large enough to hold five hundred people.",
     "ja": "そのホールは500人を収容できるほど十分に広い。",
     "blankWord": "enough",
     "category": "enough構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「The hall is large enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.448
+      }
+    ]
   },
   {
     "en": "He ran fast enough to catch the last bus.",
     "ja": "彼は終バスに間に合うほど十分に速く走った。",
     "blankWord": "enough",
     "category": "enough構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「He ran fast enough」では enough が直前の形容詞や副詞を修飾し、十分な程度を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.336
+      }
+    ]
   },
   {
     "en": "The problem was too difficult for me to solve alone.",
     "ja": "その問題は私が一人で解くには難しすぎた。",
     "blankWord": "too",
     "category": "too〜to構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「The problem was too difficult」の too は度が過ぎることを表します。「for me to solve alone」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 5,
+        "time": 1.722
+      }
+    ]
   },
   {
     "en": "She spoke too softly to be heard in the back.",
     "ja": "彼女は後ろの席に聞こえるには声が小さすぎた。",
     "blankWord": "too",
     "category": "too〜to構文",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「She spoke too softly」の too は度が過ぎることを表します。「to be heard in the back」がそのためにできないことです。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.52
+      }
+    ]
   },
   {
     "en": "If we had checked the weather forecast, we would have canceled the picnic.",
     "ja": "もし天気予報を確認していたら、私たちはピクニックを中止していただろう。",
     "blankWord": "checked",
     "category": "仮定法過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If we had checked the weather forecast」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.274
+      }
+    ]
   },
   {
     "en": "If he had taken the earlier train, he would have arrived on time.",
     "ja": "もし彼がもっと早い電車に乗っていたら、時間通りに到着していただろう。",
     "blankWord": "taken",
     "category": "仮定法過去完了",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「If he had taken the earlier train」の had は過去の仮定を示します。主節の would have の後ろは過去分詞です。",
+    "phraseBreaks": [
+      {
+        "after": 7,
+        "time": 2.138
+      }
+    ]
   },
   {
     "en": "He is lucky to have found such a good mentor.",
     "ja": "彼はそんなに良い指導者を見つけられて幸運だ。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「to have found」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.836
+      }
+    ]
   },
   {
     "en": "She seems to have misunderstood my question.",
     "ja": "彼女は私の質問を誤解したようだ。",
     "blankWord": "have",
     "category": "完了不定詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "「to have misunderstood」は完了不定詞です。主節の動詞が示す時点より前のことを表します。",
+    "phraseBreaks": [
+      {
+        "after": 2,
+        "time": 0.708
+      }
+    ]
   },
   {
     "en": "She has worked here since 2021.",
     "ja": "彼女は2021年からここで働いている。",
     "blankWord": "since",
     "category": "現在完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「has worked」が現在完了の形です。since 2021 は始点を表します。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.11
+      }
+    ]
   },
   {
     "en": "Have you talked with your teacher recently?",
     "ja": "最近先生と話しましたか。",
     "blankWord": "recently",
     "category": "現在完了",
-    "difficulty": "easy"
+    "difficulty": "easy",
+    "explanation": "「Have you talked」が現在完了の形です。recently は最近の期間を指します。",
+    "phraseBreaks": [
+      {
+        "after": 3,
+        "time": 0.806
+      }
+    ]
   },
   {
     "en": "I remember the day when we first talked online.",
     "ja": "私たちが初めてオンラインで話した日を覚えています。",
     "blankWord": "when",
     "category": "関係副詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "when は直前の「day」を受け、後ろの節に時の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.13
+      }
+    ]
   },
   {
     "en": "That is the reason why I changed my plan.",
     "ja": "それが私が計画を変えた理由です。",
     "blankWord": "why",
     "category": "関係副詞",
-    "difficulty": "medium"
+    "difficulty": "medium",
+    "explanation": "why は直前の「reason」を受け、後ろの節に理由の関係を加えます。",
+    "phraseBreaks": [
+      {
+        "after": 4,
+        "time": 1.03
+      }
+    ]
   }
 ]

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文法の1問チェック | English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <div class="container quiz-container">
@@ -32,8 +32,19 @@
                             <option value="5">5問</option>
                             <option value="10" selected>10問</option>
                             <option value="20">20問</option>
+                            <option value="custom">自由入力</option>
                             <option value="all">すべて</option>
                         </select>
+                        <input
+                            type="number"
+                            id="quiz-custom-count"
+                            class="custom-count-input hidden"
+                            min="1"
+                            step="1"
+                            value="10"
+                            aria-label="自由入力の問題数"
+                        >
+                        <p class="setting-help">条件に合う問題数を超える場合は、自動で上限に合わせます。</p>
                     </div>
                     <div class="setting-item">
                         <label for="quiz-order">出題順</label>
@@ -46,23 +57,28 @@
 
                 <div class="settings-note">
                     <p>各カテゴリにつき 1 問です。迷ったら、対応カテゴリの解説へ戻って確認してください。</p>
-                    <p>問題データは `docs/grammar-review-quiz.md` をそのまま読み込みます。</p>
                 </div>
 
                 <p id="quiz-setup-status" class="setup-status" aria-live="polite">問題を読み込んでいます。</p>
 
                 <div class="resource-links">
-                    <a href="index.html" class="secondary-btn resource-link">ディクテーションに戻る</a>
-                    <a href="markdown-viewer.html?file=docs/grammar-review-quiz.md" class="ghost-btn resource-link">問題Markdownを見る</a>
+                    <a href="index.html" class="secondary-btn resource-link">ホームに戻る</a>
+                    <a href="markdown-viewer.html?file=docs/grammar-review.md" class="ghost-btn resource-link">文法解説を読む</a>
+                    <a href="markdown-viewer.html?file=docs/grammar-review-quiz.md" class="ghost-btn resource-link">問題と解答の一覧</a>
                 </div>
 
-                <button id="quiz-start-btn" class="primary-btn" type="button">チェックを始める</button>
+                <button id="quiz-start-btn" disabled class="primary-btn" type="button">チェックを始める</button>
             </div>
+            <footer class="resource-links site-info">
+                <a href="https://github.com/Ryuya-dot-com/EnglishDictation/commits/main/">更新履歴</a>
+                <a href="https://github.com/Ryuya-dot-com/EnglishDictation/issues">不具合の報告（GitHub・公開）</a>
+            </footer>
         </div>
 
         <div id="quiz-play-screen" class="screen">
             <div class="quiz-top-nav">
                 <button id="quiz-back-to-setup-btn" class="ghost-btn quiz-back-btn" type="button">設定に戻る</button>
+                <a href="index.html" class="secondary-btn resource-link quiz-home-link">ホームに戻る</a>
             </div>
             <div class="header-info">
                 <span id="quiz-progress-text">問題: 1 / 10</span>
@@ -137,12 +153,13 @@
             </div>
 
             <div class="result-actions">
+                <a href="index.html" class="secondary-btn resource-link">ホームに戻る</a>
                 <button id="quiz-retry-btn" class="secondary-btn" type="button">同じ条件でもう一度</button>
                 <button id="quiz-top-btn" class="primary-btn" type="button">設定に戻る</button>
             </div>
         </div>
     </div>
 
-    <script src="grammar-quiz.js"></script>
+    <script src="grammar-quiz.js?v=3"></script>
 </body>
 </html>

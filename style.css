@@ -126,6 +126,12 @@ select {
     font-size: 15px;
 }
 
+.custom-count-input {
+    margin-top: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+}
+
 input {
     padding: 18px 20px;
     font-size: 22px;
@@ -157,6 +163,13 @@ input.error {
 
 .setup-status {
     min-height: 48px;
+}
+
+.setting-help {
+    margin: 8px 0 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.5;
 }
 
 .study-dashboard {
@@ -335,15 +348,10 @@ input.error {
     padding: 18px 20px;
 }
 
-.focus-summary,
-.focus-plan {
+.focus-summary {
     margin-bottom: 0;
     color: var(--ink-soft);
     line-height: 1.7;
-}
-
-.focus-plan {
-    margin-top: 8px;
 }
 
 .question-area {
@@ -405,7 +413,13 @@ input.error {
 
 .quiz-top-nav {
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 14px;
+}
+
+.session-top-nav {
+    justify-content: flex-start;
 }
 
 .quiz-back-btn {
@@ -494,7 +508,7 @@ button:disabled {
     width: 100%;
     padding: 16px 18px;
     margin-top: 18px;
-    background: linear-gradient(135deg, var(--accent) 0%, #16b6a0 100%);
+    background: var(--accent-dark);
     color: #ffffff;
     font-size: 17px;
 }
@@ -624,6 +638,35 @@ button:disabled {
 
 .question-feedback {
     padding: 22px;
+}
+
+.answer-replay-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(15, 157, 138, 0.08);
+    border: 1px solid rgba(15, 157, 138, 0.16);
+}
+
+.answer-replay-copy {
+    min-width: 0;
+}
+
+.answer-replay-text {
+    margin-bottom: 0;
+    color: var(--ink-strong);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.answer-replay-btn {
+    white-space: nowrap;
 }
 
 .question-feedback.hidden,
@@ -761,9 +804,21 @@ button:disabled {
 
 .result-stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-top: 24px;
+}
+
+.quiz-container .result-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.result-section {
+    padding: 18px;
+}
+
+.result-section h3 {
+    margin-bottom: 8px;
 }
 
 .stat-card {
@@ -878,6 +933,7 @@ button:disabled {
 @media (max-width: 720px) {
     body {
         padding: 14px;
+        padding-bottom: 24px;
         align-items: flex-start;
     }
 
@@ -888,9 +944,8 @@ button:disabled {
 
     .setting-grid,
     .dashboard-grid,
-    .feedback-columns,
-    .result-stats {
-        grid-template-columns: 1fr;
+    .feedback-columns {
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .header-info,
@@ -914,4 +969,73 @@ button:disabled {
     .secondary-btn {
         width: 100%;
     }
+
+    .answer-replay-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .result-stats,
+    .quiz-container .result-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .session-stats {
+        flex-flow: row wrap;
+        font-size: 13px;
+    }
+
+    #play-screen .controls > button {
+        flex: 0 0 auto;
+    }
+
+    #play-screen.active #audio-btn:disabled {
+        display: none;
+    }
+}
+
+.hide-guidance .guidance,
+.en-hint:empty,
+.live-feedback:empty,
+.feedback-diff:empty,
+.feedback-next-step:empty,
+.insight-tags:empty {
+    display: none;
+}
+
+.site-info {
+    justify-content: center;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.site-info a {
+    color: var(--accent-dark);
+}
+
+.score-breakdown:not(.hidden) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    margin: 20px 0 10px;
+    line-height: 1.7;
+}
+
+.score-breakdown strong {
+    color: var(--accent-dark);
+    white-space: nowrap;
+}
+
+#submit-btn {
+    background: var(--accent-dark);
+    color: white;
+}
+
+.question-feedback,
+.review-card, .en-text {
+    overflow-wrap: anywhere;
+    scroll-margin-top: 14px;
+}
+
+.feedback-columns.single-column {
+    grid-template-columns: minmax(0, 1fr);
 }

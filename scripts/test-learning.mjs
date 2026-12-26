@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import vm from "node:vm";
+
+const read = name => fs.readFileSync(new URL("../" + name, import.meta.url), "utf8");
+const data = JSON.parse(read("questions.json"));
+
+// Run the same event handlers as the page, including the click event argument.
+function page(html, script) {
+    const element = () => ({
+        classList: { add() {}, remove() {}, toggle() {} },
+        addEventListener(type, fn) { this[type] = fn; },
+        appendChild() {}, focus() {}, scrollIntoView() {}, querySelectorAll() { return []; }
+    });
+    const nodes = Object.fromEntries([...read(html).matchAll(/ id="([^"]+)"/g)]
+        .map(([, id]) => [id, { ...element(), parentElement: element() }]));
+    const app = vm.createContext({
+        HTMLSelectElement: class {},
+        document: { getElementById: id => nodes[id], createElement: element, body: element() },
+        window: { ...element(), scrollTo() {}, localStorage: { setItem() {}, getItem() {} } },
+        Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} },
+        clearTimeout, URLSearchParams, data
+    });
+    vm.runInContext(read(script), app);
+    return { run: code => vm.runInContext(code, app), nodes };
+}
+
+const { run, nodes } = page("index.html", "script.js");
+run("allQuestions = prepareQuestions(data).questions");
+for (const [i, q] of data.entries()) {
+    const parts = run(`buildShadowingChunks(data[${i}])`);
+    assert.equal(parts.map(x => x.text).join(" "), q.en);
+    assert.ok(run(`LISTENING_CUES[data[${i}].category]`));
+    assert.ok(run(`maskBlankWord(allQuestions[${i}])`).includes("[ "));
+    if (q.category === "It that構文") assert.match(q.explanation, /形式主語/);
+    if (q.category === "強調構文") assert.match(q.explanation, /強調/);
+}
+assert.equal(run("answersMatch('I don’t.', 'i dont')"), true);
+assert.equal(run("classifyAttempt({audioPlays:0,hintsUsed:0}, 'correct', 'a', 'a')"), "unplayed");
+assert.equal(run("classifyAttempt({audioPlays:1,hintsUsed:0}, 'revealed', '', 'a')"), "reference");
+run("settings.mode = 'practice'; settings.type = 'sentence'; startSession(allQuestions.slice(0, 5))");
+for (const [i, outcome] of ["first", "replay", "hint", "reference", "incorrect"].entries()) {
+    await new Promise(resolve => setImmediate(resolve));
+    if (i === 1) { await run("playAudio()"); await run("playAudio()"); }
+    for (let h = 0; h < (i === 2 ? 1 : i === 3 ? 3 : 0); h++) nodes["hint-btn"].click();
+    const field = nodes["type-input"];
+    field.value = "typo";
+    field.input({ target: field });
+    if (i === 4) nodes["submit-btn"].click();
+    else {
+        field.value = data[i].en;
+        field.input({ target: field });
+    }
+    assert.equal(run("results.at(-1).outcome"), outcome);
+    await run("playAudio()");
+    assert.equal(run("results.at(-1).audioPlays"), i === 1 ? 3 : 1);
+    nodes["next-btn"].click();
+}
+assert.equal(run("studyHistory[0].accuracy"), 40);
+assert.equal(run("studyHistory[0].totalMistakes"), 1);
+assert.equal(run("mistakeBank.length"), 3);
+assert.equal(run("comparableSession({sessionMode:'practice'}, studyHistory[0])"), false);
+run("settings.mode = 'shadowing'; startSession(allQuestions.slice(0, 1))");
+await run("playAudio()");
+nodes["answer-btn"].click();
+await run("playAudio()");
+nodes["shadowing-finish-btn"].click();
+assert.equal(run("results[0].needsReview"), false);
+assert.equal(nodes["feedback-diff-text"].textContent, "");
+nodes["shadowing-again-btn"].click();
+assert.equal(run("results[0].needsReview"), true);
+
+const quiz = page("grammar-quiz.html", "grammar-quiz.js");
+quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); bindQuizEvents()`);
+const categories = [...new Set(data.map(q => q.category))];
+assert.equal(quiz.run("allQuizItems.length"), categories.length);
+const start = () => quiz.nodes["quiz-start-btn"].click({ type: "click" });
+quiz.nodes["quiz-count"].value = "10";
+quiz.nodes["quiz-order"].value = "random";
+start();
+assert.equal(quiz.run("quizQueue.length"), 10);
+for (const category of categories) {
+    quiz.nodes["quiz-category"].value = category;
+    start();
+    assert.equal(quiz.run("quizQueue.length"), 1, category);
+    assert.ok(quiz.nodes["quiz-question-text"].textContent);
+    assert.equal(quiz.run("quizQueue[0].options.length"), 4);
+    quiz.run("submitQuizAnswer(quizQueue[0].correctIndex); goToNextQuizQuestion()");
+    assert.equal(quiz.nodes["quiz-result-accuracy"].textContent, "100%");
+}
+console.log(`Passed learning flows and all ${categories.length} grammar categories.`);

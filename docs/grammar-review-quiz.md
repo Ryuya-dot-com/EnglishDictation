@@ -1,13 +1,13 @@
 # 文法の1問チェック
 
-`grammar-review.md` の各カテゴリに対応した、4択の確認問題です。  
+文法解説の各カテゴリに対応した、4択の確認問題です。
 まず自分で解き、次に正解とポイントを確認してください。
 
 ## 使い方
 
 - 各カテゴリにつき 1 問です。
 - 正解は 1 つだけです。
-- 迷ったら、対応する `grammar-review.md` の解説へ戻って確認します。
+- 迷ったら、対応する文法解説へ戻って確認します。
 
 ## 1. 文の骨格とつながり
 
@@ -277,7 +277,19 @@
 4. whether
 
 **正解**: `2`  
-**ポイント**: 後ろに節を置くので `that` が必要です。
+**ポイント**: `It` は形式主語です。選択肢のうち、明らかな内容を導くのは `that` です。
+
+### 強調構文
+
+**Q.** `It was in this room ___ we first met.`
+
+1. what
+2. that
+3. whose
+4. which
+
+**正解**: `2`
+**ポイント**: `We first met in this room.` の場所を強調するため、`in this room` を `It was` と `that` の間に置いています。
 
 ### 形式目的語
 
@@ -379,12 +391,12 @@
 
 ### 過去完了
 
-**Q.** `When I arrived, the movie ___.`  
+**Q.** `When I arrived, the movie ___ ten minutes earlier.`
 
-1. started
+1. starts
 2. has started
 3. had started
-4. was starting
+4. is starting
 
 **正解**: `3`  
 **ポイント**: 到着した時点より前に始まっていたので過去完了です。

@@ -1,8 +1,8 @@
 # 文法の復習
 
-このページは、`questions.json` にある文法カテゴリを、日本の英語学習者向けに短く復習できるよう整理したものです。  
+このページは、ディクテーションに出てくる文法を、日本の英語学習者向けに短く復習できるよう整理したものです。
 解説は、文法用語を並べるだけでなく、`何を表す形か` `どう見分けるか` `ディクテーションでどこを落としやすいか` に重点を置いています。
-カテゴリ別の 4 択確認は [../grammar-quiz.html](../grammar-quiz.html) で解けます。問題ソースは [grammar-review-quiz.md](grammar-review-quiz.md) にあります。
+「文法の1問チェック」で各カテゴリの練習ができます。
 
 ## 読み方
 
@@ -14,7 +14,7 @@
 - `入試で問われやすいポイント`: 空所補充、整序、書き換えで狙われやすい箇所
 - `頻出誤答例`: 実際に崩れやすい形と、その直し方
 - `比較メモ`: 似た文法と最短で見分けるための一言
-- `例文`: `questions.json` からの代表例
+- `例文`: ディクテーションの例文
 - `関連カテゴリ`: 近い項目、混同しやすい項目
 
 ## 受験での使い方
@@ -1105,7 +1105,7 @@ It to構文は、`It is + 形容詞 + to do` で、「〜することは...だ�
 `that` の有無と、後ろが節になることを見抜く問題が出やすいです。`It is important that S 原形 ...` のように、仮定法現在と接続して出題されることもあります。
 
 **頻出誤答例**  
-`It is necessary you submit the report today.` は学校文法では不十分です。`that` を入れて `It is necessary that you submit the report today.` にします。
+`It is obvious that she is the best player on the team.` では、明らかなのは `that` 以下の内容です。`obvious` を強調していると解釈すると、文の構造を取り違えます。
 
 **比較メモ**  
 後ろが `that節` で内容説明になるなら It that構文です。後ろが `to do` なら It to構文で、提案や必要を表すときは仮定法現在ともつながります。
@@ -1119,6 +1119,24 @@ It to構文は、`It is + 形容詞 + to do` で、「〜することは...だ�
 - 形式主語
 - 名詞節
 - 仮定法現在
+
+### 強調構文
+
+**ひとことで言うと**
+ある人や場所などを取り出して「〜こそが」「〜なのは」と強調します。
+
+**形の目印**
+`It is / was + 強調する部分 + that ...`。強調した部分を元の位置に戻してみます。
+
+**例文**
+- `It was Tom that broke the window during practice.` なら、`Tom broke the window during practice.` の主語を強調しています。
+- `It is in this room that we usually practice speaking English.` なら、場所を表す `in this room` を強調しています。
+
+**ディクテーションでの着眼点**
+場所の場合は `in` などの前置詞も強調するまとまりに含まれます。`that` の直前までがそのまとまりです。
+
+**比較メモ**
+`It is obvious that ...` のように、後ろの節の内容を評価する文では `It` は形式主語です。
 
 ### 形式目的語
 

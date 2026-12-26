@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Markdown Viewer | English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
     <style>
         .md-viewer {
             max-width: 900px;
@@ -105,7 +105,7 @@
 </head>
 <body>
     <div class="container md-viewer">
-        <h1>Markdown Viewer</h1>
+        <h1 id="viewer-heading">英語学習資料</h1>
         <p class="lead-text" id="md-title">ドキュメントを読み込んでいます...</p>
 
         <div class="md-nav">
@@ -141,9 +141,18 @@
                 return;
             }
 
-            document.getElementById("md-title").textContent = file;
+            var title = {
+                "docs/grammar-review-quiz.md": "問題と解答の一覧",
+                "docs/grammar-review.md": "文法の復習",
+                "docs/grammar-review-plan.md": "文法教材の設計方針",
+                "docs/advanced-linguistics.md": "上級者向け英語学",
+                "docs/advanced-linguistics-plan.md": "英語学教材の設計方針"
+            }[file];
+            document.getElementById("viewer-heading").textContent = title;
+            document.title = title + " | English Dictation Studio";
+            document.getElementById("md-title").hidden = true;
 
-            fetch(file)
+            fetch(file + "?v=3")
                 .then(function (res) {
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     return res.text();
@@ -153,7 +162,7 @@
                 })
                 .catch(function (err) {
                     document.getElementById("md-body").innerHTML =
-                        "<p>読み込みに失敗しました。ローカルサーバー経由で開いてください。</p>" +
+                        "<p>読み込めませんでした。通信を確認し、ページを再読み込みしてください。</p>" +
                         "<p><code>" + esc(err.message) + "</code></p>";
                 });
 

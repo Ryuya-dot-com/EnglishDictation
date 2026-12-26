@@ -20,6 +20,25 @@ questions.forEach((question, index) => {
         return;
     }
 
+    const words = question.en.split(/\s+/);
+    if (!question.explanation?.trim()) issues.push(`${label}: missing explanation.`);
+    if (!Array.isArray(question.phraseBreaks) || !question.phraseBreaks.length) {
+        issues.push(`${label}: missing phrase boundaries.`);
+    } else {
+        let previousWord = 0;
+        let previousTime = 0;
+        for (const { after, time } of question.phraseBreaks) {
+            if (!Number.isInteger(after) || after <= previousWord || after >= words.length ||
+                /^(a|an|the)$/i.test(words[after - 1]) || !Number.isFinite(time) || time <= previousTime) {
+                issues.push(`${label}: invalid phrase boundary after ${after} at ${time}s.`);
+            }
+            previousWord = after;
+            previousTime = time;
+        }
+    }
+    const id = question.id || `q-${index + 1}`;
+    if (!fs.existsSync(path.join(rootDir, "audio", `${id}.mp3`))) issues.push(`${label}: missing audio.`);
+
     const matchCount = countWholeWordMatches(question.en, question.blankWord);
     const blankOccurrence = Number.isInteger(question.blankOccurrence) ? question.blankOccurrence : 1;
 
