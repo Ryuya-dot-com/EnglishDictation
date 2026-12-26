@@ -6,7 +6,7 @@ const read = name => fs.readFileSync(new URL("../" + name, import.meta.url), "ut
 const data = JSON.parse(read("questions.json"));
 
 // Run the same event handlers as the page, including the click event argument.
-function page(html, script) {
+function page(html, script, storage = new Map()) {
     const element = () => ({
         classList: { add() {}, remove() {}, toggle() {} },
         addEventListener(type, fn) { this[type] = fn; },
@@ -16,18 +16,29 @@ function page(html, script) {
     const nodes = Object.fromEntries([...read(html).matchAll(/ id="([^"]+)"/g)]
         .map(([, id]) => [id, { ...element(), parentElement: element() }]));
     const app = vm.createContext({
+        setTimeout, clearTimeout,
         HTMLSelectElement: class {},
-        document: { getElementById: id => nodes[id], createElement: element, body: element() },
-        window: { ...element(), scrollTo() {}, localStorage: { setItem() {}, getItem() {} } },
+        document: { ...element(), getElementById: id => nodes[id], createElement: element, body: element() },
+        window: { ...element(), scrollTo() {}, matchMedia: () => ({ matches: false }),
+            localStorage: {
+                setItem: (key, value) => storage.set(key, value),
+                getItem: key => storage.get(key),
+                removeItem: key => storage.delete(key)
+            } },
         Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} },
         Blob, TextEncoder, URLSearchParams, data
     });
+    vm.runInContext(read("progress.js"), app);
     vm.runInContext(read(script), app);
     return { run: code => vm.runInContext(code, app), nodes };
 }
 
-const { run, nodes } = page("index.html", "script.js");
-run("allQuestions = prepareQuestions(data).questions");
+function listening(storage) {
+    const app = page("index.html", "script.js", storage);
+    app.run("allQuestions = prepareQuestions(data).questions; questionLookup = new Map(allQuestions.map(q => [q.id, q]))");
+    return app;
+}
+const { run, nodes } = listening();
 nodes["setting-mode"].elements = { mode: { value: "shadowing" } };
 nodes["setting-count"].value = "10";
 nodes["setting-mode"].change();
@@ -58,6 +69,7 @@ assert.equal(pcm.getInt16(2044, true), 16384);
 assert.equal(run("answersMatch('I don’t.', 'i dont')"), true);
 assert.equal(run("classifyAttempt({audioPlays:0,hintsUsed:0}, 'correct', 'a', 'a')"), "unplayed");
 assert.equal(run("classifyAttempt({audioPlays:1,hintsUsed:0}, 'revealed', '', 'a')"), "reference");
+assert.equal(run("classifyAttempt({audioPlays:0,hintsUsed:1}, 'correct', 'a', 'a')"), "unplayed");
 run("settings.mode = 'practice'; settings.type = 'sentence'; startSession(allQuestions.slice(0, 5))");
 for (const [i, outcome] of ["first", "replay", "hint", "reference", "incorrect"].entries()) {
     await new Promise(resolve => setImmediate(resolve));
@@ -79,6 +91,10 @@ for (const [i, outcome] of ["first", "replay", "hint", "reference", "incorrect"]
     nodes["next-btn"].click();
 }
 assert.equal(run("studyHistory[0].accuracy"), 40);
+assert.equal(run("studyHistory[0].finalAccuracy"), 60);
+assert.equal(nodes["res-final-accuracy"].textContent, "60%");
+assert.equal(nodes["res-independent-accuracy"].textContent, "40%");
+assert.equal(run("lessonProgress.offer()"), false);
 assert.equal(run("studyHistory[0].totalMistakes"), 1);
 assert.equal(run("mistakeBank.length"), 3);
 assert.equal(run("comparableSession({sessionMode:'practice'}, studyHistory[0])"), false);
@@ -89,12 +105,51 @@ await run("playAudio()");
 nodes["shadowing-finish-btn"].click();
 assert.equal(run("results[0].needsReview"), false);
 assert.equal(nodes["feedback-diff-text"].textContent, "");
+assert.equal(nodes["next-btn"].disabled, true);
 nodes["shadowing-again-btn"].click();
+assert.equal(nodes["next-btn"].disabled, false);
 assert.equal(nodes["shadowing-again-btn"]["aria-pressed"], "true");
 assert.equal(run("results[0].needsReview"), true);
 
+// Replay a checkpoint in a new document, including a partially typed answer and graded feedback.
+const storage = new Map();
+const trial = listening(storage);
+trial.nodes["trial-btn"].click();
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(trial.run("playQueue.length"), 3);
+assert.equal(trial.run("settings.type"), "blank");
+assert.equal(trial.run("settings.speed"), 0.75);
+const queue = trial.run("playQueue.map(q => q.id).join()");
+trial.nodes["hint-btn"].click();
+trial.nodes["type-input"].value = "draft";
+trial.run("window.pagehide()");
+const resume = () => {
+    const app = listening(storage);
+    assert.equal(app.run("lessonProgress.offer()"), true);
+    app.nodes["resume-btn"].click();
+    assert.equal(app.run("playQueue.map(q => q.id).join()"), queue);
+    return app;
+};
+const draft = resume();
+assert.equal(draft.nodes["type-input"].value, "draft");
+assert.equal(draft.nodes["en-hint"].textContent, trial.nodes["en-hint"].textContent);
+assert.equal(draft.run("currentQuestionState.audioPlays"), 1);
+draft.nodes["type-input"].value = draft.run("playQueue[0].blankWord");
+draft.nodes["submit-btn"].click();
+const graded = resume();
+assert.equal(graded.run("results[0].outcome"), "hint");
+graded.nodes["next-btn"].click();
+assert.equal(resume().run("currentIndex"), 1);
+const invalid = listening(storage);
+assert.equal(invalid.run("questionLookup.clear(); lessonProgress.offer()"), false);
+assert.equal(invalid.nodes["save-notice"].hidden, false);
+const denied = listening();
+denied.run("window.localStorage = null");
+assert.equal(denied.run("lessonProgress.offer()"), false);
+assert.equal(denied.nodes["save-notice"].hidden, false);
+
 const quiz = page("grammar-quiz.html", "grammar-quiz.js");
-quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); bindQuizEvents()`);
+quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); quizItemLookup = new Map(allQuizItems.map(q => [q.id, q])); bindQuizEvents()`);
 const categories = [...new Set(data.map(q => q.category))];
 assert.equal(quiz.run("allQuizItems.length"), categories.length);
 const start = () => quiz.nodes["quiz-start-btn"].click({ type: "click" });
@@ -102,6 +157,11 @@ quiz.nodes["quiz-count"].value = "10";
 quiz.nodes["quiz-order"].value = "random";
 start();
 assert.equal(quiz.run("quizQueue.length"), 10);
+quiz.run("submitQuizAnswer(quizQueue[0].correctIndex); goToNextQuizQuestion(); submitQuizAnswer(quizQueue[1].correctIndex)");
+quiz.nodes["quiz-back-to-setup-btn"].click();
+quiz.nodes["resume-btn"].click();
+assert.equal(quiz.run("currentQuizIndex"), 1);
+assert.equal(quiz.run("quizResults.filter(item => item.isCorrect).length"), 2);
 for (const category of categories) {
     quiz.nodes["quiz-category"].value = category;
     start();
@@ -112,4 +172,5 @@ for (const category of categories) {
     assert.equal(quiz.nodes["quiz-result-accuracy"].textContent, "100%");
     assert.equal(quiz.nodes["quiz-result-heading"].focused, true);
 }
-console.log(`Passed learning flows and all ${categories.length} grammar categories.`);
+assert.equal(quiz.run("quizProgress.offer()"), false);
+console.log(`Passed resume, scoring, learning flows and all ${categories.length} grammar categories.`);

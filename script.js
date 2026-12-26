@@ -43,7 +43,7 @@ const LISTENING_CUES = {
 const OUTCOME_LABELS = {
     first: "初回再生で正答",
     replay: "再聴後に正答",
-    hint: "ヒント使用後に一致",
+    hint: "ヒントを使って正答",
     reference: "解答参照",
     unplayed: "再生前に一致",
     incorrect: "不一致"
@@ -179,6 +179,109 @@ const elements = {
     settingTranslation: document.getElementById("setting-translation")
 };
 
+const modeNames = { practice: "練習", test: "集中", shadowing: "シャドーイング" };
+const lessonProgress = createProgress("listening", validLesson, data => {
+    const stage = data.answers.length > data.index ? "振り返り" : "解答中";
+    const type = data.settings.mode === "shadowing" ? "" : data.settings.type === "blank" ? "・穴埋め" : "・全文";
+    return `${modeNames[data.settings.mode]}${type}　${data.index + 1} / ${data.ids.length}問目（${stage}）`;
+}, data => {
+    settings = data.settings;
+    startSession(data.ids.map(id => questionLookup.get(id)), data);
+});
+
+function validLesson(data) {
+    const s = data.settings;
+    const validState = a => a && typeof a.userAnswer === "string" && Number.isFinite(a.elapsedMs)
+        && [a.audioPlays, a.hintsUsed, a.chunkPlays, a.scriptReveals].every(n => Number.isInteger(n) && n >= 0)
+        && Array.isArray(a.chunkPlayCounts) && a.chunkPlayCounts.every(n => Number.isInteger(n) && n >= 0)
+        && [null, "ready", "again"].includes(a.spokenConfidence);
+    return s && Object.hasOwn(modeNames, s.mode) && ["sentence", "blank"].includes(s.type)
+        && [0.75, 0.9, 1].includes(s.speed)
+        && Array.isArray(data.ids) && data.ids.every(id => questionLookup.has(id))
+        && Number.isInteger(data.index) && data.index >= 0 && data.index < data.ids.length
+        && Array.isArray(data.answers) && [data.index, data.index + 1].includes(data.answers.length)
+        && data.answers.every(a => validState(a) && ["correct", "submitted", "revealed", "shadowing"].includes(a.status))
+        && (data.answers.length > data.index || validState(data.draft));
+}
+
+// Save only learner input and counters. Rebuild explanations, scores and audio controls from the question IDs.
+function checkpointEntry(state) {
+    return {
+        status: state.status,
+        userAnswer: state.userAnswer ?? elements.typeInput.value,
+        elapsedMs: state.elapsedMs ?? Math.max(0, Date.now() - state.startedAt),
+        audioPlays: state.audioPlays, hintsUsed: state.hintsUsed,
+        chunkPlays: state.chunkPlays, chunkPlayCounts: state.chunkPlayCounts,
+        activeChunkIndex: state.activeChunkIndex, scriptReveals: state.scriptReveals,
+        transcriptVisible: state.transcriptVisible, hintVisible: state.hintVisible,
+        spokenConfidence: state.spokenConfidence ?? null,
+        recordingTakes: state.recordingTakes || 0, selfPlaybackCount: state.selfPlaybackCount || 0
+    };
+}
+
+let draftTimer;
+function saveLesson() {
+    clearTimeout(draftTimer);
+    if (!currentQuestionState || currentIndex >= playQueue.length) return;
+    lessonProgress.save({
+        settings, ids: playQueue.map(question => question.id), index: currentIndex,
+        answers: results.map(checkpointEntry),
+        draft: currentQuestionState.finalized ? null : checkpointEntry(currentQuestionState)
+    });
+}
+
+window.addEventListener("pagehide", saveLesson);
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        if (currentQuestionState?.isRecording) stopShadowingRecording();
+        saveLesson();
+    }
+});
+
+function fitAnswer() {
+    const field = elements.typeInput;
+    if (!field.offsetWidth) return;
+    const border = field.offsetHeight - field.clientHeight;
+    field.style.height = "auto";
+    field.style.height = (field.scrollHeight + border) + "px";
+}
+
+// Keep the replay button, answer and submit action together above an on-screen keyboard.
+function revealAnswerControls() {
+    if (document.activeElement !== elements.typeInput) return;
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop || 0;
+    const height = viewport?.height || window.innerHeight;
+    const replay = elements.audioBtn.getBoundingClientRect();
+    const submit = elements.submitBtn.getBoundingClientRect();
+    const hint = elements.enHint.getBoundingClientRect();
+    const start = hint.height && submit.bottom - hint.top <= height ? hint.top : replay.top;
+    if (submit.bottom - start > height) {
+        elements.typeInput.scrollIntoView({ block: "nearest" });
+    } else if (start < top || submit.bottom > top + height) {
+        window.scrollBy(0, start - top - (height - (submit.bottom - start)) / 2);
+    }
+}
+window.addEventListener("resize", fitAnswer);
+window.visualViewport?.addEventListener("resize", revealAnswerControls);
+elements.typeInput.addEventListener("focus", () => {
+    if (window.matchMedia("(pointer: coarse)").matches) requestAnimationFrame(revealAnswerControls);
+});
+
+function trialSettings() {
+    return { mode: "practice", type: "blank", count: 3, category: "all", difficulty: "easy",
+        speed: 0.75, translation: "show", guidance: "show" };
+}
+function trialQuestions() {
+    return getFilteredQuestionPool(trialSettings()).filter(q => q.wordCount <= 7 && q.blankWord.length <= 5);
+}
+document.getElementById("trial-btn").addEventListener("click", () => {
+    const queue = shuffleArray(trialQuestions()).slice(0, 3);
+    if (queue.length !== 3) return;
+    settings = trialSettings();
+    startSession(queue);
+});
+
 window.onload = async () => {
     try {
         const response = await fetch("questions.json?v=3");
@@ -200,6 +303,8 @@ window.onload = async () => {
         syncModeDependentControls();
         updateSetupStatus();
         renderStudyDashboard();
+        document.getElementById("trial-btn").disabled = trialQuestions().length < 3;
+        lessonProgress.offer();
 
         if (validationIssues.length > 0) {
             console.warn("Question data issues:", validationIssues);
@@ -207,6 +312,7 @@ window.onload = async () => {
 
     } catch (error) {
         elements.startBtn.disabled = true;
+        document.getElementById("trial-panel").hidden = true;
         document.getElementById("collection-count").textContent = "読み込みエラー";
         elements.setupStatus.textContent = "問題を読み込めませんでした。通信を確認し、ページを再読み込みしてください。";
         console.error(error);
@@ -270,7 +376,7 @@ elements.audioBtn.addEventListener("click", () => {
     }
     playAudio();
     if (settings.mode !== "shadowing") {
-        elements.typeInput.focus();
+        elements.typeInput.focus({ preventScroll: true });
     }
 });
 
@@ -281,22 +387,26 @@ elements.hintBtn.addEventListener("click", () => {
 
     const shadowing = settings.mode === "shadowing";
     const level = ++currentQuestionState.hintsUsed;
+    displayHint(level, shadowing);
+    updateQuestionStats();
+    saveLesson();
+    if (!shadowing) elements.typeInput.focus({ preventScroll: true });
+});
+
+function displayHint(level, shadowing) {
+    currentQuestionState.hintVisible = true;
     elements.enHint.textContent = getHintText(currentQuestionState.question, level);
     if (shadowing) {
         elements.hintBtn.disabled = level >= currentQuestionState.shadowingChunks.length;
         elements.liveFeedback.textContent = "フレーズを表示しました。";
     } else {
         elements.hintBtn.disabled = level >= 3;
-        if (level === 2) elements.hintBtn.textContent = "解答を見て練習";
+        if (level >= 2) elements.hintBtn.textContent = "解答を見て練習";
         elements.liveFeedback.textContent = level >= 3
             ? "ここからは解答を見ながらの練習です。"
-            : "英語のヒント・解答参照として記録します。";
+            : "このあと正解すると、最終正答率に含まれます。";
     }
-    updateQuestionStats();
-    if (settings.mode !== "shadowing") {
-        elements.typeInput.focus();
-    }
-});
+}
 
 elements.answerBtn.addEventListener("click", () => {
     if (!currentQuestionState || currentQuestionState.finalized) {
@@ -334,6 +444,10 @@ elements.feedbackChunkButtons.addEventListener("click", (event) => {
     playShadowingChunk(parseInt(button.dataset.chunkIndex, 10));
 });
 
+elements.shadowingRecordingPanel.addEventListener("toggle", () => {
+    if (!elements.shadowingRecordingPanel.open && currentQuestionState?.isRecording) stopShadowingRecording();
+});
+
 elements.shadowingRecordBtn.addEventListener("click", () => {
     toggleShadowingRecording();
 });
@@ -362,6 +476,7 @@ elements.nextBtn.addEventListener("click", () => {
         return;
     }
 
+    if (elements.nextBtn.disabled) return;
     stopModelAudio();
     stopShadowingPlayback();
     currentIndex += 1;
@@ -373,7 +488,7 @@ elements.nextBtn.addEventListener("click", () => {
 });
 
 elements.homeBtn.addEventListener("click", () => {
-    returnToHome({ confirmProgress: true });
+    returnToHome();
 });
 
 elements.retryBtn.addEventListener("click", () => {
@@ -391,12 +506,8 @@ elements.retryMissedBtn.addEventListener("click", () => {
     startSession(retryQueue);
 });
 
-function returnToHome(options = {}) {
-    const hasActiveProgress = playQueue.length > 0 && currentIndex < playQueue.length && currentQuestionState;
-    if (options.confirmProgress && hasActiveProgress && !window.confirm("現在のセッションを終了してホームに戻りますか？")) {
-        return;
-    }
-
+function returnToHome() {
+    saveLesson();
     stopModelAudio();
     stopShadowingPlayback();
     stopShadowingRecording({ discard: true });
@@ -405,6 +516,7 @@ function returnToHome(options = {}) {
     playQueue = [];
     currentIndex = 0;
     currentQuestionState = null;
+    lessonProgress.offer();
     showScreen("setup");
     updateSetupStatus();
     renderStudyDashboard();
@@ -413,14 +525,19 @@ function returnToHome(options = {}) {
 elements.submitBtn.addEventListener("click", () => finalizeQuestion("submitted"));
 
 elements.typeInput.addEventListener("keydown", (event) => {
-    if (event.key === "Enter" && !event.isComposing) {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
         finalizeQuestion("submitted");
     }
 });
 
 elements.typeInput.addEventListener("input", (event) => {
-    if (!currentQuestionState || currentQuestionState.finalized || event.isComposing) return;
+    if (!currentQuestionState || currentQuestionState.finalized) return;
+    fitAnswer();
+    revealAnswerControls();
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveLesson, 200);
+    if (event.isComposing) return;
     if (answersMatch(event.target.value, getTargetText(currentQuestionState.question))) {
         finalizeQuestion("correct");
     }
@@ -503,11 +620,16 @@ function updateSetupStatus() {
     const nextSettings = readSettings();
     document.getElementById("setting-category-value").textContent = nextSettings.category === "all" ? "" : nextSettings.category;
     const shadowing = nextSettings.mode === "shadowing";
+    const task = nextSettings.type === "blank" ? "空欄の1語を入力します。" : "聞こえた英文をすべて入力します。";
+    document.getElementById("mode-note").textContent = shadowing
+        ? "音声に続けて発音し、自己評価を選びます。録音は任意です。"
+        : (nextSettings.mode === "test" ? "カテゴリや語数を伏せて出題します。"
+            : nextSettings.type === "blank" ? "穴埋めでは、" : "全文では、") + task;
     document.getElementById("guide-title").textContent = shadowing ? "音読の進め方" : "採点について";
     elements.modeGuide.textContent = shadowing
         ? "英文を表示すると、フレーズごとに再生できます。お手本に続けて音読し、自己評価を選びます。録音は任意です。"
         : (nextSettings.mode === "test" ? "集中モードでは文法カテゴリや語数を伏せます。" : "") +
-          "ヒントなし正答率は、音声を聞き、英語のヒントや解答を見ずに正答した問題の割合です。日本語訳の表示や打ち直しは採点に影響しません。";
+          "最終正答率には音声を聞き、ヒントを使って正解した問題も含みます。ヒントなしの正答率も別に表示します。解答を見た問題はどちらも正答に含めません。日本語訳や打ち直しは採点に影響しません。";
     const pool = getFilteredQuestionPool(nextSettings);
     const count = getEffectiveQuestionCount(nextSettings.count, pool.length);
 
@@ -876,9 +998,10 @@ function buildDashboardSummary(latest, recentCount, averageAccuracy, patterns) {
     if (latest.sessionMode === "shadowing") {
         return `前回の自己評価　「音読できた」${latest.totalReady} / ${latest.total}問`;
     }
-    const recent = recentCount > 1 ? ` 同じ設定での直近${recentCount}回の平均は${averageAccuracy}%です。` : "";
+    const recent = recentCount > 1 ? ` 同じ設定でのヒントなし正答率は直近${recentCount}回の平均で${averageAccuracy}%です。` : "";
     const notice = patterns.length ? ` 復習項目　${patterns.map((item) => getPatternLabel(item.pattern)).join("、")}` : "";
-    return `前回のヒントなし正答率　${latest.accuracy}%（${latest.correct} / ${latest.total}問）。${recent}${notice}`;
+    const final = latest.finalAccuracy == null ? "" : `最終正答率 ${latest.finalAccuracy}%　`;
+    return `前回　${final}ヒントなし正答率 ${latest.accuracy}%（${latest.correct} / ${latest.total}問）。${recent}${notice}`;
 }
 
 function isShadowingEntry(entry) {
@@ -914,21 +1037,23 @@ function getFilteredQuestionPool(customSettings) {
     });
 }
 
-function startSession(queue) {
+function startSession(queue, saved = null) {
+    if (!saved && !lessonProgress.allowNew()) return;
     stopModelAudio();
     stopShadowingPlayback();
     stopShadowingRecording({ discard: true });
     releaseSessionRecordings(results);
-    results = [];
     playQueue = queue;
-    currentIndex = 0;
+    currentIndex = saved?.index ?? 0;
+    results = saved ? saved.answers.map((answer, index) =>
+        makeResult(queue[index], answer, answer.status, answer.userAnswer, answer.elapsedMs)) : [];
     currentQuestionState = null;
     document.body.classList.toggle("hide-guidance", settings.guidance === "hide");
     showScreen("play");
-    loadQuestion();
+    loadQuestion(saved?.answers[currentIndex] ?? saved?.draft);
 }
 
-function loadQuestion() {
+function loadQuestion(saved = null) {
     stopModelAudio();
     const question = playQueue[currentIndex];
     const isShadowing = settings.mode === "shadowing";
@@ -949,6 +1074,15 @@ function loadQuestion() {
         chunkPlayCounts: shadowingChunks.map(() => 0),
         isRecording: false
     };
+    if (saved) {
+        const state = currentQuestionState;
+        state.startedAt -= saved.elapsedMs;
+        for (const key of ["audioPlays", "chunkPlays", "hintsUsed", "scriptReveals", "transcriptVisible", "activeChunkIndex", "chunkPlayCounts"]) {
+            state[key] = saved[key];
+        }
+        state.finalized = results.length > currentIndex;
+        if (state.finalized) state.resultIndex = currentIndex;
+    }
 
     elements.progressText.textContent = `問題 ${currentIndex + 1} / ${playQueue.length}`;
     const progress = document.getElementById("progress");
@@ -971,17 +1105,18 @@ function loadQuestion() {
     elements.shadowingSummary.textContent = isShadowing
         ? "英文を表示すると、元の音声をフレーズごとに再生できます。" : "";
 
-    elements.typeInput.value = "";
+    elements.typeInput.value = saved?.userAnswer ?? "";
+    elements.typeInput.placeholder = settings.type === "blank" ? "空欄の1語を入力" : "聞き取った英文を入力";
     elements.typeInput.disabled = false;
     elements.inputArea.classList.toggle("hidden", isShadowing);
     elements.rulesBox.classList.toggle("hidden", isShadowing);
-    elements.rulesBox.textContent = "一致すると自動で採点します。途中までの入力も「入力を採点」か Enter で確認できます。大文字・小文字と句読点は問いません。";
+    elements.hintBtn.setAttribute("aria-describedby", isShadowing ? "shadowing-summary" : "hint-note");
     elements.submitBtn.classList.toggle("hidden", isShadowing);
     elements.submitBtn.disabled = false;
     elements.audioBtn.disabled = false;
     elements.hintBtn.disabled = false;
     elements.answerBtn.disabled = false;
-    elements.audioBtn.textContent = isShadowing ? "音声を聞く" : "音声をもう一度聞く";
+    elements.audioBtn.textContent = isShadowing || (saved && !saved.audioPlays) ? "音声を聞く" : "もう一度聞く";
     elements.hintBtn.textContent = isShadowing ? "キーフレーズ" : "ヒントを表示";
     elements.answerBtn.textContent = isShadowing ? "スクリプト表示" : "答えを確認";
     elements.shadowingPanel.classList.toggle("hidden", !isShadowing);
@@ -999,15 +1134,30 @@ function loadQuestion() {
     elements.answerReplayPanel.classList.add("hidden");
     elements.answerReplayText.textContent = "";
     elements.questionFeedback.classList.add("hidden");
-    elements.submitBtn.parentElement.classList.remove("hidden");
+    document.getElementById("response").hidden = false;
+    document.getElementById("practice-details").open = false;
+    document.getElementById("self-evaluation").open = isShadowing;
+    document.getElementById("evaluation-label").textContent = isShadowing ? "音読の自己評価（必須）" : "音読の自己評価（任意）";
+    elements.feedbackChunkPractice.open = false;
+    elements.shadowingRecordingPanel.open = false;
     setShadowingButtonState(null);
 
     updateQuestionStats();
-
-    playAudio();
-
+    if (currentQuestionState.finalized) {
+        presentAnswer(results[currentIndex]);
+        return;
+    }
+    if (saved?.scriptReveals) displayTranscript();
+    if (saved?.hintsUsed) {
+        if (saved.hintVisible) displayHint(saved.hintsUsed, isShadowing);
+        else elements.hintBtn.disabled = isShadowing && saved.hintsUsed >= shadowingChunks.length;
+    }
+    if (saved && !elements.liveFeedback.textContent) elements.liveFeedback.textContent = "再開しました。音声は再生ボタンで聞けます。";
+    saveLesson();
+    if (!saved) playAudio();
+    fitAnswer();
     window.scrollTo(0, 0);
-    if (isShadowing) elements.progressText.focus({ preventScroll: true });
+    if (isShadowing || window.matchMedia("(pointer: coarse)").matches) elements.progressText.focus({ preventScroll: true });
     else elements.typeInput.focus();
 }
 
@@ -1083,6 +1233,7 @@ async function playAudio(options = {}) {
         return;
     }
     trackAudioPlay(options);
+    saveLesson();
     if (chunk) elements.liveFeedback.textContent = `フレーズ ${options.chunkIndex + 1}　${chunk.text}`;
     else elements.liveFeedback.textContent = "";
 }
@@ -1151,8 +1302,15 @@ function revealShadowingScript() {
     const state = currentQuestionState;
     if (!state || state.finalized) return;
     state.transcriptVisible = !state.transcriptVisible;
-    elements.enDisplay.lang = state.transcriptVisible ? "en" : "ja";
     if (state.transcriptVisible) state.scriptReveals += 1;
+    displayTranscript();
+    saveLesson();
+}
+
+function displayTranscript() {
+    const state = currentQuestionState;
+    state.hintVisible = false;
+    elements.enDisplay.lang = state.transcriptVisible ? "en" : "ja";
     elements.enDisplay.textContent = state.transcriptVisible ? state.question.en : "音声のみ";
     elements.jaText.classList.toggle("hidden", !state.transcriptVisible || settings.translation === "hide");
     elements.answerBtn.textContent = state.transcriptVisible ? "スクリプトを隠す" : "スクリプト表示";
@@ -1207,8 +1365,9 @@ async function toggleShadowingRecording() {
     try {
         if (!shadowingRecorderStream) {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            if (state !== currentQuestionState || results[state.resultIndex] !== result) {
+            if (document.hidden || state !== currentQuestionState || results[state.resultIndex] !== result || !elements.shadowingRecordingPanel.open) {
                 stream.getTracks().forEach((track) => track.stop());
+                if (state === currentQuestionState) updateShadowingRecordingPanel(result);
                 return;
             }
             shadowingRecorderStream = stream;
@@ -1398,7 +1557,7 @@ function getShadowingRecordingSummary(result) {
     }
 
     if (result.recordingStatus === "processing") {
-        return "録音を保存しています。数秒待ってから聞き返せます。";
+        return "録音を処理しています。数秒待ってから聞き返せます。";
     }
 
     if (result.recordingStatus === "blocked") {
@@ -1409,7 +1568,7 @@ function getShadowingRecordingSummary(result) {
         return `録音 ${result.recordingTakes || 0}回 / 聞き返し ${result.selfPlaybackCount || 0}回です。お手本と比べて、語尾や間の取り方を確認しましょう。`;
     }
 
-    return "お手本に続けて自分の音読を録り、聞き返してズレを見つけられます。";
+    return "録音はこの問題で聞き返せます。中断すると音声は消えます。";
 }
 
 function syncShadowingResultState(result) {
@@ -1421,6 +1580,7 @@ function syncShadowingResultState(result) {
     result.reviewPriority = result.analysis.reviewPriority;
     result.needsReview = shouldResultNeedReview(result);
     showQuestionFeedback(result);
+    saveLesson();
 }
 
 function renderShadowingChunkPractice(questionState) {
@@ -1487,8 +1647,8 @@ function answersMatch(input, target) {
 function classifyAttempt(state, status, input, target) {
     if (status === "revealed" || state.hintsUsed >= 3) return "reference";
     if (!answersMatch(input, target)) return "incorrect";
-    if (state.hintsUsed > 0) return "hint";
     if (state.audioPlays === 0) return "unplayed";
+    if (state.hintsUsed > 0) return "hint";
     return state.audioPlays === 1 ? "first" : "replay";
 }
 
@@ -1499,12 +1659,20 @@ function finalizeQuestion(status) {
 
     currentQuestionState.finalized = true;
 
-    const question = currentQuestionState.question;
+    const state = currentQuestionState;
+    const answer = settings.mode === "shadowing" ? "" : elements.typeInput.value.trim();
+    const result = makeResult(state.question, state, status, answer, Date.now() - state.startedAt);
+    results.push(result);
+    currentQuestionState.resultIndex = results.length - 1;
+
+    presentAnswer(result);
+    saveLesson();
+}
+
+function makeResult(question, state, status, userAnswer, elapsedMs) {
     const shadowingMode = settings.mode === "shadowing";
     const targetText = shadowingMode ? question.en : getTargetText(question);
-    const userAnswer = shadowingMode ? "" : elements.typeInput.value.trim();
-    const elapsedMs = Date.now() - currentQuestionState.startedAt;
-    const outcome = shadowingMode ? null : classifyAttempt(currentQuestionState, status, userAnswer, targetText);
+    const outcome = shadowingMode ? null : classifyAttempt(state, status, userAnswer, targetText);
     const isCorrect = outcome === "first" || outcome === "replay";
 
     const result = {
@@ -1516,23 +1684,23 @@ function finalizeQuestion(status) {
         isCorrect,
         targetText,
         userAnswer,
-        audioPlays: currentQuestionState.audioPlays,
-        chunkPlays: currentQuestionState.chunkPlays,
-        hintsUsed: currentQuestionState.hintsUsed,
+        audioPlays: state.audioPlays,
+        chunkPlays: state.chunkPlays,
+        hintsUsed: state.hintsUsed,
         mistakes: Number(outcome === "incorrect"),
-        scriptReveals: currentQuestionState.scriptReveals,
-        transcriptVisible: currentQuestionState.transcriptVisible,
-        shadowingChunks: [...currentQuestionState.shadowingChunks],
-        chunkPlayCounts: [...currentQuestionState.chunkPlayCounts],
-        activeChunkIndex: currentQuestionState.activeChunkIndex,
+        scriptReveals: state.scriptReveals,
+        transcriptVisible: state.transcriptVisible,
+        shadowingChunks: shadowingMode ? buildShadowingChunks(question) : [],
+        chunkPlayCounts: [...state.chunkPlayCounts],
+        activeChunkIndex: state.activeChunkIndex,
         recordingUrl: "",
-        recordingTakes: 0,
-        selfPlaybackCount: 0,
+        recordingTakes: state.recordingTakes || 0,
+        selfPlaybackCount: state.selfPlaybackCount || 0,
         recordingDurationSec: 0,
         recordingStatus: "idle",
         recordingStartedAt: null,
         elapsedMs,
-        spokenConfidence: null,
+        spokenConfidence: state.spokenConfidence ?? null,
         needsReview: false
     };
 
@@ -1540,10 +1708,11 @@ function finalizeQuestion(status) {
     result.reviewPriority = result.analysis.reviewPriority;
     result.needsReview = shouldResultNeedReview(result);
 
-    results.push(result);
-    currentQuestionState.resultIndex = results.length - 1;
+    return result;
+}
 
-    elements.submitBtn.parentElement.classList.add("hidden");
+function presentAnswer(result) {
+    document.getElementById("response").hidden = true;
     elements.submitBtn.disabled = true;
     elements.typeInput.disabled = true;
     updateQuestionStats();
@@ -1631,10 +1800,7 @@ function showQuestionFeedback(result) {
     elements.questionFeedbackSummary.textContent = shadowingMode
         ? [
             `${result.question.category} / ${difficultyLabel(result.question.difficulty)}`,
-            `再生 ${result.audioPlays}回`,
-            `フレーズ反復 ${result.chunkPlays || 0}回`,
-            `キーフレーズ ${result.hintsUsed}回`,
-            `スクリプト ${result.scriptReveals}回`,
+            getShadowingPracticeLog(result),
             formatElapsed(result.elapsedMs)
         ].join(" / ")
         : [
@@ -1651,10 +1817,9 @@ function showQuestionFeedback(result) {
     elements.feedbackUserLabel.textContent = shadowingMode ? "練習ログ" : "あなたの入力";
     elements.feedbackCorrectText.textContent = result.targetText;
     elements.feedbackCorrectText.parentElement.classList.toggle("hidden", result.type !== "blank");
+    elements.feedbackColumns.hidden = shadowingMode;
     elements.feedbackColumns.classList.toggle("single-column", result.type !== "blank");
-    elements.feedbackUserText.textContent = shadowingMode
-        ? getShadowingPracticeLog(result)
-        : result.userAnswer || "未入力";
+    elements.feedbackUserText.textContent = result.userAnswer || "未入力";
     elements.feedbackDiffText.textContent = getReviewSummary(result);
     elements.feedbackTags.innerHTML = renderInsightTags(analysis.tags);
     elements.feedbackCorrectDiff.innerHTML = diffVisual.correctHtml;
@@ -1691,6 +1856,7 @@ function updateShadowingConfidence(confidence) {
     result.reviewPriority = result.analysis.reviewPriority;
     result.needsReview = shouldResultNeedReview(result);
     showQuestionFeedback(result);
+    saveLesson();
 }
 
 function setShadowingButtonState(confidence) {
@@ -1702,11 +1868,11 @@ function setShadowingButtonState(confidence) {
     const result = currentQuestionState && currentQuestionState.resultIndex != null
         ? results[currentQuestionState.resultIndex]
         : null;
-    elements.nextBtn.disabled = Boolean(
-        result &&
-        isShadowingResult(result) &&
-        (!confidence || result.recordingStatus === "recording" || result.recordingStatus === "processing")
-    );
+    const recording = result && ["recording", "processing"].includes(result.recordingStatus);
+    elements.nextBtn.disabled = Boolean(isShadowingResult(result) && (!confidence || recording));
+    const requirement = document.getElementById("next-requirement");
+    requirement.hidden = !elements.nextBtn.disabled;
+    requirement.textContent = !elements.nextBtn.disabled ? "" : recording ? "録音が終わると進めます。" : "音読の自己評価を選んでください。";
 }
 
 function showResult() {
@@ -1721,6 +1887,12 @@ function showResult() {
     elements.resAudioLabel.textContent = shadowingMode ? "全文再生" : "解答前の再生";
     elements.resAccuracyLabel.textContent = shadowingMode ? "フレーズ再生" : "ヒントなし正答率";
     elements.resShadowingLabel.textContent = "再音読を選択";
+    document.getElementById("accuracy-pair").hidden = shadowingMode;
+    document.getElementById("activity-stats").classList.toggle("spoken", shadowingMode);
+    document.getElementById("res-final-accuracy").textContent = `${sessionSummary.finalAccuracy}%`;
+    document.getElementById("res-independent-accuracy").textContent = `${accuracy}%`;
+    document.getElementById("final-count").textContent = `${sessionSummary.finalCorrect} / ${total}問（ヒント含む）`;
+    document.getElementById("independent-count").textContent = `${correct} / ${total}問`;
     elements.resTotal.textContent = String(total);
     elements.resCorrect.textContent = String(shadowingMode ? totalReady : correct);
     elements.resMiss.textContent = String(shadowingMode ? totalHints : totalMistakes);
@@ -1733,7 +1905,7 @@ function showResult() {
         .map(([key, label]) => `<span>${label} <strong>${outcomes[key]}問</strong></span>`).join("");
     elements.progressNote.textContent = shadowingMode
         ? `自己評価の記録です。英文の表示 ${sessionSummary.totalScripts}回、録音 ${sessionSummary.totalRecordings}回。`
-        : `初回と再聴後の正答を合計し、全${total}問で割った割合です。日本語訳は${settings.translation === "show" ? "表示" : "非表示"}。`;
+        : `最終正答にはヒントを使った正答${outcomes.hint}問も含みます。解答の参照・音声再生前の一致は両方の正答数から除きます。日本語訳は${settings.translation === "show" ? "表示" : "非表示"}。`;
 
     renderWeaknessList();
     renderPatternList();
@@ -1748,6 +1920,7 @@ function showResult() {
     persistStudyHistory();
     renderStudyDashboard();
 
+    lessonProgress.clear();
     showScreen("result");
 }
 
@@ -1847,8 +2020,11 @@ function buildSessionSummary() {
         if (result.outcome) outcomes[result.outcome]++;
     }
 
+    const finalCorrect = correct + outcomes.hint;
     return {
         outcomes,
+        finalCorrect,
+        finalAccuracy: total ? Math.round(100 * finalCorrect / total) : 0,
         timestamp: new Date().toISOString(),
         sessionMode: settings.mode,
         total,
@@ -2148,7 +2324,7 @@ function getPatternLabel(pattern) {
 function getAfterListeningSummary(result) {
     if (result.spokenConfidence === "ready") return "自己評価　音読できた";
     if (result.spokenConfidence === "again") return "復習する問題に追加しました。";
-    return isShadowingResult(result) ? "音読後に自己評価を選ぶと次へ進めます。" : "任意で記録できます。";
+    return isShadowingResult(result) ? "お手本に続けて、文を最後まで言えましたか。" : "音読した場合は、ここで記録できます。";
 }
 
 function getReviewSummary(result) {
@@ -2158,7 +2334,7 @@ function getReviewSummary(result) {
             : answersMatch(result.userAnswer, result.targetText) ? "解答を見た後の入力が一致しました。正答数には含めません。"
             : "解答を見た後の練習です。正答数には含めません。";
     }
-    if (result.outcome === "hint") return "英語のヒントを使用したため、ヒントなしの正答数には含めません。";
+    if (result.outcome === "hint") return "最終正答率に含まれます。次はヒントなしで挑戦できます。";
     if (result.outcome === "unplayed") return "音声の再生を確認できなかったため、正答数には含めません。";
     return "";
 }

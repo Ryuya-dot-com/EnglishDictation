@@ -49,6 +49,23 @@ let currentQuizIndex = 0;
 let currentAnsweredIndex = null;
 let lastQuizSettings = null;
 
+const quizProgress = createProgress("grammar", data => {
+    return data.settings && Array.isArray(data.ids) && data.ids.every(id => quizItemLookup.has(id))
+        && Number.isInteger(data.index) && data.index >= 0 && data.index < data.ids.length
+        && Array.isArray(data.selected) && [data.index, data.index + 1].includes(data.selected.length)
+        && data.selected.every(index => Number.isInteger(index) && index >= 0 && index < 4);
+}, data => {
+    const stage = data.selected.length > data.index ? "振り返り" : "解答中";
+    return `文法チェック　${data.index + 1} / ${data.ids.length}問目（${stage}）`;
+}, data => startQuizQueue(data.ids.map(id => quizItemLookup.get(id)), data.settings, data));
+
+function saveQuiz() {
+    quizProgress.save({
+        settings: lastQuizSettings, ids: quizQueue.map(item => item.id),
+        index: currentQuizIndex, selected: quizResults.map(result => result.selectedIndex)
+    });
+}
+
 window.addEventListener("DOMContentLoaded", initGrammarQuiz);
 
 async function initGrammarQuiz() {
@@ -69,7 +86,7 @@ async function initGrammarQuiz() {
         populateCategoryOptions();
         updateQuizSetupStatus();
         quizElements.startBtn.disabled = allQuizItems.length === 0;
-        maybeStartStoredQuizReview();
+        if (!quizProgress.offer()) maybeStartStoredQuizReview();
     } catch (error) {
         console.error(error);
         document.getElementById("quiz-collection-count").textContent = "読み込みエラー";
@@ -88,7 +105,10 @@ function bindQuizEvents() {
     quizElements.customCountInput.addEventListener("input", updateQuizSetupStatus);
     quizElements.orderSelect.addEventListener("change", updateQuizSetupStatus);
     quizElements.startBtn.addEventListener("click", () => startQuizSession());
-    quizElements.backToSetupBtn.addEventListener("click", () => showQuizScreen("setup"));
+    quizElements.backToSetupBtn.addEventListener("click", () => {
+        quizProgress.offer();
+        showQuizScreen("setup");
+    });
     quizElements.nextBtn.addEventListener("click", goToNextQuizQuestion);
     quizElements.retryBtn.addEventListener("click", () => {
         if (!lastQuizSettings) {
@@ -356,15 +376,20 @@ function startQuizReviewSession(reviewIds) {
     startQuizQueue(queue, { reviewIds: queue.map((item) => item.id) });
 }
 
-function startQuizQueue(queue, sessionSettings) {
+function startQuizQueue(queue, sessionSettings, saved = null) {
+    if (!saved && !quizProgress.allowNew()) return;
     lastQuizSettings = { ...sessionSettings };
     quizQueue = queue;
-    quizResults = [];
-    currentQuizIndex = 0;
+    currentQuizIndex = saved?.index ?? 0;
+    quizResults = saved ? saved.selected.slice(0, currentQuizIndex).map((selectedIndex, i) => ({
+        ...queue[i], selectedIndex, isCorrect: selectedIndex === queue[i].correctIndex
+    })) : [];
     currentAnsweredIndex = null;
 
     renderQuizQuestion();
     showQuizScreen("play");
+    if (saved && saved.selected.length > currentQuizIndex) submitQuizAnswer(saved.selected[currentQuizIndex]);
+    else saveQuiz();
 }
 
 function renderQuizQuestion() {
@@ -440,6 +465,7 @@ function submitQuizAnswer(selectedIndex) {
     quizElements.feedbackPanel.classList.remove("hidden");
     quizElements.feedbackTitle.focus({ preventScroll: true });
     quizElements.feedbackPanel.scrollIntoView({ block: "nearest" });
+    saveQuiz();
 }
 
 function goToNextQuizQuestion() {
@@ -454,9 +480,11 @@ function goToNextQuizQuestion() {
     }
 
     renderQuizQuestion();
+    saveQuiz();
 }
 
 function renderQuizResults() {
+    quizProgress.clear();
     const correctCount = quizResults.filter((result) => result.isCorrect).length;
     const incorrectCount = quizResults.length - correctCount;
     const accuracy = quizResults.length === 0 ? 0 : Math.round((correctCount / quizResults.length) * 100);

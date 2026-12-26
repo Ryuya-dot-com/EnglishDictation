@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>文法の1問チェック | English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
     <a href="#main" class="skip-link">本文へ移動</a>
@@ -19,6 +19,7 @@
         </div>
     </header>
     <main class="wrap" id="main" tabindex="-1">
+        <p id="save-notice" class="save-notice" role="status" hidden></p>
         <div id="quiz-setup-screen" class="screen active">
             <div class="banner grammar">
                 <h1 id="quiz-setup-heading" tabindex="-1">文法の1問チェック</h1>
@@ -27,6 +28,16 @@
                     <span><svg class="icon" aria-hidden="true"><use href="icons.svg#grid"/></svg><span id="quiz-collection-category"></span></span>
                 </div>
             </div>
+            <section id="resume-panel" class="panel session-offer" hidden>
+                <div>
+                    <h2>中断した学習</h2>
+                    <p id="resume-info" class="help"></p>
+                </div>
+                <div class="offer-actions">
+                    <button type="button" class="primary-btn" id="resume-btn">続きから再開</button>
+                    <button type="button" class="ghost-btn" id="restart-btn">新しく始める</button>
+                </div>
+            </section>
             <div class="setup-layout">
                 <section class="panel settings-box">
                     <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#tune"/></svg>出題設定</h2>
@@ -93,7 +104,7 @@
                     <section class="panel guide">
                         <h2><svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg><span id="guide-title">出題について</span></h2>
                         <p id="mode-guide">各カテゴリにつき1問です。解答すると正解とポイントが表示されます。</p>
-                        <p class="privacy"><svg class="icon" aria-hidden="true"><use href="icons.svg#lock"/></svg><span>復習する問題はこのブラウザに保存されます。</span></p>
+                        <p class="privacy"><svg class="icon" aria-hidden="true"><use href="icons.svg#lock"/></svg><span>解答と途中の進み具合はこのブラウザに保存されます。</span></p>
                     </section>
                 </aside>
             </div>
@@ -144,7 +155,6 @@
                 </div>
 
                 <p id="quiz-point-text" class="feedback-summary"></p>
-                <button id="quiz-next-btn" class="primary-btn" type="button">次の問題へ</button>
             </div>
         </div>
 
@@ -184,11 +194,13 @@
             </div>
         </div>
     </main>
+    <div class="next-action"><button id="quiz-next-btn" class="primary-btn" type="button">次の問題へ</button></div>
     <footer class="wrap site-info">
         <a href="https://github.com/Ryuya-dot-com/EnglishDictation/commits/main/">更新履歴</a>
         <a href="https://github.com/Ryuya-dot-com/EnglishDictation/issues">不具合の報告（GitHub・公開）</a>
     </footer>
 
-    <script src="grammar-quiz.js?v=5"></script>
+    <script src="progress.js?v=6"></script>
+    <script src="grammar-quiz.js?v=6"></script>
 </body>
 </html>
