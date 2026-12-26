@@ -149,9 +149,15 @@ let currentAudioElement = null;
 let decodedModel = null;
 function stopModelAudio() {
     if (!currentAudioElement) return;
-    currentAudioElement.pause();
-    if (currentAudioElement.src?.startsWith("blob:")) URL.revokeObjectURL(currentAudioElement.src);
+    const audio = currentAudioElement;
     currentAudioElement = null;
+    audio.pause();
+    const src = audio.src;
+    if (!src) return;
+    // Cancel WebKit's pending media reads before releasing the clip.
+    audio.removeAttribute("src");
+    audio.load();
+    if (src.startsWith("blob:")) URL.revokeObjectURL(src);
 }
 
 async function playModel(question, segment, speed, loop = false) {

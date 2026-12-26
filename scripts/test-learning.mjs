@@ -26,12 +26,12 @@ function page(html, script, storage = new Map()) {
                 getItem: key => storage.get(key),
                 removeItem: key => storage.delete(key)
             } },
-        Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} },
+        Audio: class { play() { return Promise.resolve(); } pause() {} removeAttribute() {} load() {} addEventListener() {} },
         OfflineAudioContext: class {
             decodeAudioData() { return { sampleRate: 24000, getChannelData: () => new Float32Array(120000) }; }
         },
         fetch: async () => ({ ok: true, arrayBuffer: () => new ArrayBuffer(0) }),
-        Blob, TextEncoder, URL, URLSearchParams, data
+        Blob, TextEncoder, URL: { createObjectURL: URL.createObjectURL, revokeObjectURL: URL.revokeObjectURL }, URLSearchParams, data
     });
     vm.runInContext(read("progress.js"), app);
     if (script === "script.js") vm.runInContext(read("learning-tools.js"), app);
@@ -142,6 +142,17 @@ assert.equal(trial.run("playQueue.map(q => formatFor(q).type).join()"), "word,ph
 assert.equal(trial.run("playQueue.map(getTargetText).join()"), "soccer,after school,I enjoy playing tennis after school.");
 assert.equal(trial.nodes["live-feedback"].textContent, "");
 assert.equal(trial.run("settings.speed"), 0.75);
+// Stop WebKit's pending reads before releasing the clip.
+const operations = [];
+const clipPlayer = trial.run("currentAudioElement");
+clipPlayer.removeAttribute = attr => operations.push(attr);
+clipPlayer.load = () => operations.push("load");
+trial.run("URL").revokeObjectURL = url => {
+    operations.push("release");
+    URL.revokeObjectURL(url);
+};
+trial.run("stopModelAudio()");
+assert.deepEqual(operations, ["src", "load", "release"]);
 const queue = trial.run("playQueue.map(q => q.id).join()");
 const field = trial.nodes["type-input"];
 assert.equal(trial.nodes["submit-btn"].disabled, true);
