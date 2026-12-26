@@ -19,7 +19,7 @@ function page(html, script) {
         document: { getElementById: id => nodes[id], createElement: element, body: element() },
         window: { ...element(), scrollTo() {}, localStorage: { setItem() {}, getItem() {} } },
         Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} },
-        clearTimeout, URLSearchParams, data
+        Blob, TextEncoder, URLSearchParams, data
     });
     vm.runInContext(read(script), app);
     return { run: code => vm.runInContext(code, app), nodes };
@@ -35,6 +35,18 @@ for (const [i, q] of data.entries()) {
     if (q.category === "It that構文") assert.match(q.explanation, /形式主語/);
     if (q.category === "強調構文") assert.match(q.explanation, /強調/);
 }
+// A 100 ms middle clip of a 24 kHz mono recording contains exactly 2,400 samples.
+const clip = run(`phraseWav({
+    sampleRate: 24000, length: 7200,
+    getChannelData: () => Float32Array.from({length: 7200}, (_, i) => i >= 2400 && i < 4800 ? 0.5 : -1)
+}, { start: 0.1, end: 0.2 })`);
+const pcm = new DataView(await clip.arrayBuffer());
+assert.equal(pcm.getUint32(40, true), 4800);
+assert.equal(pcm.getUint32(24, true), 24000);
+assert.equal(pcm.byteLength, 4844);
+for (let i = 44; i < pcm.byteLength; i += 2) assert.ok(pcm.getInt16(i, true) >= 0);
+assert.equal(pcm.getInt16(2044, true), 16384);
+
 assert.equal(run("answersMatch('I don’t.', 'i dont')"), true);
 assert.equal(run("classifyAttempt({audioPlays:0,hintsUsed:0}, 'correct', 'a', 'a')"), "unplayed");
 assert.equal(run("classifyAttempt({audioPlays:1,hintsUsed:0}, 'revealed', '', 'a')"), "reference");

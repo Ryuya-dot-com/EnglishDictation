@@ -999,42 +999,74 @@ function loadQuestion() {
 }
 
 let currentAudioElement = null;
-let stopTimer;
+
+// Give the media element only the selected samples. Timer-based pause can play
+// the next consonant, and AudioBufferSourceNode changes pitch at slower speeds.
+function phraseWav(buffer, chunk) {
+    const rate = buffer.sampleRate;
+    const samples = buffer.getChannelData(0).subarray(
+        Math.round(chunk.start * rate),
+        chunk.end == null ? buffer.length : Math.round(chunk.end * rate)
+    );
+    if (!samples.length) throw new Error("Empty audio segment");
+    const bytes = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(bytes);
+    const tag = (offset, value) => new Uint8Array(bytes, offset, 4).set(new TextEncoder().encode(value));
+    tag(0, "RIFF");
+    view.setUint32(4, bytes.byteLength - 8, true);
+    tag(8, "WAVE");
+    tag(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true);
+    view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    tag(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    const fade = Math.max(1, Math.round(rate * 0.004));
+    for (let i = 0; i < samples.length; i++) {
+        const gain = Math.min(1, i / fade, (samples.length - i - 1) / fade);
+        const sample = Math.min(1, Math.max(-1, samples[i])) * gain;
+        view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
+    }
+    return new Blob([bytes], { type: "audio/wav" });
+}
+
+async function decodeModelAudio(src) {
+    const response = await fetch(src);
+    if (!response.ok) throw new Error("Audio unavailable");
+    const decoder = new OfflineAudioContext(1, 1, 24000);
+    return decoder.decodeAudioData(await response.arrayBuffer());
+}
 
 async function playAudio(options = {}) {
     stopModelAudio();
     const state = currentQuestionState;
-    const audio = new Audio(`audio/${state.question.id}.mp3`);
+    const src = `audio/${state.question.id}.mp3`;
+    const audio = new Audio();
     currentAudioElement = audio;
     const chunk = state.shadowingChunks[options.chunkIndex];
-    audio.playbackRate = settings.speed;
-    if (chunk) {
-        audio.currentTime = chunk.start;
-        if (chunk.end != null) {
-            // Check the media clock again after buffering or a seek.
-            const stopAtBoundary = () => {
-                if (audio !== currentAudioElement) return;
-                const remaining = chunk.end - audio.currentTime;
-                if (remaining <= 0.008) {
-                    stopModelAudio();
-                    return;
-                }
-                stopTimer = setTimeout(stopAtBoundary, remaining * 1000 / audio.playbackRate);
-            };
-            audio.addEventListener("playing", () => {
-                if (audio !== currentAudioElement) return;
-                clearTimeout(stopTimer);
-                stopAtBoundary();
-            });
-        }
-    }
     try {
+        if (chunk) {
+            state.decodedAudio ??= decodeModelAudio(src);
+            const buffer = await state.decodedAudio;
+            if (audio !== currentAudioElement || state !== currentQuestionState) return;
+            audio.src = URL.createObjectURL(phraseWav(buffer, chunk));
+        } else {
+            audio.src = src;
+        }
+        audio.playbackRate = settings.speed;
         await audio.play();
         if (audio !== currentAudioElement || state !== currentQuestionState) return;
     } catch {
         if (audio !== currentAudioElement) return;
+        if (chunk) state.decodedAudio = null;
         stopModelAudio();
-        elements.liveFeedback.textContent = "音声を再生できませんでした。通信を確認し、再生ボタンを押してください。";
+        elements.liveFeedback.textContent = chunk
+            ? "部分再生ができませんでした。全文を再生するか、フレーズをもう一度選んでください。"
+            : "音声を再生できませんでした。通信を確認し、再生ボタンを押してください。";
         return;
     }
     trackAudioPlay(options);
@@ -1074,8 +1106,9 @@ function trackAudioPlay(options) {
 }
 
 function stopModelAudio() {
-    clearTimeout(stopTimer);
-    if (currentAudioElement) currentAudioElement.pause();
+    if (!currentAudioElement) return;
+    currentAudioElement.pause();
+    if (currentAudioElement.src.startsWith("blob:")) URL.revokeObjectURL(currentAudioElement.src);
     currentAudioElement = null;
 }
 
@@ -2096,7 +2129,7 @@ function getPatternLabel(pattern) {
 function getAfterListeningSummary(result) {
     if (result.spokenConfidence === "ready") return "自己評価　音読できた";
     if (result.spokenConfidence === "again") return "復習する問題に追加しました。";
-    return isShadowingResult(result) ? "音読後に自己評価を選ぶと次へ進めます。" : "音読の自己評価（任意）";
+    return isShadowingResult(result) ? "音読後に自己評価を選ぶと次へ進めます。" : "任意で記録できます。";
 }
 
 function getReviewSummary(result) {
