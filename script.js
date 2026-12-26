@@ -187,7 +187,7 @@ const modeNames = { practice: "練習", test: "集中", shadowing: "シャドー
 const lessonProgress = createProgress("listening", validLesson, data => {
     const stage = data.answers.length > data.index ? "振り返り" : "解答中";
     const current = data.settings.review?.[data.ids[data.index]] ?? data.settings;
-    const type = data.settings.mode === "shadowing" ? "" : current.type === "blank" ? "・穴埋め" : "・全文";
+    const type = data.settings.mode === "shadowing" ? "" : "・" + formatNames[current.type];
     return `${modeNames[data.settings.mode]}${type}　${data.index + 1} / ${data.ids.length}問目（${stage}）`;
 }, data => {
     settings = data.settings;
@@ -195,7 +195,7 @@ const lessonProgress = createProgress("listening", validLesson, data => {
 });
 
 function validFormat(item) {
-    return item && ["sentence", "blank"].includes(item.type) && [0.75, 0.9, 1].includes(item.speed);
+    return item && Object.hasOwn(formatNames, item.type) && [0.75, 0.9, 1].includes(item.speed);
 }
 
 function validLesson(data) {
@@ -229,9 +229,14 @@ function checkpointEntry(state) {
 }
 
 let draftTimer;
+let linkedWordUrl = "";
+const formatNames = { sentence: "全文", blank: "穴埋め", word: "単語", phrase: "フレーズ" };
+function focusItem(question) {
+    return ["word", "phrase"].includes(formatFor(question).type) ? question.learning[0] : null;
+}
 function saveLesson() {
     clearTimeout(draftTimer);
-    if (!currentQuestionState || currentIndex >= playQueue.length) return;
+    if (linkedWordUrl || !currentQuestionState || currentIndex >= playQueue.length) return;
     lessonProgress.save({
         settings, ids: playQueue.map(question => question.id), index: currentIndex,
         answers: results.map(checkpointEntry),
@@ -239,7 +244,18 @@ function saveLesson() {
     });
 }
 
-window.addEventListener("pagehide", saveLesson);
+window.addEventListener("pagehide", () => {
+    stopModelAudio();
+    saveLesson();
+});
+window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    loadWords();
+    mistakeBank = loadMistakeBank().filter(entry => questionLookup.has(entry.questionId) || isGrammarQuizEntry(entry));
+    studyHistory = loadStudyHistory();
+    renderStudyDashboard();
+    if (currentQuestionState?.finalized && currentIndex < playQueue.length) renderFeedbackWords(currentQuestionState.question);
+});
 document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
         if (currentQuestionState?.isRecording) stopShadowingRecording();
@@ -289,15 +305,22 @@ for (const control of [elements.audioBtn, elements.hintBtn]) {
     });
 }
 
+const introduction = [
+    { id: "q-18", type: "word" },
+    { id: "q-15", type: "phrase" },
+    { id: "q-120", type: "sentence" }
+];
+
 function trialSettings() {
-    return { mode: "practice", type: "blank", count: 3, category: "all", difficulty: "easy",
-        speed: 0.75, translation: "show", guidance: "show" };
+    const review = Object.fromEntries(introduction.map(({ id, type }) => [id, { type, speed: 0.75 }]));
+    return { mode: "practice", type: "sentence", count: 3, category: "all", difficulty: "easy",
+        speed: 0.75, translation: "show", guidance: "show", review };
 }
 function trialQuestions() {
-    return getFilteredQuestionPool(trialSettings()).filter(q => q.wordCount <= 7 && q.blankWord.length <= 5);
+    return introduction.map(({ id }) => questionLookup.get(id)).filter(Boolean);
 }
 document.getElementById("trial-btn").addEventListener("click", () => {
-    const queue = shuffleArray(trialQuestions()).slice(0, 3);
+    const queue = trialQuestions();
     if (queue.length !== 3) return;
     settings = trialSettings();
     startSession(queue);
@@ -305,7 +328,7 @@ document.getElementById("trial-btn").addEventListener("click", () => {
 
 window.onload = async () => {
     try {
-        const response = await fetch("questions.json?v=3");
+        const response = await fetch("questions.json?v=8");
         if (!response.ok) {
             throw new Error("Network response was not ok");
         }
@@ -325,7 +348,23 @@ window.onload = async () => {
         updateSetupStatus();
         renderStudyDashboard();
         document.getElementById("trial-btn").disabled = trialQuestions().length < 3;
-        lessonProgress.offer();
+        const pending = lessonProgress.offer();
+        const params = new URLSearchParams(window.location.search);
+        const example = questionLookup.get(params.get("example"));
+        const item = example?.learning.find(entry => entry.term === params.get("term"));
+        if (item) {
+            // A one-sentence detour must never replace a pending lesson.
+            params.delete("example");
+            params.set("q", example.id);
+            linkedWordUrl = "words.html?" + params;
+            settings = { ...trialSettings(), count: 1, speed: 0.9, category: example.category, review: undefined };
+            elements.homeBtn.textContent = "単語・フレーズに戻る";
+            elements.retryBtn.textContent = "単語・フレーズに戻る";
+            startSession([example]);
+        } else if (params.has("resume")) {
+            history.replaceState(null, "", "index.html");
+            if (pending) lessonProgress.resumeQuestion(params.get("resume"));
+        }
 
         if (validationIssues.length > 0) {
             console.warn("Question data issues:", validationIssues);
@@ -544,6 +583,10 @@ function returnToHome() {
     stopShadowingPlayback();
     stopShadowingRecording({ discard: true });
     releaseSessionRecordings(results);
+    if (linkedWordUrl) {
+        window.location.href = linkedWordUrl;
+        return;
+    }
     results = [];
     playQueue = [];
     currentIndex = 0;
@@ -774,7 +817,26 @@ function persistMistakeBank() {
     }
 }
 
+document.getElementById("today-listening").addEventListener("click", () => startQuickReviewSession("today-3"));
+
+function renderToday() {
+    const { today3, grammar } = getMistakeBankStats().counts;
+    const terms = new Set(allQuestions.flatMap(q => q.learning.map(item => item.term)));
+    const due = [...terms].filter(wordDue).length;
+    document.getElementById("today-panel").hidden = !due && !today3 && !grammar;
+    document.getElementById("today-note").textContent = due
+        ? "保存した表現や、聞き直した問題の表現を復習できます。" : "前回までに残った問題にもう一度挑戦しましょう。";
+    for (const [key, label, count, unit] of [
+        ["words", "単語・フレーズ", due, "件"], ["listening", "聞き取り", today3, "問"], ["grammar", "文法", grammar, "問"]
+    ]) {
+        const control = document.getElementById("today-" + key);
+        control.hidden = !count;
+        control.textContent = label + " " + count + unit;
+    }
+}
+
 function renderStudyDashboard() {
+    renderToday();
     if (!studyHistory.length && !mistakeBank.length) {
         elements.studyDashboard.classList.add("hidden");
         elements.recommendedCategories.innerHTML = "";
@@ -982,14 +1044,14 @@ function offerReview(entries, defaults) {
     const writing = entries.filter(entry => !isShadowingEntry(entry));
     const spoken = entries.filter(isShadowingEntry);
     const counts = new Map();
-    let hasBlanks = false;
+    let hasPartial = false;
     const legacy = entries.some(entry => !validFormat(entry));
     for (const entry of entries) {
         const { type, speed } = reviewFormat(entry);
-        const label = isShadowingEntry(entry) ? "シャドーイング" : type === "blank" ? "穴埋め" : "全文";
+        const label = isShadowingEntry(entry) ? "シャドーイング" : formatNames[type];
         const key = `${label}（${speed}倍速）`;
         counts.set(key, (counts.get(key) || 0) + 1);
-        if (type === "blank") hasBlanks = true;
+        if (type !== "sentence") hasPartial = true;
     }
     document.getElementById("review-title").textContent = `復習する問題（${entries.length}問）`;
     document.getElementById("review-options").textContent = [...counts]
@@ -998,7 +1060,7 @@ function offerReview(entries, defaults) {
     reviewDialog.setAttribute("aria-describedby", legacy ? "review-options legacy-note review-note" : "review-options review-note");
     reviewStart.hidden = !writing.length;
     reviewStart.textContent = legacy ? "表示した形式で復習" : "同じ形式で復習";
-    reviewFull.hidden = !hasBlanks;
+    reviewFull.hidden = !hasPartial;
     reviewFull.textContent = writing.length && spoken.length ? `全文に挑戦（${writing.length}問）` : "全文に挑戦";
     reviewSpoken.hidden = !spoken.length;
     reviewSpoken.className = writing.length ? "secondary-btn" : "primary-btn";
@@ -1124,7 +1186,7 @@ function getFilteredQuestionPool(customSettings) {
 }
 
 function startSession(queue, saved = null) {
-    if (!saved && !lessonProgress.allowNew()) return;
+    if (!saved && !linkedWordUrl && !lessonProgress.allowNew()) return;
     stopModelAudio();
     stopShadowingPlayback();
     stopShadowingRecording({ discard: true });
@@ -1145,7 +1207,12 @@ function loadQuestion(saved = null) {
     const isShadowing = settings.mode === "shadowing";
     const blank = !isShadowing && formatFor(question).type === "blank";
     const metaHidden = settings.mode === "test";
-    const shadowingChunks = isShadowing ? buildShadowingChunks(question) : [];
+    const shadowingChunks = buildShadowingChunks(question);
+    const item = focusItem(question);
+    const type = formatFor(question).type;
+    reviewSpeed.value = String(formatFor(question).speed);
+    setRepeat(false);
+    document.getElementById("playback-note").textContent = "";
 
     currentQuestionState = {
         question,
@@ -1167,6 +1234,7 @@ function loadQuestion(saved = null) {
         for (const key of ["audioPlays", "chunkPlays", "hintsUsed", "scriptReveals", "transcriptVisible", "activeChunkIndex", "chunkPlayCounts"]) {
             state[key] = saved[key];
         }
+        state.chunkPlayCounts = shadowingChunks.map((_, i) => saved.chunkPlayCounts[i] || 0);
         state.finalized = results.length > currentIndex;
         if (state.finalized) state.resultIndex = currentIndex;
     }
@@ -1176,14 +1244,14 @@ function loadQuestion(saved = null) {
     const progress = document.getElementById("progress");
     progress.max = playQueue.length;
     progress.value = currentIndex + 1;
-    elements.categoryBadge.textContent = metaHidden ? "カテゴリは回答後に表示" : question.category;
-    elements.difficultyBadge.textContent = metaHidden ? "集中モード" : difficultyLabel(question.difficulty);
+    elements.categoryBadge.textContent = item ? formatNames[type] : metaHidden ? "カテゴリは回答後に表示" : question.category;
+    elements.difficultyBadge.textContent = item ? "入門" : metaHidden ? "集中モード" : difficultyLabel(question.difficulty);
     elements.focusSummary.textContent = LISTENING_CUES[question.category] || "";
-    elements.focusSummary.parentElement.classList.toggle("hidden", metaHidden || !elements.focusSummary.textContent);
-    elements.jaText.textContent = question.ja;
+    elements.focusSummary.parentElement.classList.toggle("hidden", Boolean(item) || metaHidden || !elements.focusSummary.textContent);
+    elements.jaText.textContent = item ? item.meaning : question.ja;
     elements.enDisplay.lang = blank ? "en" : "ja";
     elements.jaText.classList.toggle("hidden", settings.translation === "hide" || isShadowing);
-    elements.enDisplay.textContent = isShadowing
+    elements.enDisplay.textContent = item ? "聞こえた" + countWords(item.text) + "語を入力してください。" : isShadowing
         ? "音声を聞いて、声に出してみてください。"
         : blank
             ? maskBlankWord(question)
@@ -1194,8 +1262,8 @@ function loadQuestion(saved = null) {
         ? "英文を表示すると、元の音声をフレーズごとに再生できます。" : "";
 
     elements.typeInput.value = saved?.userAnswer ?? "";
-    elements.typeInput.rows = blank ? 1 : 2;
-    document.getElementById("input-label").textContent = blank
+    elements.typeInput.rows = blank || item ? 1 : 2;
+    document.getElementById("input-label").textContent = item ? formatNames[type] + "を入力（一致すると自動採点）" : blank
         ? "空欄の1語を入力（一致すると自動採点）" : "全文を入力（一致すると自動採点）";
     elements.typeInput.disabled = false;
     elements.inputArea.classList.toggle("hidden", isShadowing);
@@ -1206,7 +1274,7 @@ function loadQuestion(saved = null) {
     elements.audioBtn.disabled = false;
     elements.hintBtn.disabled = false;
     elements.answerBtn.disabled = false;
-    elements.audioBtn.textContent = isShadowing || (saved && !saved.audioPlays) ? "音声を聞く" : "もう一度聞く";
+    elements.audioBtn.textContent = isShadowing || linkedWordUrl || (saved && !saved.audioPlays) ? "音声を聞く" : "もう一度聞く";
     elements.hintBtn.textContent = isShadowing ? "キーフレーズ" : "ヒントを表示";
     elements.answerBtn.textContent = isShadowing ? "スクリプト表示" : "正解を見る";
     elements.answerBtn.setAttribute("aria-haspopup", isShadowing ? "false" : "dialog");
@@ -1245,88 +1313,35 @@ function loadQuestion(saved = null) {
     }
     if (saved && !elements.liveFeedback.textContent) elements.liveFeedback.textContent = "再開しました。音声は再生ボタンで聞けます。";
     saveLesson();
-    if (!saved) playAudio();
+    if (!saved && !linkedWordUrl) playAudio();
     fitAnswer();
     window.scrollTo(0, 0);
     if (isShadowing || window.matchMedia("(pointer: coarse)").matches) elements.progressText.focus({ preventScroll: true });
     else elements.typeInput.focus();
 }
 
-let currentAudioElement = null;
-
-// Give the media element only the selected samples. Timer-based pause can play
-// the next consonant, and AudioBufferSourceNode changes pitch at slower speeds.
-function phraseWav(buffer, chunk) {
-    const rate = buffer.sampleRate;
-    const samples = buffer.getChannelData(0).subarray(
-        Math.round(chunk.start * rate),
-        chunk.end == null ? buffer.length : Math.round(chunk.end * rate)
-    );
-    if (!samples.length) throw new Error("Empty audio segment");
-    const bytes = new ArrayBuffer(44 + samples.length * 2);
-    const view = new DataView(bytes);
-    const tag = (offset, value) => new Uint8Array(bytes, offset, 4).set(new TextEncoder().encode(value));
-    tag(0, "RIFF");
-    view.setUint32(4, bytes.byteLength - 8, true);
-    tag(8, "WAVE");
-    tag(12, "fmt ");
-    view.setUint32(16, 16, true);
-    view.setUint16(20, 1, true);
-    view.setUint16(22, 1, true);
-    view.setUint32(24, rate, true);
-    view.setUint32(28, rate * 2, true);
-    view.setUint16(32, 2, true);
-    view.setUint16(34, 16, true);
-    tag(36, "data");
-    view.setUint32(40, samples.length * 2, true);
-    const fade = Math.max(1, Math.round(rate * 0.004));
-    for (let i = 0; i < samples.length; i++) {
-        const gain = Math.min(1, i / fade, (samples.length - i - 1) / fade);
-        const sample = Math.min(1, Math.max(-1, samples[i])) * gain;
-        view.setInt16(44 + i * 2, Math.round(sample * 32767), true);
-    }
-    return new Blob([bytes], { type: "audio/wav" });
-}
-
-async function decodeModelAudio(src) {
-    const response = await fetch(src);
-    if (!response.ok) throw new Error("Audio unavailable");
-    const decoder = new OfflineAudioContext(1, 1, 24000);
-    return decoder.decodeAudioData(await response.arrayBuffer());
-}
-
 async function playAudio(options = {}) {
-    stopModelAudio();
     const state = currentQuestionState;
-    const src = `audio/${state.question.id}.mp3`;
-    const audio = new Audio();
-    currentAudioElement = audio;
+    const review = state.finalized;
     const chunk = state.shadowingChunks[options.chunkIndex];
+    const segment = chunk || options.item || (!review && focusItem(state.question));
+    const note = review ? document.getElementById("playback-note") : elements.liveFeedback;
+    const speed = review ? Number(reviewSpeed.value) : formatFor(state.question).speed;
     try {
-        if (chunk) {
-            state.decodedAudio ??= decodeModelAudio(src);
-            const buffer = await state.decodedAudio;
-            if (audio !== currentAudioElement || state !== currentQuestionState) return;
-            audio.src = URL.createObjectURL(phraseWav(buffer, chunk));
-        } else {
-            audio.src = src;
-        }
-        audio.playbackRate = formatFor(state.question).speed;
-        await audio.play();
-        if (audio !== currentAudioElement || state !== currentQuestionState) return;
+        const played = await playModel(state.question, segment, speed, review && repeating);
+        if (!played || state !== currentQuestionState || review !== state.finalized) return;
     } catch {
-        if (audio !== currentAudioElement) return;
-        if (chunk) state.decodedAudio = null;
-        stopModelAudio();
-        elements.liveFeedback.textContent = chunk
-            ? "部分再生ができませんでした。全文を再生するか、フレーズをもう一度選んでください。"
-            : "音声を再生できませんでした。通信を確認し、再生ボタンを押してください。";
+        note.textContent = "音声を再生できませんでした。通信を確認し、もう一度お試しください。";
+        if (!review) elements.audioBtn.textContent = "音声を聞く";
         return;
     }
-    trackAudioPlay(options);
-    saveLesson();
-    if (chunk) elements.liveFeedback.textContent = `フレーズ ${options.chunkIndex + 1}　${chunk.text}`;
-    else elements.liveFeedback.textContent = "";
+    if (!options.item) {
+        trackAudioPlay(options);
+        saveLesson();
+    }
+    if (!review) elements.audioBtn.textContent = "もう一度聞く";
+    note.textContent = chunk ? "フレーズ " + (options.chunkIndex + 1) + "　" + chunk.text
+        : options.item ? "表現　" + options.item.text : "";
 }
 
 function trackAudioPlay(options) {
@@ -1342,11 +1357,14 @@ function trackAudioPlay(options) {
         }
         if (currentQuestionState.finalized && currentQuestionState.resultIndex != null) {
             const result = results[currentQuestionState.resultIndex];
-            if (isShadowingResult(result)) {
-                result.audioPlays = currentQuestionState.audioPlays;
+            if (options.kind === "chunk") {
                 result.chunkPlays = currentQuestionState.chunkPlays;
                 result.activeChunkIndex = currentQuestionState.activeChunkIndex;
                 result.chunkPlayCounts = [...currentQuestionState.chunkPlayCounts];
+                if (!isShadowingResult(result)) renderFeedbackChunkPractice(result);
+            }
+            if (isShadowingResult(result)) {
+                result.audioPlays = currentQuestionState.audioPlays;
                 result.analysis = analyzeResult(result);
                 result.reviewPriority = result.analysis.reviewPriority;
                 result.needsReview = shouldResultNeedReview(result);
@@ -1358,13 +1376,6 @@ function trackAudioPlay(options) {
             renderShadowingChunkPractice(currentQuestionState);
         }
     }
-}
-
-function stopModelAudio() {
-    if (!currentAudioElement) return;
-    currentAudioElement.pause();
-    if (currentAudioElement.src.startsWith("blob:")) URL.revokeObjectURL(currentAudioElement.src);
-    currentAudioElement = null;
 }
 
 function updateQuestionStats() {
@@ -1386,6 +1397,7 @@ function updateQuestionStats() {
 }
 
 function getTargetText(question) {
+    if (focusItem(question)) return focusItem(question).text;
     return formatFor(question).type === "blank" ? question.blankWord : question.en;
 }
 
@@ -1692,7 +1704,7 @@ function renderShadowingChunkPractice(questionState) {
 }
 
 function renderFeedbackChunkPractice(result) {
-    if (!isShadowingResult(result) || !result.shadowingChunks || result.shadowingChunks.length === 0) {
+    if (!result.shadowingChunks || result.shadowingChunks.length === 0) {
         elements.feedbackChunkPractice.classList.add("hidden");
         elements.feedbackChunkButtons.innerHTML = "";
         elements.feedbackChunkSummary.textContent = "";
@@ -1702,7 +1714,7 @@ function renderFeedbackChunkPractice(result) {
     elements.feedbackChunkPractice.classList.remove("hidden");
     elements.feedbackChunkSummary.textContent = result.chunkPlays > 0
         ? `フレーズ反復は ${result.chunkPlays} 回です。`
-        : "全文ではなく、言いにくいフレーズだけを選んで再生できます。";
+        : "気になる部分を選んで再生できます。";
     renderShadowingChunkButtons(elements.feedbackChunkButtons,
         result.shadowingChunks,
         result.chunkPlayCounts || [],
@@ -1753,6 +1765,16 @@ function finalizeQuestion(status) {
     const state = currentQuestionState;
     const answer = settings.mode === "shadowing" ? "" : elements.typeInput.value.trim();
     const result = makeResult(state.question, state, status, answer, Date.now() - state.startedAt);
+    if (!isShadowingResult(result) && (result.audioPlays >= 2 || result.needsReview)) {
+        const question = result.question;
+        const target = " " + normalizeForProgress(result.targetText) + " ";
+        const answer = " " + normalizeForProgress(result.userAnswer) + " ";
+        const relevant = question.learning.find(item => {
+            const text = " " + normalizeForProgress(item.text) + " ";
+            return result.type === "sentence" ? !answer.includes(text) : text.includes(target);
+        }) || question.learning[0];
+        changeWord(relevant.term, "suggest", question.id);
+    }
     results.push(result);
     currentQuestionState.resultIndex = results.length - 1;
 
@@ -1782,7 +1804,7 @@ function makeResult(question, state, status, userAnswer, elapsedMs) {
         mistakes: Number(outcome === "incorrect"),
         scriptReveals: state.scriptReveals,
         transcriptVisible: state.transcriptVisible,
-        shadowingChunks: shadowingMode ? buildShadowingChunks(question) : [],
+        shadowingChunks: buildShadowingChunks(question),
         chunkPlayCounts: [...state.chunkPlayCounts],
         activeChunkIndex: state.activeChunkIndex,
         recordingUrl: "",
@@ -1804,6 +1826,9 @@ function makeResult(question, state, status, userAnswer, elapsedMs) {
 }
 
 function presentAnswer(result) {
+    stopModelAudio();
+    elements.jaText.textContent = result.question.ja;
+    renderFeedbackWords(result.question);
     document.getElementById("response").hidden = true;
     elements.submitBtn.disabled = true;
     elements.typeInput.disabled = true;
@@ -1901,23 +1926,25 @@ function showQuestionFeedback(result) {
             `ヒント ${result.hintsUsed}回`,
             formatElapsed(result.elapsedMs)
         ].join(" / ");
-    elements.answerReplayLabel.textContent = "全文";
+    elements.answerReplayLabel.textContent = focusItem(result.question) ? "例文（全文）" : "全文";
     elements.answerReplayText.textContent = result.question.en;
     elements.feedbackAudioBtn.textContent = "全文を聞く";
     elements.answerReplayPanel.classList.remove("hidden");
     elements.feedbackCorrectLabel.textContent = shadowingMode ? "お手本スクリプト" : "正解";
     elements.feedbackUserLabel.textContent = shadowingMode ? "練習ログ" : "あなたの入力";
     elements.feedbackCorrectText.textContent = result.targetText;
-    elements.feedbackCorrectText.parentElement.classList.toggle("hidden", result.type !== "blank");
+    elements.feedbackCorrectText.parentElement.classList.toggle("hidden", result.type === "sentence");
     elements.feedbackColumns.hidden = shadowingMode;
-    elements.feedbackColumns.classList.toggle("single-column", result.type !== "blank");
+    elements.feedbackColumns.classList.toggle("single-column", result.type === "sentence");
     elements.feedbackUserText.textContent = result.userAnswer || "未入力";
     elements.feedbackDiffText.textContent = getReviewSummary(result);
     elements.feedbackTags.innerHTML = renderInsightTags(analysis.tags);
     elements.feedbackCorrectDiff.innerHTML = diffVisual.correctHtml;
     elements.feedbackUserDiff.innerHTML = diffVisual.userHtml;
     elements.feedbackDiffVisual.classList.toggle("hidden", shadowingMode || !diffVisual.hasTokens || answersMatch(result.userAnswer, result.targetText));
-    elements.feedbackTipText.textContent = result.question.explanation || "";
+    elements.feedbackTipText.textContent = focusItem(result.question)
+        ? "「聞く」で答えの部分だけを、「全文を聞く」で例文全体を聞けます。"
+        : result.question.explanation || "";
     elements.feedbackNextStep.textContent = analysis.nextStep;
     elements.afterListeningSummary.textContent = getAfterListeningSummary(result);
     renderFeedbackChunkPractice(result);
@@ -2016,7 +2043,7 @@ function showResult() {
     persistStudyHistory();
     renderStudyDashboard();
 
-    lessonProgress.clear();
+    if (!linkedWordUrl) lessonProgress.clear();
     showScreen("result");
 }
 
@@ -2075,12 +2102,15 @@ function renderReviewList() {
                         <span class="review-priority">${escapeHtml(analysis.priorityLabel)}</span>
                     </div>
                     <p><strong>全文</strong>　<span lang="en">${escapeHtml(result.question.en)}</span></p>
-                    ${result.type === "blank" ? `<p><strong>空欄</strong>　${escapeHtml(result.targetText)}</p>` : ""}
+                    ${result.type !== "sentence" ? `<p><strong>正解</strong>　${escapeHtml(result.targetText)}</p>` : ""}
                     <p><strong>${shadowingMode ? "練習ログ" : "あなたの入力"}:</strong> ${escapeHtml(shadowingMode ? getShadowingPracticeLog(result) : result.userAnswer || "未入力")}</p>
                     ${answersMatch(result.targetText, result.userAnswer) ? "" : renderDiffVisualMarkup(diffVisual)}
                     <p>${escapeHtml(getReviewSummary(result))}</p>
                     <p class="guidance">${escapeHtml(advice)}</p>
                     <p class="guidance">${escapeHtml(analysis.nextStep)}</p>
+                    <div class="word-actions">${result.question.learning.map(item =>
+                        '<a class="resource-link secondary-btn" href="' + escapeHtml(wordLink(result.question, item))
+                        + '"><span lang="en">' + escapeHtml(item.term) + '</span> を練習</a>').join("")}</div>
                     <p class="review-meta">${escapeHtml(getReviewMetaText(result))}</p>
                 </div>
             `;
@@ -2443,8 +2473,13 @@ function getHintText(question, level) {
         return currentQuestionState.shadowingChunks[level - 1]?.text || "";
     }
     if (level >= 3) return `解答　${getTargetText(question)}`;
-    if (formatFor(question).type === "blank") {
-        const word = question.blankWord;
+    if (formatFor(question).type === "phrase") {
+        const words = getTargetText(question).split(" ");
+        return level === 1 ? "最初の文字は " + words[0][0] + " です。"
+            : words.map(word => word[0] + "_".repeat(word.length - 1)).join(" ");
+    }
+    if (formatFor(question).type !== "sentence") {
+        const word = getTargetText(question);
         const n = Math.min(word.length - 1, 3);
         return level === 1 ? `最初の文字は ${word[0]} です。`
             : word.length <= 2 ? "2文字の語です。" : word.slice(0, n) + "_".repeat(word.length - n);
@@ -2491,38 +2526,6 @@ function escapeRegExp(value) {
     return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-function normalizeForProgress(text) {
-    return text.normalize("NFKC")
-        .toLowerCase()
-        .replace(/[.,!?;:"'’‘“”、。「」『』【】()\[\]…]/g, "")
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-function deriveDifficulty(text) {
-    const wordCount = countWords(text);
-    if (wordCount <= 7) {
-        return "easy";
-    }
-    if (wordCount <= 10) {
-        return "medium";
-    }
-    return "hard";
-}
-
-function countWords(text) {
-    return String(text || "").trim().split(/\s+/).filter(Boolean).length;
-}
-
-function difficultyLabel(level) {
-    const labels = {
-        easy: "やさしめ",
-        medium: "標準",
-        hard: "チャレンジ"
-    };
-    return labels[level] || "標準";
-}
-
 function formatElapsed(milliseconds) {
     return `${Math.max(1, Math.round(milliseconds / 1000))}秒`;
 }
@@ -2543,11 +2546,41 @@ function shuffleArray(items) {
     return shuffled;
 }
 
-function escapeHtml(value) {
-    return String(value)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+const feedbackWords = document.getElementById("feedback-words");
+function renderFeedbackWords(question) {
+    feedbackWords.innerHTML = "<h3>この例文の単語・フレーズ</h3>" + question.learning.map((item, index) => {
+        const term = escapeHtml(item.term);
+        const record = wordRecord(item.term);
+        const params = new URLSearchParams(linkedWordUrl.split("?")[1]);
+        if (!linkedWordUrl) params.set("resume", question.id);
+        if (params.get("term") !== item.term) {
+            for (const key of ["search", "filter", "kind", "category", "level"]) params.delete(key);
+        }
+        params.set("term", item.term);
+        params.set("q", question.id);
+        const url = escapeHtml("words.html?" + params);
+        return '<div class="feedback-word"><p><strong lang="en">' + term + '</strong>　'
+            + escapeHtml(item.meaning)
+            + (record.suggested ? ' <span class="help">（今日の復習）</span>' : '')
+            + '</p><div class="word-actions">'
+            + '<button type="button" class="secondary-btn" data-listen="' + index + '" aria-label="聞く　'
+            + escapeHtml(item.text) + '">聞く</button>'
+            + '<button type="button" class="ghost-btn" data-save="' + index + '" aria-pressed="' + Boolean(record.saved)
+            + '" aria-label="' + saveLabel(item.term) + '　' + term + '">' + saveLabel(item.term) + '</button>'
+            + '<a class="resource-link ghost-btn" href="' + url + '" aria-label="練習　' + term + '">練習</a></div></div>';
+    }).join("");
 }
+feedbackWords.addEventListener("click", event => {
+    const button = event.target.closest("button");
+    if (!button) return;
+    const q = currentQuestionState.question;
+    if (button.dataset.listen != null) {
+        playAudio({ item: q.learning[button.dataset.listen] });
+    } else {
+        const { term } = q.learning[button.dataset.save];
+        changeWord(term, "save", q.id);
+        button.setAttribute("aria-pressed", String(Boolean(wordRecord(term).saved)));
+        button.textContent = saveLabel(term);
+        button.setAttribute("aria-label", saveLabel(term) + "　" + term);
+    }
+});

@@ -14,6 +14,22 @@
         "after": 7,
         "time": 2.22
       }
+    ],
+    "learning": [
+      {
+        "term": "important",
+        "meaning": "重要な",
+        "text": "important",
+        "start": 0.352,
+        "end": 0.978
+      },
+      {
+        "term": "before dinner",
+        "meaning": "夕食前に",
+        "text": "before dinner",
+        "start": 2.22,
+        "end": 3.504
+      }
     ]
   },
   {
@@ -26,6 +42,15 @@
       {
         "after": 3,
         "time": 0.94
+      }
+    ],
+    "learning": [
+      {
+        "term": "difficult",
+        "meaning": "難しい",
+        "text": "difficult",
+        "start": 0.364,
+        "end": 0.94
       }
     ]
   },
@@ -40,6 +65,22 @@
         "after": 8,
         "time": 2.18
       }
+    ],
+    "learning": [
+      {
+        "term": "borrowed",
+        "meaning": "借りた",
+        "text": "borrowed",
+        "start": 0.758,
+        "end": 1.21
+      },
+      {
+        "term": "library",
+        "meaning": "図書館",
+        "text": "library",
+        "start": 1.542,
+        "end": 2.18
+      }
     ]
   },
   {
@@ -52,6 +93,15 @@
       {
         "after": 4,
         "time": 1.154
+      }
+    ],
+    "learning": [
+      {
+        "term": "speech contest",
+        "meaning": "スピーチ大会",
+        "text": "speech contest",
+        "start": 1.678,
+        "end": 3.216
       }
     ]
   },
@@ -66,6 +116,15 @@
         "after": 5,
         "time": 1.252
       }
+    ],
+    "learning": [
+      {
+        "term": "delicious",
+        "meaning": "おいしい",
+        "text": "delicious",
+        "start": 1.498,
+        "end": 2.784
+      }
     ]
   },
   {
@@ -78,6 +137,22 @@
       {
         "after": 4,
         "time": 1.606
+      }
+    ],
+    "learning": [
+      {
+        "term": "along the river",
+        "meaning": "川沿いに",
+        "text": "along the river",
+        "start": 0.54,
+        "end": 1.606
+      },
+      {
+        "term": "sunset",
+        "meaning": "夕日、日没",
+        "text": "sunset",
+        "start": 2.622,
+        "end": 3.72
       }
     ]
   },
@@ -92,6 +167,15 @@
         "after": 4,
         "time": 1.766
       }
+    ],
+    "learning": [
+      {
+        "term": "went out",
+        "meaning": "外に出た",
+        "text": "went out",
+        "start": 1.888,
+        "end": 2.326
+      }
     ]
   },
   {
@@ -104,6 +188,15 @@
       {
         "after": 4,
         "time": 1.058
+      }
+    ],
+    "learning": [
+      {
+        "term": "if I were you",
+        "meaning": "もし私があなたなら",
+        "text": "If I were you",
+        "start": 0,
+        "end": 1.058
       }
     ]
   },
@@ -118,6 +211,15 @@
         "after": 5,
         "time": 1.676
       }
+    ],
+    "learning": [
+      {
+        "term": "passed the test",
+        "meaning": "試験に合格した",
+        "text": "passed the test",
+        "start": 2.2,
+        "end": 4.032
+      }
     ]
   },
   {
@@ -130,6 +232,15 @@
       {
         "after": 4,
         "time": 1.496
+      }
+    ],
+    "learning": [
+      {
+        "term": "than I expected",
+        "meaning": "私が予想したよりも",
+        "text": "than I expected",
+        "start": 1.496,
+        "end": 3.0
       }
     ]
   },
@@ -144,6 +255,15 @@
         "after": 3,
         "time": 1.214
       }
+    ],
+    "learning": [
+      {
+        "term": "than anyone else",
+        "meaning": "ほかの誰よりも",
+        "text": "than anyone else",
+        "start": 1.214,
+        "end": 2.13
+      }
     ]
   },
   {
@@ -156,6 +276,15 @@
       {
         "after": 4,
         "time": 1.068
+      }
+    ],
+    "learning": [
+      {
+        "term": "such a beautiful place",
+        "meaning": "そんなに美しい場所",
+        "text": "such a beautiful place",
+        "start": 1.068,
+        "end": 3.024
       }
     ]
   },
@@ -170,6 +299,22 @@
         "after": 2,
         "time": 0.756
       }
+    ],
+    "learning": [
+      {
+        "term": "realize",
+        "meaning": "気づく",
+        "text": "realize",
+        "start": 1,
+        "end": 1.54
+      },
+      {
+        "term": "only then",
+        "meaning": "そのときになって初めて",
+        "text": "Only then",
+        "start": 0,
+        "end": 0.756
+      }
     ]
   },
   {
@@ -182,6 +327,29 @@
       {
         "after": 4,
         "time": 0.8
+      }
+    ],
+    "learning": [
+      {
+        "term": "fluently",
+        "meaning": "流暢に",
+        "text": "fluently",
+        "start": 1.892,
+        "end": 3.048
+      },
+      {
+        "term": "how to",
+        "meaning": "～の仕方",
+        "text": "how to",
+        "start": 0.8,
+        "end": 1.076
+      },
+      {
+        "term": "speak English",
+        "meaning": "英語を話す",
+        "text": "speak English",
+        "start": 1.076,
+        "end": 1.892
       }
     ]
   },
@@ -196,6 +364,29 @@
         "after": 7,
         "time": 2.072
       }
+    ],
+    "learning": [
+      {
+        "term": "after school",
+        "meaning": "放課後に",
+        "text": "after school",
+        "start": 2.13,
+        "end": 3.384
+      },
+      {
+        "term": "decided to",
+        "meaning": "～することに決めた",
+        "text": "decided to",
+        "start": 0.3,
+        "end": 0.996
+      },
+      {
+        "term": "library",
+        "meaning": "図書館",
+        "text": "library",
+        "start": 1.42,
+        "end": 2.072
+      }
     ]
   },
   {
@@ -208,6 +399,15 @@
       {
         "after": 5,
         "time": 1.702
+      }
+    ],
+    "learning": [
+      {
+        "term": "in my free time",
+        "meaning": "暇なときに",
+        "text": "in my free time",
+        "start": 1.702,
+        "end": 3.288
       }
     ]
   },
@@ -222,6 +422,15 @@
         "after": 5,
         "time": 1.522
       }
+    ],
+    "learning": [
+      {
+        "term": "stopped playing",
+        "meaning": "遊ぶのをやめた",
+        "text": "stopped playing",
+        "start": 0.25,
+        "end": 1.03
+      }
     ]
   },
   {
@@ -233,7 +442,16 @@
     "phraseBreaks": [
       {
         "after": 4,
-        "time": 1.49
+        "time": 1.482
+      }
+    ],
+    "learning": [
+      {
+        "term": "soccer",
+        "meaning": "サッカー",
+        "text": "soccer",
+        "start": 0.972,
+        "end": 1.482
       }
     ]
   },
@@ -248,6 +466,15 @@
         "after": 3,
         "time": 1.13
       }
+    ],
+    "learning": [
+      {
+        "term": "broken",
+        "meaning": "壊れた",
+        "text": "broken",
+        "start": 0.19,
+        "end": 0.71
+      }
     ]
   },
   {
@@ -258,8 +485,24 @@
     "explanation": "「She made me」の後ろは clean です。人を表す目的語に続く動詞は原形です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.742
+        "after": 4,
+        "time": 1.1
+      }
+    ],
+    "learning": [
+      {
+        "term": "made me clean",
+        "meaning": "私に掃除させた",
+        "text": "made me clean",
+        "start": 0.29,
+        "end": 1.1
+      },
+      {
+        "term": "clean",
+        "meaning": "掃除する",
+        "text": "clean",
+        "start": 0.738,
+        "end": 1.1
       }
     ]
   },
@@ -271,8 +514,17 @@
     "explanation": "had my hair cut は「髪を切ってもらった」。cut は my hair が受けた動作を表す過去分詞です。",
     "phraseBreaks": [
       {
-        "after": 2,
-        "time": 0.418
+        "after": 5,
+        "time": 1.158
+      }
+    ],
+    "learning": [
+      {
+        "term": "had my hair cut",
+        "meaning": "髪を切ってもらった",
+        "text": "had my hair cut",
+        "start": 0.17,
+        "end": 1.158
       }
     ]
   },
@@ -287,6 +539,15 @@
         "after": 5,
         "time": 1.716
       }
+    ],
+    "learning": [
+      {
+        "term": "by tomorrow",
+        "meaning": "明日までに",
+        "text": "by tomorrow",
+        "start": 1.716,
+        "end": 3.0
+      }
     ]
   },
   {
@@ -297,8 +558,24 @@
     "explanation": "「should listen」の should は助動詞です。続く動詞は原形になります。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.856
+        "after": 4,
+        "time": 0.95
+      }
+    ],
+    "learning": [
+      {
+        "term": "carefully",
+        "meaning": "注意深く",
+        "text": "carefully",
+        "start": 1.62,
+        "end": 2.76
+      },
+      {
+        "term": "listen to",
+        "meaning": "～に耳を傾ける",
+        "text": "listen to",
+        "start": 0.448,
+        "end": 0.95
       }
     ]
   },
@@ -313,6 +590,15 @@
         "after": 3,
         "time": 0.858
       }
+    ],
+    "learning": [
+      {
+        "term": "languages",
+        "meaning": "言語、複数の言葉",
+        "text": "languages",
+        "start": 1.13,
+        "end": 2.496
+      }
     ]
   },
   {
@@ -325,6 +611,15 @@
       {
         "after": 5,
         "time": 1.63
+      }
+    ],
+    "learning": [
+      {
+        "term": "more interesting",
+        "meaning": "よりおもしろい",
+        "text": "more interesting",
+        "start": 0.75,
+        "end": 1.63
       }
     ]
   },
@@ -339,6 +634,15 @@
         "after": 5,
         "time": 1.558
       }
+    ],
+    "learning": [
+      {
+        "term": "tallest",
+        "meaning": "最も背の高い",
+        "text": "tallest",
+        "start": 0.578,
+        "end": 1.072
+      }
     ]
   },
   {
@@ -351,6 +655,15 @@
       {
         "after": 6,
         "time": 1.664
+      }
+    ],
+    "learning": [
+      {
+        "term": "as soon as",
+        "meaning": "～するとすぐに",
+        "text": "As soon as",
+        "start": 0,
+        "end": 0.712
       }
     ]
   },
@@ -365,6 +678,15 @@
         "after": 4,
         "time": 1.358
       }
+    ],
+    "learning": [
+      {
+        "term": "although",
+        "meaning": "～だけれども",
+        "text": "Although",
+        "start": 0,
+        "end": 0.44
+      }
     ]
   },
   {
@@ -377,6 +699,15 @@
       {
         "after": 4,
         "time": 1.436
+      }
+    ],
+    "learning": [
+      {
+        "term": "canceled",
+        "meaning": "中止された",
+        "text": "canceled",
+        "start": 2.218,
+        "end": 3.312
       }
     ]
   },
@@ -391,6 +722,15 @@
         "after": 4,
         "time": 0.85
       }
+    ],
+    "learning": [
+      {
+        "term": "arrive at",
+        "meaning": "～に到着する",
+        "text": "arrive at",
+        "start": 1.178,
+        "end": 1.68
+      }
     ]
   },
   {
@@ -403,6 +743,15 @@
       {
         "after": 4,
         "time": 1.078
+      }
+    ],
+    "learning": [
+      {
+        "term": "so kind",
+        "meaning": "とても親切な",
+        "text": "so kind",
+        "start": 0.442,
+        "end": 1.078
       }
     ]
   },
@@ -417,6 +766,15 @@
         "after": 4,
         "time": 1.168
       }
+    ],
+    "learning": [
+      {
+        "term": "any further",
+        "meaning": "これ以上先へ",
+        "text": "any further",
+        "start": 1.594,
+        "end": 2.904
+      }
     ]
   },
   {
@@ -429,6 +787,15 @@
       {
         "after": 5,
         "time": 1.484
+      }
+    ],
+    "learning": [
+      {
+        "term": "big enough",
+        "meaning": "十分に大きい",
+        "text": "big enough",
+        "start": 0.92,
+        "end": 1.484
       }
     ]
   },
@@ -443,6 +810,15 @@
         "after": 4,
         "time": 1.31
       }
+    ],
+    "learning": [
+      {
+        "term": "remember meeting",
+        "meaning": "会ったことを覚えている",
+        "text": "remember meeting",
+        "start": 0.18,
+        "end": 1.11
+      }
     ]
   },
   {
@@ -453,8 +829,17 @@
     "explanation": "remember to lock は、これから忘れずに鍵をかけるという意味です。",
     "phraseBreaks": [
       {
-        "after": 2,
-        "time": 0.882
+        "after": 3,
+        "time": 0.95
+      }
+    ],
+    "learning": [
+      {
+        "term": "remember to",
+        "meaning": "忘れずに～する",
+        "text": "remember to",
+        "start": 0.386,
+        "end": 0.95
       }
     ]
   },
@@ -469,6 +854,15 @@
         "after": 4,
         "time": 1.362
       }
+    ],
+    "learning": [
+      {
+        "term": "practice",
+        "meaning": "練習する",
+        "text": "practice",
+        "start": 0.664,
+        "end": 1.362
+      }
     ]
   },
   {
@@ -481,6 +875,15 @@
       {
         "after": 5,
         "time": 1.9
+      }
+    ],
+    "learning": [
+      {
+        "term": "hardly",
+        "meaning": "ほとんど～ない（ここでは始めたばかり）",
+        "text": "Hardly",
+        "start": 0,
+        "end": 0.52
       }
     ]
   },
@@ -495,6 +898,15 @@
         "after": 4,
         "time": 0.97
       }
+    ],
+    "learning": [
+      {
+        "term": "waiting for",
+        "meaning": "～を待っている",
+        "text": "waiting for",
+        "start": 0.97,
+        "end": 1.55
+      }
     ]
   },
   {
@@ -508,6 +920,15 @@
         "after": 2,
         "time": 0.668
       }
+    ],
+    "learning": [
+      {
+        "term": "it seems",
+        "meaning": "～のようだ",
+        "text": "It seems",
+        "start": 0,
+        "end": 0.668
+      }
     ]
   },
   {
@@ -518,8 +939,24 @@
     "explanation": "be used to は「慣れている」。to は前置詞なので後ろは -ing 形です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.768
+        "after": 4,
+        "time": 0.852
+      }
+    ],
+    "learning": [
+      {
+        "term": "be used to doing",
+        "meaning": "～することに慣れている",
+        "text": "is used to",
+        "start": 0.263,
+        "end": 0.852
+      },
+      {
+        "term": "getting up early",
+        "meaning": "早起きすること",
+        "text": "getting up early",
+        "start": 0.87,
+        "end": 2.328
       }
     ]
   },
@@ -531,8 +968,24 @@
     "explanation": "look forward to の to は前置詞です。後ろは seeing のように -ing 形になります。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.194
+        "after": 5,
+        "time": 1.294
+      }
+    ],
+    "learning": [
+      {
+        "term": "look forward to",
+        "meaning": "～を楽しみにする",
+        "text": "looking forward to",
+        "start": 0.34,
+        "end": 1.294
+      },
+      {
+        "term": "seeing you",
+        "meaning": "あなたに会うこと",
+        "text": "seeing you",
+        "start": 1.334,
+        "end": 2.496
       }
     ]
   },
@@ -547,6 +1000,15 @@
         "after": 3,
         "time": 1.072
       }
+    ],
+    "learning": [
+      {
+        "term": "kept talking",
+        "meaning": "話し続けた",
+        "text": "kept talking",
+        "start": 0.258,
+        "end": 1.072
+      }
     ]
   },
   {
@@ -559,6 +1021,15 @@
       {
         "after": 3,
         "time": 0.79
+      }
+    ],
+    "learning": [
+      {
+        "term": "apologize",
+        "meaning": "謝る",
+        "text": "apologize",
+        "start": 0.89,
+        "end": 1.782
       }
     ]
   },
@@ -573,6 +1044,15 @@
         "after": 3,
         "time": 1.2
       }
+    ],
+    "learning": [
+      {
+        "term": "all over the world",
+        "meaning": "世界中で",
+        "text": "all over the world",
+        "start": 1.2,
+        "end": 2.76
+      }
     ]
   },
   {
@@ -585,6 +1065,15 @@
       {
         "after": 5,
         "time": 1.712
+      }
+    ],
+    "learning": [
+      {
+        "term": "by tonight",
+        "meaning": "今夜までに",
+        "text": "by tonight",
+        "start": 1.712,
+        "end": 2.808
       }
     ]
   },
@@ -599,6 +1088,22 @@
         "after": 2,
         "time": 0.5
       }
+    ],
+    "learning": [
+      {
+        "term": "I wish",
+        "meaning": "～だったらいいのに",
+        "text": "I wish",
+        "start": 0,
+        "end": 0.5
+      },
+      {
+        "term": "speak English",
+        "meaning": "英語を話す",
+        "text": "speak English",
+        "start": 0.868,
+        "end": 1.628
+      }
     ]
   },
   {
@@ -611,6 +1116,15 @@
       {
         "after": 2,
         "time": 0.6
+      }
+    ],
+    "learning": [
+      {
+        "term": "if only",
+        "meaning": "～でさえあればいいのに",
+        "text": "If only",
+        "start": 0,
+        "end": 0.6
       }
     ]
   },
@@ -625,6 +1139,15 @@
         "after": 2,
         "time": 0.8
       }
+    ],
+    "learning": [
+      {
+        "term": "as if",
+        "meaning": "まるで～のように",
+        "text": "as if",
+        "start": 0.8,
+        "end": 1.102
+      }
     ]
   },
   {
@@ -637,6 +1160,22 @@
       {
         "after": 4,
         "time": 1.49
+      }
+    ],
+    "learning": [
+      {
+        "term": "no matter what happens",
+        "meaning": "何が起きても",
+        "text": "No matter what happens",
+        "start": 0,
+        "end": 1.49
+      },
+      {
+        "term": "support",
+        "meaning": "支える、応援する",
+        "text": "support",
+        "start": 1.81,
+        "end": 2.3
       }
     ]
   },
@@ -651,6 +1190,15 @@
         "after": 4,
         "time": 1.03
       }
+    ],
+    "learning": [
+      {
+        "term": "first met",
+        "meaning": "初めて会った",
+        "text": "first met",
+        "start": 1.44,
+        "end": 2.592
+      }
     ]
   },
   {
@@ -663,6 +1211,15 @@
       {
         "after": 4,
         "time": 1.08
+      }
+    ],
+    "learning": [
+      {
+        "term": "absent from school",
+        "meaning": "学校を休んでいる",
+        "text": "absent from school",
+        "start": 1.618,
+        "end": 3.312
       }
     ]
   },
@@ -677,6 +1234,15 @@
         "after": 5,
         "time": 1.12
       }
+    ],
+    "learning": [
+      {
+        "term": "special",
+        "meaning": "特別な",
+        "text": "special",
+        "start": 1.734,
+        "end": 2.808
+      }
     ]
   },
   {
@@ -689,6 +1255,15 @@
       {
         "after": 6,
         "time": 1.69
+      }
+    ],
+    "learning": [
+      {
+        "term": "impressive",
+        "meaning": "印象的な",
+        "text": "impressive",
+        "start": 1.86,
+        "end": 3.024
       }
     ]
   },
@@ -703,6 +1278,22 @@
         "after": 3,
         "time": 1.28
       }
+    ],
+    "learning": [
+      {
+        "term": "as if",
+        "meaning": "まるで～のように",
+        "text": "as if",
+        "start": 1.28,
+        "end": 1.556
+      },
+      {
+        "term": "native speaker",
+        "meaning": "母語話者",
+        "text": "native speaker",
+        "start": 2.0,
+        "end": 3.552
+      }
     ]
   },
   {
@@ -715,6 +1306,15 @@
       {
         "after": 5,
         "time": 1.4
+      }
+    ],
+    "learning": [
+      {
+        "term": "would rather",
+        "meaning": "どちらかといえば～したい",
+        "text": "would rather",
+        "start": 0.17,
+        "end": 0.738
       }
     ]
   },
@@ -729,6 +1329,22 @@
         "after": 6,
         "time": 1.944
       }
+    ],
+    "learning": [
+      {
+        "term": "not only",
+        "meaning": "～だけでなく",
+        "text": "not only",
+        "start": 0.242,
+        "end": 0.822
+      },
+      {
+        "term": "but also",
+        "meaning": "さらに～も",
+        "text": "but also",
+        "start": 1.944,
+        "end": 2.472
+      }
     ]
   },
   {
@@ -741,6 +1357,15 @@
       {
         "after": 5,
         "time": 1.402
+      }
+    ],
+    "learning": [
+      {
+        "term": "has to",
+        "meaning": "～しなければならない",
+        "text": "has to",
+        "start": 1.402,
+        "end": 1.804
       }
     ]
   },
@@ -755,6 +1380,15 @@
         "after": 4,
         "time": 1.11
       }
+    ],
+    "learning": [
+      {
+        "term": "responsible for",
+        "meaning": "～に責任がある",
+        "text": "responsible for",
+        "start": 1.258,
+        "end": 2.298
+      }
     ]
   },
   {
@@ -767,6 +1401,29 @@
       {
         "after": 5,
         "time": 1.08
+      }
+    ],
+    "learning": [
+      {
+        "term": "all you have to do",
+        "meaning": "あなたがすべきことはただ～だけ",
+        "text": "All you have to do",
+        "start": 0,
+        "end": 1.08
+      },
+      {
+        "term": "follow the instructions",
+        "meaning": "指示に従う",
+        "text": "follow the instructions",
+        "start": 1.278,
+        "end": 3.288
+      },
+      {
+        "term": "instructions",
+        "meaning": "指示",
+        "text": "instructions",
+        "start": 1.788,
+        "end": 3.288
       }
     ]
   },
@@ -781,6 +1438,15 @@
         "after": 3,
         "time": 0.71
       }
+    ],
+    "learning": [
+      {
+        "term": "surprised",
+        "meaning": "驚かせた",
+        "text": "surprised",
+        "start": 0.71,
+        "end": 1.356
+      }
     ]
   },
   {
@@ -793,6 +1459,15 @@
       {
         "after": 4,
         "time": 1.042
+      }
+    ],
+    "learning": [
+      {
+        "term": "solve",
+        "meaning": "解決する、解く",
+        "text": "solve",
+        "start": 1.144,
+        "end": 1.53
       }
     ]
   },
@@ -807,6 +1482,15 @@
         "after": 4,
         "time": 1.126
       }
+    ],
+    "learning": [
+      {
+        "term": "made it clear",
+        "meaning": "はっきりさせた",
+        "text": "made it clear",
+        "start": 0.29,
+        "end": 1.126
+      }
     ]
   },
   {
@@ -819,6 +1503,15 @@
       {
         "after": 3,
         "time": 1.192
+      }
+    ],
+    "learning": [
+      {
+        "term": "submit",
+        "meaning": "提出する",
+        "text": "submit",
+        "start": 1.478,
+        "end": 1.926
       }
     ]
   },
@@ -833,6 +1526,22 @@
         "after": 2,
         "time": 0.996
       }
+    ],
+    "learning": [
+      {
+        "term": "take a short break",
+        "meaning": "少し休憩する",
+        "text": "take a short break",
+        "start": 1.332,
+        "end": 2.976
+      },
+      {
+        "term": "break",
+        "meaning": "休憩",
+        "text": "break",
+        "start": 2.018,
+        "end": 2.976
+      }
     ]
   },
   {
@@ -845,6 +1554,15 @@
       {
         "after": 3,
         "time": 0.65
+      }
+    ],
+    "learning": [
+      {
+        "term": "it is said",
+        "meaning": "～だと言われている",
+        "text": "It is said",
+        "start": 0,
+        "end": 0.65
       }
     ]
   },
@@ -859,6 +1577,15 @@
         "after": 3,
         "time": 0.724
       }
+    ],
+    "learning": [
+      {
+        "term": "scientist",
+        "meaning": "科学者",
+        "text": "scientist",
+        "start": 1.398,
+        "end": 2.64
+      }
     ]
   },
   {
@@ -871,6 +1598,15 @@
       {
         "after": 3,
         "time": 0.702
+      }
+    ],
+    "learning": [
+      {
+        "term": "crossing the street",
+        "meaning": "通りを渡っている",
+        "text": "crossing the street",
+        "start": 0.702,
+        "end": 2.28
       }
     ]
   },
@@ -885,6 +1621,15 @@
         "after": 3,
         "time": 1.044
       }
+    ],
+    "learning": [
+      {
+        "term": "calling her name",
+        "meaning": "彼女の名前を呼んでいる",
+        "text": "calling her name",
+        "start": 1.044,
+        "end": 2.52
+      }
     ]
   },
   {
@@ -898,6 +1643,15 @@
         "after": 4,
         "time": 1.168
       }
+    ],
+    "learning": [
+      {
+        "term": "kept me waiting",
+        "meaning": "私を待たせ続けた",
+        "text": "kept me waiting",
+        "start": 0.268,
+        "end": 1.168
+      }
     ]
   },
   {
@@ -910,6 +1664,15 @@
       {
         "after": 3,
         "time": 0.668
+      }
+    ],
+    "learning": [
+      {
+        "term": "fix",
+        "meaning": "修理する",
+        "text": "fix",
+        "start": 0.668,
+        "end": 0.992
       }
     ]
   },
@@ -925,6 +1688,15 @@
         "after": 5,
         "time": 1.824
       }
+    ],
+    "learning": [
+      {
+        "term": "understand",
+        "meaning": "理解する",
+        "text": "understand",
+        "start": 2.44,
+        "end": 3.72
+      }
     ]
   },
   {
@@ -936,8 +1708,24 @@
     "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as his father」です。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 0.95
+        "after": 5,
+        "time": 1.09
+      }
+    ],
+    "learning": [
+      {
+        "term": "as tall as",
+        "meaning": "～と同じくらい背が高い",
+        "text": "as tall as",
+        "start": 0.38,
+        "end": 1.09
+      },
+      {
+        "term": "tall",
+        "meaning": "背が高い",
+        "text": "tall",
+        "start": 0.618,
+        "end": 0.95
       }
     ]
   },
@@ -953,6 +1741,15 @@
         "after": 5,
         "time": 1.28
       }
+    ],
+    "learning": [
+      {
+        "term": "last week",
+        "meaning": "先週",
+        "text": "last week",
+        "start": 1.77,
+        "end": 2.976
+      }
     ]
   },
   {
@@ -965,6 +1762,15 @@
       {
         "after": 7,
         "time": 1.968
+      }
+    ],
+    "learning": [
+      {
+        "term": "by far",
+        "meaning": "断然、はるかに",
+        "text": "by far",
+        "start": 0.5,
+        "end": 1.072
       }
     ]
   },
@@ -979,6 +1785,15 @@
         "after": 4,
         "time": 1.066
       }
+    ],
+    "learning": [
+      {
+        "term": "for ten years",
+        "meaning": "10年間",
+        "text": "for ten years",
+        "start": 1.066,
+        "end": 2.64
+      }
     ]
   },
   {
@@ -992,6 +1807,15 @@
         "after": 4,
         "time": 1.116
       }
+    ],
+    "learning": [
+      {
+        "term": "just finished",
+        "meaning": "ちょうど終えた",
+        "text": "just finished",
+        "start": 0.37,
+        "end": 1.116
+      }
     ]
   },
   {
@@ -1002,8 +1826,17 @@
     "explanation": "「has never been」が現在完了の形です。never は経験がないことを示します。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.11
+        "after": 2,
+        "time": 0.5
+      }
+    ],
+    "learning": [
+      {
+        "term": "never been to",
+        "meaning": "一度も～に行ったことがない",
+        "text": "never been to",
+        "start": 0.5,
+        "end": 1.222
       }
     ]
   },
@@ -1018,6 +1851,22 @@
         "after": 3,
         "time": 0.698
       }
+    ],
+    "learning": [
+      {
+        "term": "have you ever",
+        "meaning": "これまでに～したことがありますか",
+        "text": "Have you ever",
+        "start": 0,
+        "end": 0.698
+      },
+      {
+        "term": "ever",
+        "meaning": "これまでに",
+        "text": "ever",
+        "start": 0.44,
+        "end": 0.698
+      }
     ]
   },
   {
@@ -1030,6 +1879,15 @@
       {
         "after": 5,
         "time": 1.534
+      }
+    ],
+    "learning": [
+      {
+        "term": "by the time",
+        "meaning": "～する時までには",
+        "text": "By the time",
+        "start": 0,
+        "end": 0.744
       }
     ]
   },
@@ -1044,6 +1902,15 @@
         "after": 8,
         "time": 1.914
       }
+    ],
+    "learning": [
+      {
+        "term": "if it had not been for",
+        "meaning": "もし～がなかったら",
+        "text": "If it had not been for",
+        "start": 0,
+        "end": 1.22
+      }
     ]
   },
   {
@@ -1056,6 +1923,29 @@
       {
         "after": 4,
         "time": 1.3
+      }
+    ],
+    "learning": [
+      {
+        "term": "so that",
+        "meaning": "～できるように",
+        "text": "so that",
+        "start": 1.3,
+        "end": 1.642
+      },
+      {
+        "term": "pass the exam",
+        "meaning": "試験に合格する",
+        "text": "pass the exam",
+        "start": 1.974,
+        "end": 3.576
+      },
+      {
+        "term": "exam",
+        "meaning": "試験",
+        "text": "exam",
+        "start": 2.478,
+        "end": 3.576
       }
     ]
   },
@@ -1070,6 +1960,22 @@
         "after": 3,
         "time": 1.264
       }
+    ],
+    "learning": [
+      {
+        "term": "so that",
+        "meaning": "～できるように",
+        "text": "so that",
+        "start": 1.264,
+        "end": 1.6
+      },
+      {
+        "term": "loudly",
+        "meaning": "大きな声で",
+        "text": "loudly",
+        "start": 0.69,
+        "end": 1.264
+      }
     ]
   },
   {
@@ -1082,6 +1988,15 @@
       {
         "after": 5,
         "time": 1.466
+      }
+    ],
+    "learning": [
+      {
+        "term": "no matter how long",
+        "meaning": "どれほど長くても",
+        "text": "no matter how long",
+        "start": 1.466,
+        "end": 2.48
       }
     ]
   },
@@ -1096,6 +2011,15 @@
         "after": 3,
         "time": 1.169
       }
+    ],
+    "learning": [
+      {
+        "term": "change my mind",
+        "meaning": "考えを変える",
+        "text": "change my mind",
+        "start": 1.77,
+        "end": 3.24
+      }
     ]
   },
   {
@@ -1108,6 +2032,15 @@
       {
         "after": 4,
         "time": 1.1
+      }
+    ],
+    "learning": [
+      {
+        "term": "even though",
+        "meaning": "～にもかかわらず",
+        "text": "even though",
+        "start": 1.1,
+        "end": 1.58
       }
     ]
   },
@@ -1122,6 +2055,15 @@
         "after": 4,
         "time": 1.434
       }
+    ],
+    "learning": [
+      {
+        "term": "stayed inside",
+        "meaning": "屋内にいた",
+        "text": "stayed inside",
+        "start": 1.662,
+        "end": 3.12
+      }
     ]
   },
   {
@@ -1134,6 +2076,15 @@
       {
         "after": 3,
         "time": 1.286
+      }
+    ],
+    "learning": [
+      {
+        "term": "unless",
+        "meaning": "～しない限り",
+        "text": "Unless",
+        "start": 0,
+        "end": 0.53
       }
     ]
   },
@@ -1148,6 +2099,29 @@
         "after": 3,
         "time": 0.966
       }
+    ],
+    "learning": [
+      {
+        "term": "achieve",
+        "meaning": "達成する",
+        "text": "achieve",
+        "start": 1.57,
+        "end": 2.01
+      },
+      {
+        "term": "in order to",
+        "meaning": "～するために",
+        "text": "in order to",
+        "start": 0.966,
+        "end": 1.57
+      },
+      {
+        "term": "goal",
+        "meaning": "目標",
+        "text": "goal",
+        "start": 2.24,
+        "end": 3.144
+      }
     ]
   },
   {
@@ -1160,6 +2134,15 @@
       {
         "after": 4,
         "time": 1.06
+      }
+    ],
+    "learning": [
+      {
+        "term": "travel alone",
+        "meaning": "一人旅をする",
+        "text": "travel alone",
+        "start": 1.178,
+        "end": 2.592
       }
     ]
   },
@@ -1174,6 +2157,15 @@
         "after": 5,
         "time": 1.662
       }
+    ],
+    "learning": [
+      {
+        "term": "easy enough",
+        "meaning": "十分に簡単な",
+        "text": "easy enough",
+        "start": 1.0,
+        "end": 1.662
+      }
     ]
   },
   {
@@ -1186,6 +2178,15 @@
       {
         "after": 3,
         "time": 0.684
+      }
+    ],
+    "learning": [
+      {
+        "term": "famous",
+        "meaning": "有名な",
+        "text": "famous",
+        "start": 1.204,
+        "end": 1.682
       }
     ]
   },
@@ -1200,6 +2201,15 @@
         "after": 3,
         "time": 0.69
       }
+    ],
+    "learning": [
+      {
+        "term": "glad",
+        "meaning": "うれしい",
+        "text": "glad",
+        "start": 0.372,
+        "end": 0.69
+      }
     ]
   },
   {
@@ -1212,6 +2222,15 @@
       {
         "after": 5,
         "time": 1.76
+      }
+    ],
+    "learning": [
+      {
+        "term": "pretended to",
+        "meaning": "～するふりをした",
+        "text": "pretended to",
+        "start": 0.314,
+        "end": 0.99
       }
     ]
   },
@@ -1226,6 +2245,15 @@
         "after": 2,
         "time": 0.674
       }
+    ],
+    "learning": [
+      {
+        "term": "seems",
+        "meaning": "～のようだ",
+        "text": "seems",
+        "start": 0.252,
+        "end": 0.674
+      }
     ]
   },
   {
@@ -1239,6 +2267,22 @@
         "after": 4,
         "time": 0.85
       }
+    ],
+    "learning": [
+      {
+        "term": "used to",
+        "meaning": "以前はよく～した、かつては～だった",
+        "text": "used to",
+        "start": 0.294,
+        "end": 0.652
+      },
+      {
+        "term": "park",
+        "meaning": "公園",
+        "text": "park",
+        "start": 0.922,
+        "end": 1.28
+      }
     ]
   },
   {
@@ -1249,8 +2293,17 @@
     "explanation": "be about to leave は「今まさに出かけようとしている」です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.672
+        "after": 4,
+        "time": 0.77
+      }
+    ],
+    "learning": [
+      {
+        "term": "be about to",
+        "meaning": "今まさに～するところだ",
+        "text": "am about to",
+        "start": 0.17,
+        "end": 0.77
       }
     ]
   },
@@ -1262,8 +2315,17 @@
     "explanation": "「is likely to win」の to の直後は動詞の原形です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.892
+        "after": 4,
+        "time": 0.97
+      }
+    ],
+    "learning": [
+      {
+        "term": "be likely to",
+        "meaning": "～しそうだ",
+        "text": "is likely to",
+        "start": 0.218,
+        "end": 0.97
       }
     ]
   },
@@ -1278,6 +2340,22 @@
         "after": 3,
         "time": 0.708
       }
+    ],
+    "learning": [
+      {
+        "term": "in the future",
+        "meaning": "将来",
+        "text": "in the future",
+        "start": 1.38,
+        "end": 2.712
+      },
+      {
+        "term": "succeed",
+        "meaning": "成功する",
+        "text": "succeed",
+        "start": 0.816,
+        "end": 1.38
+      }
     ]
   },
   {
@@ -1290,6 +2368,15 @@
       {
         "after": 3,
         "time": 0.748
+      }
+    ],
+    "learning": [
+      {
+        "term": "turned out",
+        "meaning": "～だとわかった",
+        "text": "turned out",
+        "start": 0.236,
+        "end": 0.748
       }
     ]
   },
@@ -1304,6 +2391,15 @@
         "after": 3,
         "time": 1.028
       }
+    ],
+    "learning": [
+      {
+        "term": "keep trying",
+        "meaning": "挑戦し続ける",
+        "text": "keep trying",
+        "start": 1.512,
+        "end": 2.808
+      }
     ]
   },
   {
@@ -1316,6 +2412,22 @@
       {
         "after": 5,
         "time": 1.504
+      }
+    ],
+    "learning": [
+      {
+        "term": "surprised",
+        "meaning": "驚かせた",
+        "text": "surprised",
+        "start": 1.504,
+        "end": 2.092
+      },
+      {
+        "term": "passed the exam",
+        "meaning": "試験に合格した",
+        "text": "passed the exam",
+        "start": 0.418,
+        "end": 1.504
       }
     ]
   },
@@ -1330,6 +2442,15 @@
         "after": 2,
         "time": 0.59
       }
+    ],
+    "learning": [
+      {
+        "term": "I wonder",
+        "meaning": "～かなと思う",
+        "text": "I wonder",
+        "start": 0,
+        "end": 0.59
+      }
     ]
   },
   {
@@ -1342,6 +2463,15 @@
       {
         "after": 3,
         "time": 0.75
+      }
+    ],
+    "learning": [
+      {
+        "term": "bought",
+        "meaning": "買った",
+        "text": "bought",
+        "start": 1.184,
+        "end": 1.404
       }
     ]
   },
@@ -1356,6 +2486,15 @@
         "after": 3,
         "time": 0.61
       }
+    ],
+    "learning": [
+      {
+        "term": "arrive",
+        "meaning": "到着する",
+        "text": "arrive",
+        "start": 1.138,
+        "end": 2.112
+      }
     ]
   },
   {
@@ -1368,6 +2507,15 @@
       {
         "after": 6,
         "time": 1.848
+      }
+    ],
+    "learning": [
+      {
+        "term": "stolen",
+        "meaning": "盗まれた",
+        "text": "stolen",
+        "start": 1.32,
+        "end": 1.848
       }
     ]
   },
@@ -1382,6 +2530,15 @@
         "after": 4,
         "time": 1.062
       }
+    ],
+    "learning": [
+      {
+        "term": "was born",
+        "meaning": "生まれた",
+        "text": "was born",
+        "start": 1.55,
+        "end": 2.736
+      }
     ]
   },
   {
@@ -1394,6 +2551,15 @@
       {
         "after": 6,
         "time": 1.5
+      }
+    ],
+    "learning": [
+      {
+        "term": "kind",
+        "meaning": "親切な",
+        "text": "kind",
+        "start": 2.052,
+        "end": 3.024
       }
     ]
   },
@@ -1408,6 +2574,15 @@
         "after": 4,
         "time": 0.986
       }
+    ],
+    "learning": [
+      {
+        "term": "lives",
+        "meaning": "住んでいる",
+        "text": "lives",
+        "start": 1.12,
+        "end": 1.446
+      }
     ]
   },
   {
@@ -1420,6 +2595,15 @@
       {
         "after": 4,
         "time": 1.24
+      }
+    ],
+    "learning": [
+      {
+        "term": "grew up",
+        "meaning": "育った",
+        "text": "grew up",
+        "start": 2.104,
+        "end": 3.12
       }
     ]
   },
@@ -1434,6 +2618,29 @@
         "after": 3,
         "time": 1.32
       }
+    ],
+    "learning": [
+      {
+        "term": "pass the exam",
+        "meaning": "試験に合格する",
+        "text": "pass the exam",
+        "start": 1.87,
+        "end": 3.456
+      },
+      {
+        "term": "hoping to",
+        "meaning": "～することを願って",
+        "text": "hoping to",
+        "start": 1.32,
+        "end": 1.87
+      },
+      {
+        "term": "exam",
+        "meaning": "試験",
+        "text": "exam",
+        "start": 2.37,
+        "end": 3.456
+      }
     ]
   },
   {
@@ -1446,6 +2653,15 @@
       {
         "after": 2,
         "time": 1.07
+      }
+    ],
+    "learning": [
+      {
+        "term": "went to bed",
+        "meaning": "寝た",
+        "text": "went to bed",
+        "start": 1.29,
+        "end": 1.9
       }
     ]
   },
@@ -1460,6 +2676,15 @@
         "after": 6,
         "time": 1.634
       }
+    ],
+    "learning": [
+      {
+        "term": "truth",
+        "meaning": "真実",
+        "text": "truth",
+        "start": 1.054,
+        "end": 1.634
+      }
     ]
   },
   {
@@ -1472,6 +2697,15 @@
       {
         "after": 4,
         "time": 1.116
+      }
+    ],
+    "learning": [
+      {
+        "term": "around the world",
+        "meaning": "世界中を",
+        "text": "around the world",
+        "start": 1.898,
+        "end": 3.216
       }
     ]
   },
@@ -1486,6 +2720,15 @@
         "after": 4,
         "time": 1.548
       }
+    ],
+    "learning": [
+      {
+        "term": "better",
+        "meaning": "より上手に",
+        "text": "better",
+        "start": 1.158,
+        "end": 1.548
+      }
     ]
   },
   {
@@ -1498,6 +2741,22 @@
       {
         "after": 6,
         "time": 1.786
+      }
+    ],
+    "learning": [
+      {
+        "term": "ever read",
+        "meaning": "これまでに読んだ",
+        "text": "ever read",
+        "start": 2.092,
+        "end": 3.24
+      },
+      {
+        "term": "ever",
+        "meaning": "これまでに",
+        "text": "ever",
+        "start": 2.092,
+        "end": 2.422
       }
     ]
   },
@@ -1512,6 +2771,15 @@
         "after": 4,
         "time": 1.038
       }
+    ],
+    "learning": [
+      {
+        "term": "little did I know",
+        "meaning": "まったく知らなかった",
+        "text": "Little did I know",
+        "start": 0,
+        "end": 1.038
+      }
     ]
   },
   {
@@ -1524,6 +2792,15 @@
       {
         "after": 4,
         "time": 1.236
+      }
+    ],
+    "learning": [
+      {
+        "term": "fell asleep",
+        "meaning": "眠りに落ちた",
+        "text": "fell asleep",
+        "start": 1.524,
+        "end": 2.256
       }
     ]
   },
@@ -1538,6 +2815,15 @@
         "after": 3,
         "time": 0.75
       }
+    ],
+    "learning": [
+      {
+        "term": "help you with",
+        "meaning": "あなたの～を手伝う",
+        "text": "help you with",
+        "start": 0.844,
+        "end": 1.456
+      }
     ]
   },
   {
@@ -1550,6 +2836,22 @@
       {
         "after": 6,
         "time": 1.69
+      }
+    ],
+    "learning": [
+      {
+        "term": "in the future",
+        "meaning": "将来",
+        "text": "in the future",
+        "start": 1.69,
+        "end": 3.024
+      },
+      {
+        "term": "become",
+        "meaning": "～になる",
+        "text": "become",
+        "start": 0.74,
+        "end": 1.142
       }
     ]
   },
@@ -1564,6 +2866,22 @@
         "after": 4,
         "time": 1.496
       }
+    ],
+    "learning": [
+      {
+        "term": "after school",
+        "meaning": "放課後に",
+        "text": "after school",
+        "start": 1.496,
+        "end": 2.808
+      },
+      {
+        "term": "playing tennis",
+        "meaning": "テニスをすること",
+        "text": "playing tennis",
+        "start": 0.644,
+        "end": 1.496
+      }
     ]
   },
   {
@@ -1576,6 +2894,15 @@
       {
         "after": 5,
         "time": 1.774
+      }
+    ],
+    "learning": [
+      {
+        "term": "finished writing",
+        "meaning": "書き終えた",
+        "text": "finished writing",
+        "start": 0.272,
+        "end": 1.17
       }
     ]
   },
@@ -1590,6 +2917,22 @@
         "after": 6,
         "time": 2.172
       }
+    ],
+    "learning": [
+      {
+        "term": "quiet",
+        "meaning": "静かな",
+        "text": "quiet",
+        "start": 2.64,
+        "end": 3.6
+      },
+      {
+        "term": "library",
+        "meaning": "図書館",
+        "text": "library",
+        "start": 1.482,
+        "end": 2.172
+      }
     ]
   },
   {
@@ -1602,6 +2945,15 @@
       {
         "after": 6,
         "time": 1.898
+      }
+    ],
+    "learning": [
+      {
+        "term": "given by",
+        "meaning": "～から与えられた",
+        "text": "given by",
+        "start": 0.722,
+        "end": 1.31
       }
     ]
   },
@@ -1616,6 +2968,15 @@
         "after": 4,
         "time": 1.16
       }
+    ],
+    "learning": [
+      {
+        "term": "rewrite",
+        "meaning": "書き直す",
+        "text": "rewrite",
+        "start": 1.16,
+        "end": 1.656
+      }
     ]
   },
   {
@@ -1626,8 +2987,17 @@
     "explanation": "「I let him」の後ろは use です。人を表す目的語に続く動詞は原形です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.578
+        "after": 4,
+        "time": 0.868
+      }
+    ],
+    "learning": [
+      {
+        "term": "let him use",
+        "meaning": "彼に使わせてあげた",
+        "text": "let him use",
+        "start": 0.2,
+        "end": 0.868
       }
     ]
   },
@@ -1642,6 +3012,15 @@
         "after": 6,
         "time": 1.576
       }
+    ],
+    "learning": [
+      {
+        "term": "must not",
+        "meaning": "～してはいけない",
+        "text": "must not",
+        "start": 0.23,
+        "end": 0.744
+      }
     ]
   },
   {
@@ -1654,6 +3033,15 @@
       {
         "after": 3,
         "time": 0.796
+      }
+    ],
+    "learning": [
+      {
+        "term": "had better",
+        "meaning": "～したほうがいい",
+        "text": "had better",
+        "start": 0.23,
+        "end": 0.796
       }
     ]
   },
@@ -1668,6 +3056,15 @@
         "after": 5,
         "time": 1.454
       }
+    ],
+    "learning": [
+      {
+        "term": "very well",
+        "meaning": "とても上手に",
+        "text": "very well",
+        "start": 1.454,
+        "end": 2.688
+      }
     ]
   },
   {
@@ -1680,6 +3077,22 @@
       {
         "after": 5,
         "time": 1.904
+      }
+    ],
+    "learning": [
+      {
+        "term": "than I expected",
+        "meaning": "私が予想したよりも",
+        "text": "than I expected",
+        "start": 1.904,
+        "end": 3.384
+      },
+      {
+        "term": "less interesting",
+        "meaning": "おもしろさが劣る",
+        "text": "less interesting",
+        "start": 0.93,
+        "end": 1.904
       }
     ]
   },
@@ -1694,6 +3107,15 @@
         "after": 5,
         "time": 1.528
       }
+    ],
+    "learning": [
+      {
+        "term": "on the team",
+        "meaning": "チームの中で",
+        "text": "on the team",
+        "start": 1.528,
+        "end": 2.76
+      }
     ]
   },
   {
@@ -1706,6 +3128,15 @@
       {
         "after": 5,
         "time": 1.494
+      }
+    ],
+    "learning": [
+      {
+        "term": "as long as",
+        "meaning": "～する限り",
+        "text": "As long as",
+        "start": 0,
+        "end": 0.736
       }
     ]
   },
@@ -1720,6 +3151,22 @@
         "after": 5,
         "time": 1.513
       }
+    ],
+    "learning": [
+      {
+        "term": "even if",
+        "meaning": "たとえ～でも",
+        "text": "Even if",
+        "start": 0,
+        "end": 0.514
+      },
+      {
+        "term": "give up",
+        "meaning": "あきらめる",
+        "text": "give up",
+        "start": 2.14,
+        "end": 3.144
+      }
     ]
   },
   {
@@ -1732,6 +3179,15 @@
       {
         "after": 5,
         "time": 1.325
+      }
+    ],
+    "learning": [
+      {
+        "term": "often",
+        "meaning": "よく、しばしば",
+        "text": "often",
+        "start": 1.5,
+        "end": 1.892
       }
     ]
   },
@@ -1746,6 +3202,15 @@
         "after": 4,
         "time": 1.18
       }
+    ],
+    "learning": [
+      {
+        "term": "join us",
+        "meaning": "私たちに加わる",
+        "text": "join us",
+        "start": 1.93,
+        "end": 3.168
+      }
     ]
   },
   {
@@ -1758,6 +3223,15 @@
       {
         "after": 4,
         "time": 1.194
+      }
+    ],
+    "learning": [
+      {
+        "term": "in front of",
+        "meaning": "～の前で",
+        "text": "in front of",
+        "start": 1.68,
+        "end": 2.25
       }
     ]
   },
@@ -1772,6 +3246,15 @@
         "after": 5,
         "time": 1.43
       }
+    ],
+    "learning": [
+      {
+        "term": "large enough",
+        "meaning": "十分に広い",
+        "text": "large enough",
+        "start": 0.78,
+        "end": 1.43
+      }
     ]
   },
   {
@@ -1784,6 +3267,15 @@
       {
         "after": 5,
         "time": 1.906
+      }
+    ],
+    "learning": [
+      {
+        "term": "regret",
+        "meaning": "後悔している",
+        "text": "regret",
+        "start": 0.18,
+        "end": 0.62
       }
     ]
   },
@@ -1798,6 +3290,15 @@
         "after": 3,
         "time": 1.212
       }
+    ],
+    "learning": [
+      {
+        "term": "stop talking",
+        "meaning": "話すのをやめる",
+        "text": "stop talking",
+        "start": 0.36,
+        "end": 1.212
+      }
     ]
   },
   {
@@ -1810,6 +3311,15 @@
       {
         "after": 3,
         "time": 0.71
+      }
+    ],
+    "learning": [
+      {
+        "term": "leaving the building",
+        "meaning": "建物を出るところ",
+        "text": "leaving the building",
+        "start": 0.71,
+        "end": 2.304
       }
     ]
   },
@@ -1824,6 +3334,15 @@
         "after": 5,
         "time": 1.764
       }
+    ],
+    "learning": [
+      {
+        "term": "by next week",
+        "meaning": "来週までに",
+        "text": "by next week",
+        "start": 1.764,
+        "end": 3.144
+      }
     ]
   },
   {
@@ -1836,6 +3355,22 @@
       {
         "after": 2,
         "time": 0.5
+      }
+    ],
+    "learning": [
+      {
+        "term": "I wish",
+        "meaning": "～だったらいいのに",
+        "text": "I wish",
+        "start": 0,
+        "end": 0.5
+      },
+      {
+        "term": "friends",
+        "meaning": "友達",
+        "text": "friends",
+        "start": 1.094,
+        "end": 1.548
       }
     ]
   },
@@ -1850,6 +3385,22 @@
         "after": 2,
         "time": 0.61
       }
+    ],
+    "learning": [
+      {
+        "term": "if only",
+        "meaning": "～でさえあればいいのに",
+        "text": "If only",
+        "start": 0,
+        "end": 0.61
+      },
+      {
+        "term": "better at math",
+        "meaning": "数学がもっと得意な",
+        "text": "better at math",
+        "start": 0.912,
+        "end": 2.304
+      }
     ]
   },
   {
@@ -1862,6 +3413,22 @@
       {
         "after": 2,
         "time": 0.578
+      }
+    ],
+    "learning": [
+      {
+        "term": "as if",
+        "meaning": "まるで～のように",
+        "text": "as if",
+        "start": 0.578,
+        "end": 0.88
+      },
+      {
+        "term": "knew",
+        "meaning": "知っていた",
+        "text": "knew",
+        "start": 1.01,
+        "end": 1.24
       }
     ]
   },
@@ -1876,6 +3443,15 @@
         "after": 6,
         "time": 1.867
       }
+    ],
+    "learning": [
+      {
+        "term": "take a rest",
+        "meaning": "休憩する",
+        "text": "take a rest",
+        "start": 2.278,
+        "end": 3.84
+      }
     ]
   },
   {
@@ -1888,6 +3464,15 @@
       {
         "after": 4,
         "time": 1.08
+      }
+    ],
+    "learning": [
+      {
+        "term": "school",
+        "meaning": "学校",
+        "text": "school",
+        "start": 0.636,
+        "end": 1.08
       }
     ]
   },
@@ -1902,6 +3487,22 @@
         "after": 3,
         "time": 0.664
       }
+    ],
+    "learning": [
+      {
+        "term": "it is said",
+        "meaning": "～だと言われている",
+        "text": "It is said",
+        "start": 0,
+        "end": 0.664
+      },
+      {
+        "term": "solve any problem",
+        "meaning": "どんな問題でも解ける",
+        "text": "solve any problem",
+        "start": 1.134,
+        "end": 2.856
+      }
     ]
   },
   {
@@ -1914,6 +3515,22 @@
       {
         "after": 2,
         "time": 0.662
+      }
+    ],
+    "learning": [
+      {
+        "term": "seems",
+        "meaning": "～のようだ",
+        "text": "seems",
+        "start": 0.256,
+        "end": 0.662
+      },
+      {
+        "term": "finished",
+        "meaning": "終えた",
+        "text": "finished",
+        "start": 0.89,
+        "end": 1.432
       }
     ]
   },
@@ -1928,6 +3545,15 @@
         "after": 3,
         "time": 0.788
       }
+    ],
+    "learning": [
+      {
+        "term": "rule",
+        "meaning": "規則",
+        "text": "rule",
+        "start": 2.628,
+        "end": 3.528
+      }
     ]
   },
   {
@@ -1940,6 +3566,15 @@
       {
         "after": 3,
         "time": 0.982
+      }
+    ],
+    "learning": [
+      {
+        "term": "on time",
+        "meaning": "時間どおりに",
+        "text": "on time",
+        "start": 1.676,
+        "end": 2.856
       }
     ]
   },
@@ -1954,6 +3589,15 @@
         "after": 6,
         "time": 1.97
       }
+    ],
+    "learning": [
+      {
+        "term": "yesterday",
+        "meaning": "昨日",
+        "text": "yesterday",
+        "start": 1.34,
+        "end": 1.97
+      }
     ]
   },
   {
@@ -1966,6 +3610,15 @@
       {
         "after": 7,
         "time": 1.78
+      }
+    ],
+    "learning": [
+      {
+        "term": "over there",
+        "meaning": "向こうに",
+        "text": "over there",
+        "start": 1.306,
+        "end": 1.78
       }
     ]
   },
@@ -1980,6 +3633,15 @@
         "after": 8,
         "time": 1.818
       }
+    ],
+    "learning": [
+      {
+        "term": "cousin",
+        "meaning": "いとこ",
+        "text": "cousin",
+        "start": 2.184,
+        "end": 3.192
+      }
     ]
   },
   {
@@ -1992,6 +3654,15 @@
       {
         "after": 3,
         "time": 1.174
+      }
+    ],
+    "learning": [
+      {
+        "term": "turning the corner",
+        "meaning": "角を曲がると",
+        "text": "Turning the corner",
+        "start": 0,
+        "end": 1.174
       }
     ]
   },
@@ -2006,6 +3677,15 @@
         "after": 4,
         "time": 1.273
       }
+    ],
+    "learning": [
+      {
+        "term": "went home",
+        "meaning": "帰宅した",
+        "text": "went home",
+        "start": 1.49,
+        "end": 2.688
+      }
     ]
   },
   {
@@ -2018,6 +3698,15 @@
       {
         "after": 4,
         "time": 1.213
+      }
+    ],
+    "learning": [
+      {
+        "term": "taller",
+        "meaning": "もっと背が高い",
+        "text": "taller",
+        "start": 0.62,
+        "end": 1.213
       }
     ]
   },
@@ -2032,6 +3721,15 @@
         "after": 5,
         "time": 1.56
       }
+    ],
+    "learning": [
+      {
+        "term": "caught the train",
+        "meaning": "電車に間に合った",
+        "text": "caught the train",
+        "start": 2.104,
+        "end": 3.936
+      }
     ]
   },
   {
@@ -2044,6 +3742,15 @@
       {
         "after": 5,
         "time": 1.83
+      }
+    ],
+    "learning": [
+      {
+        "term": "more difficult",
+        "meaning": "より難しい",
+        "text": "more difficult",
+        "start": 1.012,
+        "end": 1.83
       }
     ]
   },
@@ -2058,6 +3765,15 @@
         "after": 6,
         "time": 2.084
       }
+    ],
+    "learning": [
+      {
+        "term": "hardworking",
+        "meaning": "勤勉な",
+        "text": "hardworking",
+        "start": 0.9,
+        "end": 1.602
+      }
     ]
   },
   {
@@ -2070,6 +3786,15 @@
       {
         "after": 5,
         "time": 1.19
+      }
+    ],
+    "learning": [
+      {
+        "term": "give up",
+        "meaning": "あきらめる",
+        "text": "give up",
+        "start": 0.76,
+        "end": 1.19
       }
     ]
   },
@@ -2084,6 +3809,15 @@
         "after": 4,
         "time": 1.35
       }
+    ],
+    "learning": [
+      {
+        "term": "after the meeting",
+        "meaning": "会議の後で",
+        "text": "after the meeting",
+        "start": 0.41,
+        "end": 1.35
+      }
     ]
   },
   {
@@ -2096,6 +3830,22 @@
       {
         "after": 4,
         "time": 0.712
+      }
+    ],
+    "learning": [
+      {
+        "term": "how to",
+        "meaning": "～の仕方",
+        "text": "how to",
+        "start": 0.712,
+        "end": 1.002
+      },
+      {
+        "term": "equation",
+        "meaning": "方程式",
+        "text": "equation",
+        "start": 1.6,
+        "end": 2.76
       }
     ]
   },
@@ -2110,6 +3860,15 @@
         "after": 5,
         "time": 1.72
       }
+    ],
+    "learning": [
+      {
+        "term": "study abroad",
+        "meaning": "留学する",
+        "text": "study abroad",
+        "start": 0.854,
+        "end": 1.72
+      }
     ]
   },
   {
@@ -2123,6 +3882,22 @@
         "after": 4,
         "time": 1.276
       }
+    ],
+    "learning": [
+      {
+        "term": "before going to bed",
+        "meaning": "寝る前に",
+        "text": "before going to bed",
+        "start": 1.276,
+        "end": 2.856
+      },
+      {
+        "term": "books",
+        "meaning": "本（複数）",
+        "text": "books",
+        "start": 0.904,
+        "end": 1.276
+      }
     ]
   },
   {
@@ -2133,8 +3908,17 @@
     "explanation": "stopped to talk は「話すために立ち止まった」。stopped talking なら「話すのをやめた」です。",
     "phraseBreaks": [
       {
-        "after": 2,
-        "time": 0.672
+        "after": 4,
+        "time": 1.09
+      }
+    ],
+    "learning": [
+      {
+        "term": "stopped to talk",
+        "meaning": "話すために立ち止まった",
+        "text": "stopped to talk",
+        "start": 0.25,
+        "end": 1.09
       }
     ]
   },
@@ -2149,6 +3933,15 @@
         "after": 6,
         "time": 1.662
       }
+    ],
+    "learning": [
+      {
+        "term": "on the stage",
+        "meaning": "舞台の上で",
+        "text": "on the stage",
+        "start": 0.93,
+        "end": 1.662
+      }
     ]
   },
   {
@@ -2162,6 +3955,15 @@
         "after": 5,
         "time": 1.41
       }
+    ],
+    "learning": [
+      {
+        "term": "touching",
+        "meaning": "感動的な",
+        "text": "touching",
+        "start": 1.996,
+        "end": 3.024
+      }
     ]
   },
   {
@@ -2172,8 +3974,24 @@
     "explanation": "「My parents made me」の後ろは clean です。人を表す目的語に続く動詞は原形です。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.204
+        "after": 5,
+        "time": 1.49
+      }
+    ],
+    "learning": [
+      {
+        "term": "made me clean",
+        "meaning": "私に掃除させた",
+        "text": "made me clean",
+        "start": 0.79,
+        "end": 1.49
+      },
+      {
+        "term": "clean",
+        "meaning": "掃除する",
+        "text": "clean",
+        "start": 1.202,
+        "end": 1.49
       }
     ]
   },
@@ -2188,6 +4006,15 @@
         "after": 4,
         "time": 1.044
       }
+    ],
+    "learning": [
+      {
+        "term": "check",
+        "meaning": "確認する",
+        "text": "check",
+        "start": 1.044,
+        "end": 1.34
+      }
     ]
   },
   {
@@ -2200,6 +4027,22 @@
       {
         "after": 4,
         "time": 1.13
+      }
+    ],
+    "learning": [
+      {
+        "term": "be quiet",
+        "meaning": "静かにする",
+        "text": "be quiet",
+        "start": 0.52,
+        "end": 1.13
+      },
+      {
+        "term": "library",
+        "meaning": "図書館",
+        "text": "library",
+        "start": 1.352,
+        "end": 2.568
       }
     ]
   },
@@ -2214,6 +4057,15 @@
         "after": 5,
         "time": 1.422
       }
+    ],
+    "learning": [
+      {
+        "term": "before leaving",
+        "meaning": "出発する前に",
+        "text": "before leaving",
+        "start": 1.422,
+        "end": 2.736
+      }
     ]
   },
   {
@@ -2227,6 +4079,15 @@
         "after": 3,
         "time": 0.82
       }
+    ],
+    "learning": [
+      {
+        "term": "easily",
+        "meaning": "簡単に",
+        "text": "easily",
+        "start": 1.548,
+        "end": 2.616
+      }
     ]
   },
   {
@@ -2238,8 +4099,17 @@
     "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as that one」です。",
     "phraseBreaks": [
       {
-        "after": 5,
-        "time": 1.4
+        "after": 6,
+        "time": 1.556
+      }
+    ],
+    "learning": [
+      {
+        "term": "as heavy as",
+        "meaning": "～と同じくらい重い",
+        "text": "as heavy as",
+        "start": 0.832,
+        "end": 1.556
       }
     ]
   },
@@ -2252,8 +4122,24 @@
     "explanation": "最初の as の後ろに形容詞、次の as の後ろに比較の相手が続きます。後半は「as her sister」です。",
     "phraseBreaks": [
       {
-        "after": 5,
-        "time": 1.23
+        "after": 6,
+        "time": 1.358
+      }
+    ],
+    "learning": [
+      {
+        "term": "not as tall as",
+        "meaning": "～ほど背が高くない",
+        "text": "not as tall as",
+        "start": 0.424,
+        "end": 1.358
+      },
+      {
+        "term": "tall",
+        "meaning": "背が高い",
+        "text": "tall",
+        "start": 0.916,
+        "end": 1.23
       }
     ]
   },
@@ -2268,6 +4154,22 @@
         "after": 6,
         "time": 1.626
       }
+    ],
+    "learning": [
+      {
+        "term": "as soon as",
+        "meaning": "～するとすぐに",
+        "text": "As soon as",
+        "start": 0,
+        "end": 0.75
+      },
+      {
+        "term": "bell",
+        "meaning": "ベル、チャイム",
+        "text": "bell",
+        "start": 0.882,
+        "end": 1.21
+      }
     ]
   },
   {
@@ -2280,6 +4182,22 @@
       {
         "after": 4,
         "time": 1.408
+      }
+    ],
+    "learning": [
+      {
+        "term": "although",
+        "meaning": "～だけれども",
+        "text": "Although",
+        "start": 0,
+        "end": 0.402
+      },
+      {
+        "term": "continued working",
+        "meaning": "働き続けた",
+        "text": "continued working",
+        "start": 1.574,
+        "end": 3.24
       }
     ]
   },
@@ -2294,6 +4212,15 @@
         "after": 4,
         "time": 1.375
       }
+    ],
+    "learning": [
+      {
+        "term": "succeed",
+        "meaning": "成功する",
+        "text": "succeed",
+        "start": 1.726,
+        "end": 2.904
+      }
     ]
   },
   {
@@ -2306,6 +4233,15 @@
       {
         "after": 4,
         "time": 0.85
+      }
+    ],
+    "learning": [
+      {
+        "term": "need",
+        "meaning": "必要とする",
+        "text": "need",
+        "start": 1.15,
+        "end": 1.38
       }
     ]
   },
@@ -2320,6 +4256,15 @@
         "after": 4,
         "time": 1.244
       }
+    ],
+    "learning": [
+      {
+        "term": "fell asleep",
+        "meaning": "眠りに落ちた",
+        "text": "fell asleep",
+        "start": 1.604,
+        "end": 2.342
+      }
     ]
   },
   {
@@ -2332,6 +4277,15 @@
       {
         "after": 4,
         "time": 1.042
+      }
+    ],
+    "learning": [
+      {
+        "term": "issue",
+        "meaning": "問題、論点",
+        "text": "issue",
+        "start": 2.072,
+        "end": 3.024
       }
     ]
   },
@@ -2346,6 +4300,15 @@
         "after": 5,
         "time": 1.598
       }
+    ],
+    "learning": [
+      {
+        "term": "small enough",
+        "meaning": "十分に小さい",
+        "text": "small enough",
+        "start": 0.868,
+        "end": 1.598
+      }
     ]
   },
   {
@@ -2359,6 +4322,15 @@
         "after": 4,
         "time": 1.3
       }
+    ],
+    "learning": [
+      {
+        "term": "remember seeing",
+        "meaning": "見たことを覚えている",
+        "text": "remember seeing",
+        "start": 0.18,
+        "end": 1.102
+      }
     ]
   },
   {
@@ -2369,8 +4341,17 @@
     "explanation": "「try to finish」の to の直後は動詞の原形です。",
     "phraseBreaks": [
       {
-        "after": 2,
-        "time": 0.628
+        "after": 3,
+        "time": 0.744
+      }
+    ],
+    "learning": [
+      {
+        "term": "try to",
+        "meaning": "～しようと努力する",
+        "text": "try to",
+        "start": 0.39,
+        "end": 0.744
       }
     ]
   },
@@ -2385,6 +4366,15 @@
         "after": 4,
         "time": 1.184
       }
+    ],
+    "learning": [
+      {
+        "term": "smarter",
+        "meaning": "もっと賢く",
+        "text": "smarter",
+        "start": 1.352,
+        "end": 1.83
+      }
     ]
   },
   {
@@ -2397,6 +4387,15 @@
       {
         "after": 4,
         "time": 1.456
+      }
+    ],
+    "learning": [
+      {
+        "term": "began to rain",
+        "meaning": "雨が降り始めた",
+        "text": "began to rain",
+        "start": 1.76,
+        "end": 3.24
       }
     ]
   },
@@ -2411,6 +4410,15 @@
         "after": 4,
         "time": 1.28
       }
+    ],
+    "learning": [
+      {
+        "term": "students",
+        "meaning": "生徒たち",
+        "text": "students",
+        "start": 0.684,
+        "end": 1.28
+      }
     ]
   },
   {
@@ -2423,6 +4431,15 @@
       {
         "after": 2,
         "time": 0.66
+      }
+    ],
+    "learning": [
+      {
+        "term": "it seems",
+        "meaning": "～のようだ",
+        "text": "It seems",
+        "start": 0,
+        "end": 0.66
       }
     ]
   },
@@ -2437,6 +4454,15 @@
         "after": 6,
         "time": 1.76
       }
+    ],
+    "learning": [
+      {
+        "term": "be used to doing",
+        "meaning": "～することに慣れている",
+        "text": "is used to",
+        "start": 0.23,
+        "end": 0.854
+      }
     ]
   },
   {
@@ -2447,8 +4473,24 @@
     "explanation": "look forward to の to は前置詞です。後ろは meeting のように -ing 形になります。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.184
+        "after": 5,
+        "time": 1.286
+      }
+    ],
+    "learning": [
+      {
+        "term": "look forward to",
+        "meaning": "～を楽しみにする",
+        "text": "looking forward to",
+        "start": 0.34,
+        "end": 1.286
+      },
+      {
+        "term": "meeting you again",
+        "meaning": "再びあなたに会うこと",
+        "text": "meeting you again",
+        "start": 1.292,
+        "end": 2.832
       }
     ]
   },
@@ -2463,6 +4505,15 @@
         "after": 3,
         "time": 1.04
       }
+    ],
+    "learning": [
+      {
+        "term": "despite",
+        "meaning": "～にもかかわらず",
+        "text": "despite",
+        "start": 1.04,
+        "end": 1.462
+      }
     ]
   },
   {
@@ -2475,6 +4526,15 @@
       {
         "after": 3,
         "time": 0.82
+      }
+    ],
+    "learning": [
+      {
+        "term": "was asked",
+        "meaning": "頼まれた",
+        "text": "was asked",
+        "start": 0.26,
+        "end": 0.82
       }
     ]
   },
@@ -2489,6 +4549,22 @@
         "after": 5,
         "time": 1.762
       }
+    ],
+    "learning": [
+      {
+        "term": "by tomorrow",
+        "meaning": "明日までに",
+        "text": "by tomorrow",
+        "start": 1.762,
+        "end": 3.024
+      },
+      {
+        "term": "completed",
+        "meaning": "完了した",
+        "text": "completed",
+        "start": 1.106,
+        "end": 1.762
+      }
     ]
   },
   {
@@ -2501,6 +4577,15 @@
       {
         "after": 2,
         "time": 0.494
+      }
+    ],
+    "learning": [
+      {
+        "term": "I wish",
+        "meaning": "～だったらいいのに",
+        "text": "I wish",
+        "start": 0,
+        "end": 0.494
       }
     ]
   },
@@ -2515,6 +4600,22 @@
         "after": 2,
         "time": 0.6
       }
+    ],
+    "learning": [
+      {
+        "term": "if only",
+        "meaning": "～でさえあればいいのに",
+        "text": "If only",
+        "start": 0,
+        "end": 0.6
+      },
+      {
+        "term": "studied harder",
+        "meaning": "もっと一生懸命勉強した",
+        "text": "studied harder",
+        "start": 0.922,
+        "end": 1.854
+      }
     ]
   },
   {
@@ -2527,6 +4628,22 @@
       {
         "after": 2,
         "time": 0.66
+      }
+    ],
+    "learning": [
+      {
+        "term": "as if",
+        "meaning": "まるで～のように",
+        "text": "as if",
+        "start": 0.66,
+        "end": 0.93
+      },
+      {
+        "term": "expert",
+        "meaning": "専門家",
+        "text": "expert",
+        "start": 1.358,
+        "end": 2.424
       }
     ]
   },
@@ -2541,6 +4658,22 @@
         "after": 5,
         "time": 1.645
       }
+    ],
+    "learning": [
+      {
+        "term": "support",
+        "meaning": "支える、応援する",
+        "text": "support",
+        "start": 1.952,
+        "end": 2.42
+      },
+      {
+        "term": "no matter what",
+        "meaning": "何を～しても",
+        "text": "No matter what",
+        "start": 0,
+        "end": 0.788
+      }
     ]
   },
   {
@@ -2553,6 +4686,22 @@
       {
         "after": 4,
         "time": 1.05
+      }
+    ],
+    "learning": [
+      {
+        "term": "used to",
+        "meaning": "以前はよく～した、かつては～だった",
+        "text": "used to",
+        "start": 1.38,
+        "end": 1.854
+      },
+      {
+        "term": "place",
+        "meaning": "場所",
+        "text": "place",
+        "start": 0.656,
+        "end": 1.05
       }
     ]
   },
@@ -2571,6 +4720,15 @@
         "after": 8,
         "time": 2.686
       }
+    ],
+    "learning": [
+      {
+        "term": "different cultures",
+        "meaning": "異なる文化",
+        "text": "different cultures",
+        "start": 1.66,
+        "end": 2.686
+      }
     ]
   },
   {
@@ -2587,6 +4745,15 @@
       {
         "after": 9,
         "time": 2.308
+      }
+    ],
+    "learning": [
+      {
+        "term": "careless",
+        "meaning": "不注意な",
+        "text": "careless",
+        "start": 0.42,
+        "end": 0.928
       }
     ]
   },
@@ -2605,6 +4772,15 @@
         "after": 8,
         "time": 2.506
       }
+    ],
+    "learning": [
+      {
+        "term": "for a few days",
+        "meaning": "数日間",
+        "text": "for a few days",
+        "start": 2.506,
+        "end": 4.512
+      }
     ]
   },
   {
@@ -2622,6 +4798,22 @@
         "after": 9,
         "time": 2.68
       }
+    ],
+    "learning": [
+      {
+        "term": "on time",
+        "meaning": "時間どおりに",
+        "text": "on time",
+        "start": 2.132,
+        "end": 2.68
+      },
+      {
+        "term": "essential",
+        "meaning": "不可欠な",
+        "text": "essential",
+        "start": 0.34,
+        "end": 1.004
+      }
     ]
   },
   {
@@ -2634,6 +4826,15 @@
       {
         "after": 4,
         "time": 1.274
+      }
+    ],
+    "learning": [
+      {
+        "term": "already left",
+        "meaning": "すでに出発した",
+        "text": "already left",
+        "start": 0.462,
+        "end": 1.274
       }
     ]
   },
@@ -2648,6 +4849,15 @@
         "after": 2,
         "time": 0.82
       }
+    ],
+    "learning": [
+      {
+        "term": "wallet",
+        "meaning": "財布",
+        "text": "wallet",
+        "start": 1.95,
+        "end": 2.41
+      }
     ]
   },
   {
@@ -2660,6 +4870,15 @@
       {
         "after": 3,
         "time": 0.79
+      }
+    ],
+    "learning": [
+      {
+        "term": "during practice",
+        "meaning": "練習中に",
+        "text": "during practice",
+        "start": 1.78,
+        "end": 3.312
       }
     ]
   },
@@ -2674,6 +4893,15 @@
         "after": 5,
         "time": 1.18
       }
+    ],
+    "learning": [
+      {
+        "term": "practice speaking",
+        "meaning": "話す練習をする",
+        "text": "practice speaking",
+        "start": 2.018,
+        "end": 3.01
+      }
     ]
   },
   {
@@ -2686,6 +4914,15 @@
       {
         "after": 4,
         "time": 0.81
+      }
+    ],
+    "learning": [
+      {
+        "term": "what time",
+        "meaning": "何時に",
+        "text": "what time",
+        "start": 0.81,
+        "end": 1.31
       }
     ]
   },
@@ -2700,6 +4937,15 @@
         "after": 3,
         "time": 0.906
       }
+    ],
+    "learning": [
+      {
+        "term": "how long",
+        "meaning": "どのくらいの長さ",
+        "text": "how long",
+        "start": 0.906,
+        "end": 1.43
+      }
     ]
   },
   {
@@ -2712,6 +4958,15 @@
       {
         "after": 3,
         "time": 0.69
+      }
+    ],
+    "learning": [
+      {
+        "term": "affordable",
+        "meaning": "手の届く価格の",
+        "text": "affordable",
+        "start": 1.31,
+        "end": 1.974
       }
     ]
   },
@@ -2726,6 +4981,15 @@
         "after": 2,
         "time": 0.842
       }
+    ],
+    "learning": [
+      {
+        "term": "what to write",
+        "meaning": "何を書けばよいか",
+        "text": "what to write",
+        "start": 0.842,
+        "end": 1.402
+      }
     ]
   },
   {
@@ -2738,6 +5002,15 @@
       {
         "after": 6,
         "time": 2.048
+      }
+    ],
+    "learning": [
+      {
+        "term": "made it possible",
+        "meaning": "可能にした",
+        "text": "made it possible",
+        "start": 1.06,
+        "end": 2.048
       }
     ]
   },
@@ -2752,6 +5025,15 @@
         "after": 4,
         "time": 1.512
       }
+    ],
+    "learning": [
+      {
+        "term": "share",
+        "meaning": "共有する",
+        "text": "share",
+        "start": 2.206,
+        "end": 2.49
+      }
     ]
   },
   {
@@ -2764,6 +5046,15 @@
       {
         "after": 5,
         "time": 1.802
+      }
+    ],
+    "learning": [
+      {
+        "term": "at the end of",
+        "meaning": "～の終わりに",
+        "text": "at the end of",
+        "start": 1.802,
+        "end": 2.4
       }
     ]
   },
@@ -2782,6 +5073,15 @@
         "after": 10,
         "time": 2.692
       }
+    ],
+    "learning": [
+      {
+        "term": "routine",
+        "meaning": "日課",
+        "text": "routine",
+        "start": 2.18,
+        "end": 2.692
+      }
     ]
   },
   {
@@ -2795,6 +5095,15 @@
         "after": 4,
         "time": 1.31
       }
+    ],
+    "learning": [
+      {
+        "term": "fly over",
+        "meaning": "～の上を飛ぶ",
+        "text": "fly over",
+        "start": 1.31,
+        "end": 1.864
+      }
     ]
   },
   {
@@ -2807,6 +5116,15 @@
       {
         "after": 5,
         "time": 1.42
+      }
+    ],
+    "learning": [
+      {
+        "term": "earthquake",
+        "meaning": "地震",
+        "text": "earthquake",
+        "start": 1.9,
+        "end": 3.0
       }
     ]
   },
@@ -2826,6 +5144,22 @@
         "after": 7,
         "time": 2.22
       }
+    ],
+    "learning": [
+      {
+        "term": "important",
+        "meaning": "重要な",
+        "text": "important",
+        "start": 0.352,
+        "end": 0.978
+      },
+      {
+        "term": "before dinner",
+        "meaning": "夕食前に",
+        "text": "before dinner",
+        "start": 2.22,
+        "end": 3.504
+      }
     ]
   },
   {
@@ -2839,6 +5173,15 @@
       {
         "after": 3,
         "time": 1.15
+      }
+    ],
+    "learning": [
+      {
+        "term": "surprising",
+        "meaning": "驚くべき",
+        "text": "surprising",
+        "start": 0.36,
+        "end": 1.15
       }
     ]
   },
@@ -2854,6 +5197,15 @@
         "after": 3,
         "time": 0.6
       }
+    ],
+    "learning": [
+      {
+        "term": "bought that book",
+        "meaning": "あの本を買った",
+        "text": "bought that book",
+        "start": 1.01,
+        "end": 2.328
+      }
     ]
   },
   {
@@ -2867,6 +5219,15 @@
       {
         "after": 3,
         "time": 0.73
+      }
+    ],
+    "learning": [
+      {
+        "term": "what to do next",
+        "meaning": "次に何をすればよいか",
+        "text": "what to do next",
+        "start": 0.73,
+        "end": 2.28
       }
     ]
   },
@@ -2882,6 +5243,15 @@
         "after": 4,
         "time": 1.194
       }
+    ],
+    "learning": [
+      {
+        "term": "lecture",
+        "meaning": "講義",
+        "text": "lecture",
+        "start": 2.11,
+        "end": 3.216
+      }
     ]
   },
   {
@@ -2895,6 +5265,29 @@
       {
         "after": 4,
         "time": 1.264
+      }
+    ],
+    "learning": [
+      {
+        "term": "after school",
+        "meaning": "放課後に",
+        "text": "after school",
+        "start": 2.102,
+        "end": 3.384
+      },
+      {
+        "term": "students",
+        "meaning": "生徒たち",
+        "text": "students",
+        "start": 0.688,
+        "end": 1.264
+      },
+      {
+        "term": "library",
+        "meaning": "図書館",
+        "text": "library",
+        "start": 1.47,
+        "end": 2.102
       }
     ]
   },
@@ -2910,6 +5303,15 @@
         "after": 3,
         "time": 0.69
       }
+    ],
+    "learning": [
+      {
+        "term": "quietly",
+        "meaning": "静かに",
+        "text": "quietly",
+        "start": 1.85,
+        "end": 3.0
+      }
     ]
   },
   {
@@ -2924,6 +5326,22 @@
         "after": 3,
         "time": 1.19
       }
+    ],
+    "learning": [
+      {
+        "term": "on time",
+        "meaning": "時間どおりに",
+        "text": "on time",
+        "start": 2.298,
+        "end": 3.432
+      },
+      {
+        "term": "necessary",
+        "meaning": "必要な",
+        "text": "necessary",
+        "start": 0.35,
+        "end": 1.19
+      }
     ]
   },
   {
@@ -2937,6 +5355,15 @@
       {
         "after": 4,
         "time": 1.294
+      }
+    ],
+    "learning": [
+      {
+        "term": "already left",
+        "meaning": "すでに出発した",
+        "text": "already left",
+        "start": 0.456,
+        "end": 1.294
       }
     ]
   },
@@ -2956,6 +5383,22 @@
         "after": 6,
         "time": 1.5
       }
+    ],
+    "learning": [
+      {
+        "term": "after school",
+        "meaning": "放課後に",
+        "text": "after school",
+        "start": 2.316,
+        "end": 3.624
+      },
+      {
+        "term": "with my friends",
+        "meaning": "友達と一緒に",
+        "text": "with my friends",
+        "start": 1.5,
+        "end": 2.316
+      }
     ]
   },
   {
@@ -2969,6 +5412,15 @@
       {
         "after": 3,
         "time": 0.7
+      }
+    ],
+    "learning": [
+      {
+        "term": "practices",
+        "meaning": "練習する（三人称単数）",
+        "text": "practices",
+        "start": 1.05,
+        "end": 1.738
       }
     ]
   },
@@ -2984,6 +5436,15 @@
         "after": 3,
         "time": 0.6
       }
+    ],
+    "learning": [
+      {
+        "term": "solved",
+        "meaning": "解いた",
+        "text": "solved",
+        "start": 0.998,
+        "end": 1.42
+      }
     ]
   },
   {
@@ -2997,6 +5458,15 @@
       {
         "after": 3,
         "time": 1.088
+      }
+    ],
+    "learning": [
+      {
+        "term": "which to choose",
+        "meaning": "どちらを選べばよいか",
+        "text": "which to choose",
+        "start": 1.088,
+        "end": 1.912
       }
     ]
   },
@@ -3012,6 +5482,22 @@
         "after": 4,
         "time": 1.104
       }
+    ],
+    "learning": [
+      {
+        "term": "made it clear",
+        "meaning": "はっきりさせた",
+        "text": "made it clear",
+        "start": 0.29,
+        "end": 1.104
+      },
+      {
+        "term": "join the club",
+        "meaning": "クラブに入る",
+        "text": "join the club",
+        "start": 1.656,
+        "end": 2.976
+      }
     ]
   },
   {
@@ -3025,6 +5511,15 @@
       {
         "after": 4,
         "time": 0.89
+      }
+    ],
+    "learning": [
+      {
+        "term": "meeting",
+        "meaning": "会議",
+        "text": "meeting",
+        "start": 0.47,
+        "end": 0.89
       }
     ]
   },
@@ -3040,6 +5535,15 @@
         "after": 6,
         "time": 1.63
       }
+    ],
+    "learning": [
+      {
+        "term": "hallway",
+        "meaning": "廊下",
+        "text": "hallway",
+        "start": 1.84,
+        "end": 2.952
+      }
     ]
   },
   {
@@ -3054,6 +5558,22 @@
         "after": 3,
         "time": 1.006
       }
+    ],
+    "learning": [
+      {
+        "term": "essential",
+        "meaning": "不可欠な",
+        "text": "essential",
+        "start": 0.338,
+        "end": 1.006
+      },
+      {
+        "term": "final exam",
+        "meaning": "期末試験",
+        "text": "final exam",
+        "start": 2.014,
+        "end": 3.552
+      }
     ]
   },
   {
@@ -3067,6 +5587,15 @@
       {
         "after": 6,
         "time": 1.85
+      }
+    ],
+    "learning": [
+      {
+        "term": "by the time",
+        "meaning": "～する時までには",
+        "text": "By the time",
+        "start": 0,
+        "end": 0.72
       }
     ]
   },
@@ -3086,6 +5615,22 @@
         "after": 6,
         "time": 1.668
       }
+    ],
+    "learning": [
+      {
+        "term": "in front of",
+        "meaning": "～の前で",
+        "text": "in front of",
+        "start": 1.668,
+        "end": 2.172
+      },
+      {
+        "term": "speak English",
+        "meaning": "英語を話す",
+        "text": "speak English",
+        "start": 0.776,
+        "end": 1.668
+      }
     ]
   },
   {
@@ -3104,6 +5649,15 @@
         "after": 9,
         "time": 2.34
       }
+    ],
+    "learning": [
+      {
+        "term": "obvious",
+        "meaning": "明らかな",
+        "text": "obvious",
+        "start": 0.344,
+        "end": 1.002
+      }
     ]
   },
   {
@@ -3117,6 +5671,15 @@
       {
         "after": 3,
         "time": 0.926
+      }
+    ],
+    "learning": [
+      {
+        "term": "difficult",
+        "meaning": "難しい",
+        "text": "difficult",
+        "start": 0.36,
+        "end": 0.926
       }
     ]
   },
@@ -3132,6 +5695,15 @@
         "after": 3,
         "time": 0.81
       }
+    ],
+    "learning": [
+      {
+        "term": "angry",
+        "meaning": "怒っている",
+        "text": "angry",
+        "start": 1.762,
+        "end": 2.784
+      }
     ]
   },
   {
@@ -3145,6 +5717,15 @@
       {
         "after": 4,
         "time": 0.8
+      }
+    ],
+    "learning": [
+      {
+        "term": "absent",
+        "meaning": "欠席している",
+        "text": "absent",
+        "start": 1.362,
+        "end": 1.836
       }
     ]
   },
@@ -3160,6 +5741,15 @@
         "after": 4,
         "time": 1.154
       }
+    ],
+    "learning": [
+      {
+        "term": "thinking about",
+        "meaning": "～について考えている",
+        "text": "thinking about",
+        "start": 0.454,
+        "end": 1.154
+      }
     ]
   },
   {
@@ -3173,6 +5763,15 @@
       {
         "after": 4,
         "time": 1.486
+      }
+    ],
+    "learning": [
+      {
+        "term": "review lessons",
+        "meaning": "授業を復習する",
+        "text": "review lessons",
+        "start": 1.6,
+        "end": 2.502
       }
     ]
   },
@@ -3188,6 +5787,15 @@
         "after": 5,
         "time": 1.228
       }
+    ],
+    "learning": [
+      {
+        "term": "new student",
+        "meaning": "新入生、転入生",
+        "text": "new student",
+        "start": 0.44,
+        "end": 1.228
+      }
     ]
   },
   {
@@ -3201,6 +5809,15 @@
       {
         "after": 4,
         "time": 1.308
+      }
+    ],
+    "learning": [
+      {
+        "term": "on the field",
+        "meaning": "グラウンドで",
+        "text": "on the field",
+        "start": 1.812,
+        "end": 3.0
       }
     ]
   },
@@ -3216,6 +5833,15 @@
         "after": 3,
         "time": 0.998
       }
+    ],
+    "learning": [
+      {
+        "term": "arrive early",
+        "meaning": "早めに着く",
+        "text": "arrive early",
+        "start": 1.37,
+        "end": 2.164
+      }
     ]
   },
   {
@@ -3229,6 +5855,15 @@
       {
         "after": 5,
         "time": 1.612
+      }
+    ],
+    "learning": [
+      {
+        "term": "before dinner",
+        "meaning": "夕食前に",
+        "text": "before dinner",
+        "start": 1.612,
+        "end": 3.0
       }
     ]
   },
@@ -3248,6 +5883,15 @@
         "after": 7,
         "time": 1.94
       }
+    ],
+    "learning": [
+      {
+        "term": "new things",
+        "meaning": "新しいこと",
+        "text": "new things",
+        "start": 1.34,
+        "end": 1.94
+      }
     ]
   },
   {
@@ -3261,6 +5905,22 @@
       {
         "after": 2,
         "time": 0.654
+      }
+    ],
+    "learning": [
+      {
+        "term": "it seems",
+        "meaning": "～のようだ",
+        "text": "It seems",
+        "start": 0,
+        "end": 0.654
+      },
+      {
+        "term": "forgot",
+        "meaning": "忘れた",
+        "text": "forgot",
+        "start": 0.954,
+        "end": 1.4
       }
     ]
   },
@@ -3276,6 +5936,22 @@
         "after": 2,
         "time": 0.59
       }
+    ],
+    "learning": [
+      {
+        "term": "I wonder",
+        "meaning": "～かなと思う",
+        "text": "I wonder",
+        "start": 0,
+        "end": 0.59
+      },
+      {
+        "term": "will be held",
+        "meaning": "開催される予定だ",
+        "text": "will be held",
+        "start": 1.67,
+        "end": 2.832
+      }
     ]
   },
   {
@@ -3289,6 +5965,22 @@
       {
         "after": 3,
         "time": 0.83
+      }
+    ],
+    "learning": [
+      {
+        "term": "how to",
+        "meaning": "～の仕方",
+        "text": "how to",
+        "start": 0.83,
+        "end": 1.06
+      },
+      {
+        "term": "software",
+        "meaning": "ソフトウェア",
+        "text": "software",
+        "start": 1.62,
+        "end": 2.808
       }
     ]
   },
@@ -3304,6 +5996,15 @@
         "after": 5,
         "time": 1.432
       }
+    ],
+    "learning": [
+      {
+        "term": "made it easy",
+        "meaning": "簡単にした",
+        "text": "made it easy",
+        "start": 0.67,
+        "end": 1.432
+      }
     ]
   },
   {
@@ -3317,6 +6018,22 @@
       {
         "after": 4,
         "time": 1.058
+      }
+    ],
+    "learning": [
+      {
+        "term": "on the desk",
+        "meaning": "机の上に",
+        "text": "on the desk",
+        "start": 1.058,
+        "end": 2.328
+      },
+      {
+        "term": "books",
+        "meaning": "本（複数）",
+        "text": "books",
+        "start": 0.7,
+        "end": 1.058
       }
     ]
   },
@@ -3332,6 +6049,15 @@
         "after": 5,
         "time": 1.42
       }
+    ],
+    "learning": [
+      {
+        "term": "earthquake",
+        "meaning": "地震",
+        "text": "earthquake",
+        "start": 1.9,
+        "end": 3.0
+      }
     ]
   },
   {
@@ -3345,6 +6071,15 @@
       {
         "after": 3,
         "time": 1.186
+      }
+    ],
+    "learning": [
+      {
+        "term": "be careful with",
+        "meaning": "～の扱いに気をつける",
+        "text": "be careful with",
+        "start": 1.45,
+        "end": 2.236
       }
     ]
   },
@@ -3360,6 +6095,15 @@
         "after": 4,
         "time": 1.192
       }
+    ],
+    "learning": [
+      {
+        "term": "view",
+        "meaning": "景色",
+        "text": "view",
+        "start": 2.06,
+        "end": 2.352
+      }
     ]
   },
   {
@@ -3374,6 +6118,15 @@
         "after": 3,
         "time": 0.936
       }
+    ],
+    "learning": [
+      {
+        "term": "take notes",
+        "meaning": "ノートを取る",
+        "text": "take notes",
+        "start": 1.072,
+        "end": 1.766
+      }
     ]
   },
   {
@@ -3387,6 +6140,15 @@
       {
         "after": 3,
         "time": 0.81
+      }
+    ],
+    "learning": [
+      {
+        "term": "certain",
+        "meaning": "確かな",
+        "text": "certain",
+        "start": 0.41,
+        "end": 0.81
       }
     ]
   },
@@ -3406,6 +6168,22 @@
         "after": 8,
         "time": 3.148
       }
+    ],
+    "learning": [
+      {
+        "term": "essential",
+        "meaning": "不可欠な",
+        "text": "essential",
+        "start": 0.34,
+        "end": 0.986
+      },
+      {
+        "term": "making a decision",
+        "meaning": "決断すること",
+        "text": "making a decision",
+        "start": 3.47,
+        "end": 5.52
+      }
     ]
   },
   {
@@ -3419,6 +6197,15 @@
       {
         "after": 3,
         "time": 1.36
+      }
+    ],
+    "learning": [
+      {
+        "term": "unexpected",
+        "meaning": "予想外の",
+        "text": "unexpected",
+        "start": 0.392,
+        "end": 1.36
       }
     ]
   },
@@ -3434,6 +6221,15 @@
         "after": 4,
         "time": 1.14
       }
+    ],
+    "learning": [
+      {
+        "term": "have no idea",
+        "meaning": "まったくわからない",
+        "text": "have no idea",
+        "start": 0.17,
+        "end": 1.14
+      }
     ]
   },
   {
@@ -3447,6 +6243,22 @@
       {
         "after": 3,
         "time": 1.152
+      }
+    ],
+    "learning": [
+      {
+        "term": "which to choose",
+        "meaning": "どちらを選べばよいか",
+        "text": "which to choose",
+        "start": 1.152,
+        "end": 1.92
+      },
+      {
+        "term": "options",
+        "meaning": "選択肢",
+        "text": "options",
+        "start": 2.648,
+        "end": 3.888
       }
     ]
   },
@@ -3462,6 +6274,15 @@
         "after": 5,
         "time": 1.512
       }
+    ],
+    "learning": [
+      {
+        "term": "tolerated",
+        "meaning": "許容された",
+        "text": "tolerated",
+        "start": 2.754,
+        "end": 4.008
+      }
     ]
   },
   {
@@ -3475,6 +6296,15 @@
       {
         "after": 5,
         "time": 2.0
+      }
+    ],
+    "learning": [
+      {
+        "term": "immediately",
+        "meaning": "すぐに",
+        "text": "immediately",
+        "start": 2.962,
+        "end": 4.224
       }
     ]
   },
@@ -3490,6 +6320,15 @@
         "after": 6,
         "time": 1.642
       }
+    ],
+    "learning": [
+      {
+        "term": "without saying anything",
+        "meaning": "何も言わずに",
+        "text": "without saying anything",
+        "start": 1.642,
+        "end": 3.48
+      }
     ]
   },
   {
@@ -3504,6 +6343,22 @@
         "after": 3,
         "time": 0.844
       }
+    ],
+    "learning": [
+      {
+        "term": "participant",
+        "meaning": "参加者",
+        "text": "participant",
+        "start": 1.336,
+        "end": 2.17
+      },
+      {
+        "term": "instructions",
+        "meaning": "指示",
+        "text": "instructions",
+        "start": 2.72,
+        "end": 3.492
+      }
     ]
   },
   {
@@ -3517,6 +6372,22 @@
       {
         "after": 6,
         "time": 1.984
+      }
+    ],
+    "learning": [
+      {
+        "term": "by the time",
+        "meaning": "～する時までには",
+        "text": "By the time",
+        "start": 0,
+        "end": 0.74
+      },
+      {
+        "term": "discussion",
+        "meaning": "話し合い",
+        "text": "discussion",
+        "start": 3.808,
+        "end": 5.448
       }
     ]
   },
@@ -3536,6 +6407,15 @@
         "after": 7,
         "time": 2.934
       }
+    ],
+    "learning": [
+      {
+        "term": "express",
+        "meaning": "表現する",
+        "text": "express",
+        "start": 1.14,
+        "end": 1.71
+      }
     ]
   },
   {
@@ -3554,6 +6434,15 @@
         "after": 7,
         "time": 2.332
       }
+    ],
+    "learning": [
+      {
+        "term": "external factors",
+        "meaning": "外部要因",
+        "text": "external factors",
+        "start": 2.498,
+        "end": 4.344
+      }
     ]
   },
   {
@@ -3568,6 +6457,15 @@
         "after": 3,
         "time": 1.02
       }
+    ],
+    "learning": [
+      {
+        "term": "experiment",
+        "meaning": "実験",
+        "text": "experiment",
+        "start": 1.32,
+        "end": 2.06
+      }
     ]
   },
   {
@@ -3581,6 +6479,22 @@
       {
         "after": 3,
         "time": 0.9
+      }
+    ],
+    "learning": [
+      {
+        "term": "what to write",
+        "meaning": "何を書けばよいか",
+        "text": "what to write",
+        "start": 0.9,
+        "end": 1.494
+      },
+      {
+        "term": "unsure",
+        "meaning": "確信が持てない",
+        "text": "unsure",
+        "start": 0.388,
+        "end": 0.9
       }
     ]
   },
@@ -3600,6 +6514,15 @@
         "after": 8,
         "time": 2.674
       }
+    ],
+    "learning": [
+      {
+        "term": "within the time limit",
+        "meaning": "制限時間内に",
+        "text": "within the time limit",
+        "start": 2.674,
+        "end": 4.656
+      }
     ]
   },
   {
@@ -3614,6 +6537,29 @@
         "after": 5,
         "time": 2.116
       }
+    ],
+    "learning": [
+      {
+        "term": "achievement",
+        "meaning": "成果、功績",
+        "text": "achievement",
+        "start": 3.1,
+        "end": 4.248
+      },
+      {
+        "term": "effort",
+        "meaning": "努力",
+        "text": "effort",
+        "start": 2.53,
+        "end": 2.926
+      },
+      {
+        "term": "relationship",
+        "meaning": "関係",
+        "text": "relationship",
+        "start": 1.29,
+        "end": 2.116
+      }
     ]
   },
   {
@@ -3627,6 +6573,15 @@
       {
         "after": 7,
         "time": 1.85
+      }
+    ],
+    "learning": [
+      {
+        "term": "knock on the door",
+        "meaning": "ドアをノックする",
+        "text": "knock on the door",
+        "start": 1.04,
+        "end": 1.85
       }
     ]
   },
@@ -3646,6 +6601,15 @@
         "after": 8,
         "time": 2.354
       }
+    ],
+    "learning": [
+      {
+        "term": "with great care",
+        "meaning": "細心の注意を払って",
+        "text": "with great care",
+        "start": 2.354,
+        "end": 3.792
+      }
     ]
   },
   {
@@ -3660,6 +6624,15 @@
         "after": 6,
         "time": 2.624
       }
+    ],
+    "learning": [
+      {
+        "term": "experienced",
+        "meaning": "経験した",
+        "text": "experienced",
+        "start": 0.82,
+        "end": 1.614
+      }
     ]
   },
   {
@@ -3673,6 +6646,15 @@
       {
         "after": 3,
         "time": 1.176
+      }
+    ],
+    "learning": [
+      {
+        "term": "beneficial",
+        "meaning": "有益な",
+        "text": "beneficial",
+        "start": 0.37,
+        "end": 1.176
       }
     ]
   },
@@ -3692,6 +6674,22 @@
         "after": 9,
         "time": 2.57
       }
+    ],
+    "learning": [
+      {
+        "term": "plays a key role",
+        "meaning": "重要な役割を果たす",
+        "text": "plays a key role",
+        "start": 1.596,
+        "end": 2.57
+      },
+      {
+        "term": "language learning",
+        "meaning": "言語学習",
+        "text": "language learning",
+        "start": 2.758,
+        "end": 4.632
+      }
     ]
   },
   {
@@ -3705,6 +6703,15 @@
       {
         "after": 6,
         "time": 1.762
+      }
+    ],
+    "learning": [
+      {
+        "term": "free time",
+        "meaning": "自由時間",
+        "text": "free time",
+        "start": 0.89,
+        "end": 1.762
       }
     ]
   },
@@ -3720,6 +6727,15 @@
         "after": 5,
         "time": 1.502
       }
+    ],
+    "learning": [
+      {
+        "term": "mistakes",
+        "meaning": "間違い（複数）",
+        "text": "mistakes",
+        "start": 2.86,
+        "end": 4.608
+      }
     ]
   },
   {
@@ -3733,6 +6749,15 @@
       {
         "after": 7,
         "time": 2.266
+      }
+    ],
+    "learning": [
+      {
+        "term": "closer to",
+        "meaning": "～にもっと近い",
+        "text": "closer to",
+        "start": 0.686,
+        "end": 1.392
       }
     ]
   },
@@ -3748,6 +6773,15 @@
         "after": 6,
         "time": 1.678
       }
+    ],
+    "learning": [
+      {
+        "term": "gotten lost",
+        "meaning": "道に迷った",
+        "text": "gotten lost",
+        "start": 2.4,
+        "end": 4.008
+      }
     ]
   },
   {
@@ -3761,6 +6795,15 @@
       {
         "after": 6,
         "time": 1.785
+      }
+    ],
+    "learning": [
+      {
+        "term": "umbrella",
+        "meaning": "傘",
+        "text": "umbrella",
+        "start": 1.104,
+        "end": 1.785
       }
     ]
   },
@@ -3776,6 +6819,15 @@
         "after": 7,
         "time": 2.105
       }
+    ],
+    "learning": [
+      {
+        "term": "advice",
+        "meaning": "助言",
+        "text": "advice",
+        "start": 1.362,
+        "end": 2.105
+      }
     ]
   },
   {
@@ -3789,6 +6841,15 @@
       {
         "after": 4,
         "time": 1.028
+      }
+    ],
+    "learning": [
+      {
+        "term": "twice",
+        "meaning": "2回",
+        "text": "twice",
+        "start": 1.498,
+        "end": 2.568
       }
     ]
   },
@@ -3804,6 +6865,15 @@
         "after": 5,
         "time": 1.244
       }
+    ],
+    "learning": [
+      {
+        "term": "each other",
+        "meaning": "お互い",
+        "text": "each other",
+        "start": 0.7,
+        "end": 1.244
+      }
     ]
   },
   {
@@ -3817,6 +6887,15 @@
       {
         "after": 3,
         "time": 0.9
+      }
+    ],
+    "learning": [
+      {
+        "term": "yet",
+        "meaning": "もう、すでに（疑問文）",
+        "text": "yet",
+        "start": 1.65,
+        "end": 2.376
       }
     ]
   },
@@ -3832,6 +6911,15 @@
         "after": 3,
         "time": 0.77
       }
+    ],
+    "learning": [
+      {
+        "term": "made everyone laugh",
+        "meaning": "みんなを笑わせた",
+        "text": "made everyone laugh",
+        "start": 0.77,
+        "end": 2.568
+      }
     ]
   },
   {
@@ -3845,6 +6933,22 @@
       {
         "after": 6,
         "time": 1.86
+      }
+    ],
+    "learning": [
+      {
+        "term": "on time",
+        "meaning": "時間どおりに",
+        "text": "on time",
+        "start": 1.212,
+        "end": 1.86
+      },
+      {
+        "term": "depends on",
+        "meaning": "～次第である",
+        "text": "depends on",
+        "start": 1.86,
+        "end": 2.48
       }
     ]
   },
@@ -3860,6 +6964,15 @@
         "after": 3,
         "time": 0.852
       }
+    ],
+    "learning": [
+      {
+        "term": "nobody",
+        "meaning": "誰も～ない",
+        "text": "nobody",
+        "start": 1.04,
+        "end": 1.522
+      }
     ]
   },
   {
@@ -3873,6 +6986,22 @@
       {
         "after": 2,
         "time": 0.662
+      }
+    ],
+    "learning": [
+      {
+        "term": "canceled",
+        "meaning": "中止された",
+        "text": "canceled",
+        "start": 1.754,
+        "end": 2.832
+      },
+      {
+        "term": "it seems",
+        "meaning": "～のようだ",
+        "text": "It seems",
+        "start": 0,
+        "end": 0.662
       }
     ]
   },
@@ -3888,6 +7017,15 @@
         "after": 2,
         "time": 0.71
       }
+    ],
+    "learning": [
+      {
+        "term": "left the window open",
+        "meaning": "窓を開けたままにした",
+        "text": "left the window open",
+        "start": 1.35,
+        "end": 3.096
+      }
     ]
   },
   {
@@ -3901,6 +7039,15 @@
       {
         "after": 3,
         "time": 0.732
+      }
+    ],
+    "learning": [
+      {
+        "term": "turned out",
+        "meaning": "～だとわかった",
+        "text": "turned out",
+        "start": 0.24,
+        "end": 0.732
       }
     ]
   },
@@ -3916,6 +7063,22 @@
         "after": 4,
         "time": 1.528
       }
+    ],
+    "learning": [
+      {
+        "term": "unless",
+        "meaning": "～しない限り",
+        "text": "Unless",
+        "start": 0,
+        "end": 0.526
+      },
+      {
+        "term": "last bus",
+        "meaning": "最終バス",
+        "text": "last bus",
+        "start": 2.27,
+        "end": 3.672
+      }
     ]
   },
   {
@@ -3929,6 +7092,15 @@
       {
         "after": 5,
         "time": 1.328
+      }
+    ],
+    "learning": [
+      {
+        "term": "provided that",
+        "meaning": "～という条件で",
+        "text": "provided that",
+        "start": 1.328,
+        "end": 2.04
       }
     ]
   },
@@ -3944,6 +7116,15 @@
         "after": 4,
         "time": 1.134
       }
+    ],
+    "learning": [
+      {
+        "term": "melts",
+        "meaning": "溶ける",
+        "text": "melts",
+        "start": 1.31,
+        "end": 2.448
+      }
     ]
   },
   {
@@ -3957,6 +7138,15 @@
       {
         "after": 6,
         "time": 1.782
+      }
+    ],
+    "learning": [
+      {
+        "term": "talking with",
+        "meaning": "～と話している",
+        "text": "talking with",
+        "start": 0.544,
+        "end": 1.116
       }
     ]
   },
@@ -3972,6 +7162,15 @@
         "after": 4,
         "time": 1.18
       }
+    ],
+    "learning": [
+      {
+        "term": "look at",
+        "meaning": "～を見る",
+        "text": "Look at",
+        "start": 0,
+        "end": 0.45
+      }
     ]
   },
   {
@@ -3985,6 +7184,15 @@
       {
         "after": 6,
         "time": 2.22
+      }
+    ],
+    "learning": [
+      {
+        "term": "bound for",
+        "meaning": "～行きの",
+        "text": "bound for",
+        "start": 2.398,
+        "end": 2.88
       }
     ]
   },
@@ -4000,6 +7208,15 @@
         "after": 6,
         "time": 1.932
       }
+    ],
+    "learning": [
+      {
+        "term": "during the trip",
+        "meaning": "旅行中に",
+        "text": "during the trip",
+        "start": 1.204,
+        "end": 1.932
+      }
     ]
   },
   {
@@ -4013,6 +7230,15 @@
       {
         "after": 6,
         "time": 2.09
+      }
+    ],
+    "learning": [
+      {
+        "term": "region",
+        "meaning": "地域",
+        "text": "region",
+        "start": 1.6,
+        "end": 2.09
       }
     ]
   },
@@ -4028,6 +7254,15 @@
         "after": 5,
         "time": 1.736
       }
+    ],
+    "learning": [
+      {
+        "term": "written in English",
+        "meaning": "英語で書かれた",
+        "text": "written in English",
+        "start": 0.704,
+        "end": 1.736
+      }
     ]
   },
   {
@@ -4041,6 +7276,22 @@
       {
         "after": 3,
         "time": 1.11
+      }
+    ],
+    "learning": [
+      {
+        "term": "so that",
+        "meaning": "～できるように",
+        "text": "so that",
+        "start": 1.11,
+        "end": 1.454
+      },
+      {
+        "term": "study abroad",
+        "meaning": "留学する",
+        "text": "study abroad",
+        "start": 1.82,
+        "end": 3.264
       }
     ]
   },
@@ -4056,6 +7307,22 @@
         "after": 4,
         "time": 1.03
       }
+    ],
+    "learning": [
+      {
+        "term": "in order to",
+        "meaning": "～するために",
+        "text": "in order to",
+        "start": 1.03,
+        "end": 1.604
+      },
+      {
+        "term": "first train",
+        "meaning": "始発電車",
+        "text": "first train",
+        "start": 2.064,
+        "end": 3.36
+      }
     ]
   },
   {
@@ -4069,6 +7336,15 @@
       {
         "after": 4,
         "time": 1.51
+      }
+    ],
+    "learning": [
+      {
+        "term": "pronunciation",
+        "meaning": "発音",
+        "text": "pronunciation",
+        "start": 2.288,
+        "end": 3.816
       }
     ]
   },
@@ -4084,6 +7360,15 @@
         "after": 5,
         "time": 1.524
       }
+    ],
+    "learning": [
+      {
+        "term": "lift",
+        "meaning": "持ち上げる",
+        "text": "lift",
+        "start": 2.188,
+        "end": 2.502
+      }
     ]
   },
   {
@@ -4097,6 +7382,15 @@
       {
         "after": 6,
         "time": 1.906
+      }
+    ],
+    "learning": [
+      {
+        "term": "story",
+        "meaning": "物語",
+        "text": "story",
+        "start": 1.38,
+        "end": 1.906
       }
     ]
   },
@@ -4112,6 +7406,15 @@
         "after": 4,
         "time": 1.412
       }
+    ],
+    "learning": [
+      {
+        "term": "so fast",
+        "meaning": "とても速く",
+        "text": "so fast",
+        "start": 0.596,
+        "end": 1.412
+      }
     ]
   },
   {
@@ -4125,6 +7428,15 @@
       {
         "after": 4,
         "time": 1.44
+      }
+    ],
+    "learning": [
+      {
+        "term": "language learning",
+        "meaning": "言語学習",
+        "text": "language learning",
+        "start": 2.332,
+        "end": 3.816
       }
     ]
   },
@@ -4140,6 +7452,15 @@
         "after": 5,
         "time": 1.662
       }
+    ],
+    "learning": [
+      {
+        "term": "do your best",
+        "meaning": "最善を尽くす",
+        "text": "do your best",
+        "start": 2.114,
+        "end": 3.312
+      }
     ]
   },
   {
@@ -4153,6 +7474,22 @@
       {
         "after": 5,
         "time": 2.096
+      }
+    ],
+    "learning": [
+      {
+        "term": "not only",
+        "meaning": "～だけでなく",
+        "text": "Not only",
+        "start": 0,
+        "end": 0.68
+      },
+      {
+        "term": "fixed the mistake",
+        "meaning": "間違いを修正した",
+        "text": "fixed the mistake",
+        "start": 2.872,
+        "end": 4.872
       }
     ]
   },
@@ -4168,6 +7505,15 @@
         "after": 3,
         "time": 0.896
       }
+    ],
+    "learning": [
+      {
+        "term": "entrance exam",
+        "meaning": "入学試験",
+        "text": "entrance exam",
+        "start": 1.76,
+        "end": 3.24
+      }
     ]
   },
   {
@@ -4181,6 +7527,15 @@
       {
         "after": 4,
         "time": 1.202
+      }
+    ],
+    "learning": [
+      {
+        "term": "escaped",
+        "meaning": "逃げた",
+        "text": "escaped",
+        "start": 1.418,
+        "end": 1.956
       }
     ]
   },
@@ -4196,6 +7551,15 @@
         "after": 3,
         "time": 0.77
       }
+    ],
+    "learning": [
+      {
+        "term": "trouble",
+        "meaning": "迷惑、面倒",
+        "text": "trouble",
+        "start": 2.098,
+        "end": 3.024
+      }
     ]
   },
   {
@@ -4209,6 +7573,15 @@
       {
         "after": 2,
         "time": 0.79
+      }
+    ],
+    "learning": [
+      {
+        "term": "appointment",
+        "meaning": "約束、予約",
+        "text": "appointment",
+        "start": 1.828,
+        "end": 2.952
       }
     ]
   },
@@ -4224,6 +7597,15 @@
         "after": 4,
         "time": 1.01
       }
+    ],
+    "learning": [
+      {
+        "term": "by himself",
+        "meaning": "彼一人で",
+        "text": "by himself",
+        "start": 1.6,
+        "end": 2.952
+      }
     ]
   },
   {
@@ -4237,6 +7619,15 @@
       {
         "after": 5,
         "time": 1.488
+      }
+    ],
+    "learning": [
+      {
+        "term": "warm enough",
+        "meaning": "十分に暖かい",
+        "text": "warm enough",
+        "start": 0.854,
+        "end": 1.488
       }
     ]
   },
@@ -4252,6 +7643,15 @@
         "after": 4,
         "time": 1.54
       }
+    ],
+    "learning": [
+      {
+        "term": "slowly enough",
+        "meaning": "十分にゆっくりと",
+        "text": "slowly enough",
+        "start": 0.68,
+        "end": 1.54
+      }
     ]
   },
   {
@@ -4265,6 +7665,15 @@
       {
         "after": 5,
         "time": 1.422
+      }
+    ],
+    "learning": [
+      {
+        "term": "carry",
+        "meaning": "運ぶ",
+        "text": "carry",
+        "start": 1.858,
+        "end": 2.832
       }
     ]
   },
@@ -4280,6 +7689,15 @@
         "after": 4,
         "time": 1.02
       }
+    ],
+    "learning": [
+      {
+        "term": "sign",
+        "meaning": "標識",
+        "text": "sign",
+        "start": 1.508,
+        "end": 2.52
+      }
     ]
   },
   {
@@ -4293,6 +7711,15 @@
       {
         "after": 4,
         "time": 1.192
+      }
+    ],
+    "learning": [
+      {
+        "term": "too busy",
+        "meaning": "忙しすぎる",
+        "text": "too busy",
+        "start": 0.5,
+        "end": 1.192
       }
     ]
   },
@@ -4308,6 +7735,15 @@
         "after": 3,
         "time": 0.796
       }
+    ],
+    "learning": [
+      {
+        "term": "had better",
+        "meaning": "～したほうがいい",
+        "text": "had better",
+        "start": 0.23,
+        "end": 0.796
+      }
     ]
   },
   {
@@ -4321,6 +7757,15 @@
       {
         "after": 4,
         "time": 1.44
+      }
+    ],
+    "learning": [
+      {
+        "term": "cannot help doing",
+        "meaning": "～せずにはいられない",
+        "text": "cannot help laughing",
+        "start": 0.204,
+        "end": 1.44
       }
     ]
   },
@@ -4336,6 +7781,15 @@
         "after": 7,
         "time": 1.998
       }
+    ],
+    "learning": [
+      {
+        "term": "be supposed to",
+        "meaning": "～することになっている",
+        "text": "are supposed to",
+        "start": 0.23,
+        "end": 0.96
+      }
     ]
   },
   {
@@ -4349,6 +7803,15 @@
       {
         "after": 6,
         "time": 2.15
+      }
+    ],
+    "learning": [
+      {
+        "term": "highest mountain",
+        "meaning": "最も高い山",
+        "text": "highest mountain",
+        "start": 1.21,
+        "end": 2.15
       }
     ]
   },
@@ -4364,6 +7827,15 @@
         "after": 6,
         "time": 2.05
       }
+    ],
+    "learning": [
+      {
+        "term": "most difficult",
+        "meaning": "最も難しい",
+        "text": "most difficult",
+        "start": 0.64,
+        "end": 1.506
+      }
     ]
   },
   {
@@ -4377,6 +7849,15 @@
       {
         "after": 8,
         "time": 2.198
+      }
+    ],
+    "learning": [
+      {
+        "term": "busiest day",
+        "meaning": "最も忙しい日",
+        "text": "busiest day",
+        "start": 0.91,
+        "end": 1.69
       }
     ]
   },
@@ -4392,6 +7873,15 @@
         "after": 5,
         "time": 1.731
       }
+    ],
+    "learning": [
+      {
+        "term": "even if",
+        "meaning": "たとえ～でも",
+        "text": "Even if",
+        "start": 0,
+        "end": 0.498
+      }
     ]
   },
   {
@@ -4405,6 +7895,15 @@
       {
         "after": 4,
         "time": 1.64
+      }
+    ],
+    "learning": [
+      {
+        "term": "jar",
+        "meaning": "瓶",
+        "text": "jar",
+        "start": 2.786,
+        "end": 3.72
       }
     ]
   },
@@ -4420,6 +7919,15 @@
         "after": 4,
         "time": 1.605
       }
+    ],
+    "learning": [
+      {
+        "term": "celebrate",
+        "meaning": "祝う",
+        "text": "celebrate",
+        "start": 1.964,
+        "end": 2.61
+      }
     ]
   },
   {
@@ -4433,6 +7941,15 @@
       {
         "after": 6,
         "time": 1.528
+      }
+    ],
+    "learning": [
+      {
+        "term": "take care of",
+        "meaning": "～を大切にする、世話をする",
+        "text": "take care of",
+        "start": 0.414,
+        "end": 1.034
       }
     ]
   },
@@ -4448,6 +7965,15 @@
         "after": 6,
         "time": 1.78
       }
+    ],
+    "learning": [
+      {
+        "term": "make up one's mind",
+        "meaning": "決心する",
+        "text": "made up his mind",
+        "start": 0.76,
+        "end": 1.78
+      }
     ]
   },
   {
@@ -4461,6 +7987,15 @@
       {
         "after": 5,
         "time": 1.214
+      }
+    ],
+    "learning": [
+      {
+        "term": "do our best",
+        "meaning": "私たちの最善を尽くす",
+        "text": "do our best",
+        "start": 0.41,
+        "end": 1.214
       }
     ]
   },
@@ -4476,6 +8011,15 @@
         "after": 4,
         "time": 1.144
       }
+    ],
+    "learning": [
+      {
+        "term": "all of a sudden",
+        "meaning": "突然",
+        "text": "All of a sudden",
+        "start": 0,
+        "end": 1.144
+      }
     ]
   },
   {
@@ -4490,6 +8034,15 @@
         "after": 3,
         "time": 0.88
       }
+    ],
+    "learning": [
+      {
+        "term": "by the way",
+        "meaning": "ところで",
+        "text": "By the way",
+        "start": 0,
+        "end": 0.88
+      }
     ]
   },
   {
@@ -4503,6 +8056,15 @@
       {
         "after": 3,
         "time": 0.85
+      }
+    ],
+    "learning": [
+      {
+        "term": "in the end",
+        "meaning": "結局",
+        "text": "In the end",
+        "start": 0,
+        "end": 0.85
       }
     ]
   },
@@ -4519,6 +8081,15 @@
         "after": 4,
         "time": 1.28
       }
+    ],
+    "learning": [
+      {
+        "term": "from time to time",
+        "meaning": "ときどき",
+        "text": "from time to time",
+        "start": 1.28,
+        "end": 2.88
+      }
     ]
   },
   {
@@ -4532,6 +8103,15 @@
       {
         "after": 5,
         "time": 1.392
+      }
+    ],
+    "learning": [
+      {
+        "term": "just in time",
+        "meaning": "ぎりぎり間に合って",
+        "text": "just in time",
+        "start": 1.392,
+        "end": 2.152
       }
     ]
   },
@@ -4547,6 +8127,15 @@
         "after": 3,
         "time": 1.237
       }
+    ],
+    "learning": [
+      {
+        "term": "to my surprise",
+        "meaning": "驚いたことに",
+        "text": "To my surprise",
+        "start": 0,
+        "end": 1.237
+      }
     ]
   },
   {
@@ -4561,6 +8150,15 @@
         "after": 5,
         "time": 1.316
       }
+    ],
+    "learning": [
+      {
+        "term": "put off",
+        "meaning": "延期する",
+        "text": "put off",
+        "start": 0.836,
+        "end": 1.316
+      }
     ]
   },
   {
@@ -4572,8 +8170,17 @@
     "explanation": "be good at は「〜が得意」。at に続く動作は fixing です。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.134
+        "after": 5,
+        "time": 1.265
+      }
+    ],
+    "learning": [
+      {
+        "term": "be good at",
+        "meaning": "～が得意だ",
+        "text": "is good at",
+        "start": 0.774,
+        "end": 1.265
       }
     ]
   },
@@ -4586,8 +8193,17 @@
     "explanation": "be tired of は「〜にうんざりしている」。of の直後は hearing です。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.766
+        "after": 4,
+        "time": 0.888
+      }
+    ],
+    "learning": [
+      {
+        "term": "be tired of",
+        "meaning": "～にうんざりしている",
+        "text": "am tired of",
+        "start": 0.18,
+        "end": 0.888
       }
     ]
   },
@@ -4600,8 +8216,24 @@
     "explanation": "be proud of は「〜を誇りに思う」。of が誇りに思う対象を導きます。",
     "phraseBreaks": [
       {
-        "after": 3,
-        "time": 0.786
+        "after": 4,
+        "time": 0.9
+      }
+    ],
+    "learning": [
+      {
+        "term": "be proud of",
+        "meaning": "～を誇りに思う",
+        "text": "is proud of",
+        "start": 0.28,
+        "end": 0.9
+      },
+      {
+        "term": "achievement",
+        "meaning": "成果、功績",
+        "text": "achievement",
+        "start": 1.518,
+        "end": 2.712
       }
     ]
   },
@@ -4614,8 +8246,24 @@
     "explanation": "be famous for は「〜で有名」。for の後ろが有名な理由です。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.39
+        "after": 5,
+        "time": 1.53
+      }
+    ],
+    "learning": [
+      {
+        "term": "be famous for",
+        "meaning": "～で有名だ",
+        "text": "is famous for",
+        "start": 0.766,
+        "end": 1.53
+      },
+      {
+        "term": "brass band",
+        "meaning": "吹奏楽団",
+        "text": "brass band",
+        "start": 1.736,
+        "end": 3.024
       }
     ]
   },
@@ -4628,8 +8276,17 @@
     "explanation": "different from は「〜と違う」。mine は my answer を指します。",
     "phraseBreaks": [
       {
-        "after": 4,
-        "time": 1.306
+        "after": 2,
+        "time": 0.67
+      }
+    ],
+    "learning": [
+      {
+        "term": "be different from",
+        "meaning": "～と異なる",
+        "text": "is different from",
+        "start": 0.67,
+        "end": 1.56
       }
     ]
   },
@@ -4645,6 +8302,15 @@
         "after": 6,
         "time": 1.617
       }
+    ],
+    "learning": [
+      {
+        "term": "phone number",
+        "meaning": "電話番号",
+        "text": "phone number",
+        "start": 0.784,
+        "end": 1.617
+      }
     ]
   },
   {
@@ -4658,6 +8324,15 @@
       {
         "after": 6,
         "time": 1.632
+      }
+    ],
+    "learning": [
+      {
+        "term": "go hiking",
+        "meaning": "ハイキングに行く",
+        "text": "go hiking",
+        "start": 2.034,
+        "end": 3.24
       }
     ]
   },
@@ -4673,6 +8348,15 @@
         "after": 5,
         "time": 1.518
       }
+    ],
+    "learning": [
+      {
+        "term": "looking out of",
+        "meaning": "～から外を見て",
+        "text": "Looking out of",
+        "start": 0,
+        "end": 0.77
+      }
     ]
   },
   {
@@ -4686,6 +8370,22 @@
       {
         "after": 4,
         "time": 1.568
+      }
+    ],
+    "learning": [
+      {
+        "term": "wallet",
+        "meaning": "財布",
+        "text": "wallet",
+        "start": 1.032,
+        "end": 1.568
+      },
+      {
+        "term": "police station",
+        "meaning": "警察署",
+        "text": "police station",
+        "start": 2.3,
+        "end": 3.792
       }
     ]
   },
@@ -4701,6 +8401,15 @@
         "after": 4,
         "time": 0.96
       }
+    ],
+    "learning": [
+      {
+        "term": "mystery",
+        "meaning": "謎",
+        "text": "mystery",
+        "start": 1.52,
+        "end": 2.664
+      }
     ]
   },
   {
@@ -4714,6 +8423,15 @@
       {
         "after": 3,
         "time": 0.75
+      }
+    ],
+    "learning": [
+      {
+        "term": "received",
+        "meaning": "受け取った",
+        "text": "received",
+        "start": 1.47,
+        "end": 1.97
       }
     ]
   },
@@ -4729,6 +8447,15 @@
         "after": 2,
         "time": 0.658
       }
+    ],
+    "learning": [
+      {
+        "term": "running late",
+        "meaning": "遅れている",
+        "text": "running late",
+        "start": 1.45,
+        "end": 2.616
+      }
     ]
   },
   {
@@ -4742,6 +8469,15 @@
       {
         "after": 2,
         "time": 0.706
+      }
+    ],
+    "learning": [
+      {
+        "term": "happened",
+        "meaning": "起こった（ここでは「たまたま～した」）",
+        "text": "happened",
+        "start": 0.21,
+        "end": 0.706
       }
     ]
   },
@@ -4757,6 +8493,15 @@
         "after": 5,
         "time": 1.52
       }
+    ],
+    "learning": [
+      {
+        "term": "automatically",
+        "meaning": "自動的に",
+        "text": "automatically",
+        "start": 2.538,
+        "end": 3.888
+      }
     ]
   },
   {
@@ -4770,6 +8515,22 @@
       {
         "after": 6,
         "time": 2.005
+      }
+    ],
+    "learning": [
+      {
+        "term": "as long as",
+        "meaning": "～する限り",
+        "text": "As long as",
+        "start": 0,
+        "end": 0.732
+      },
+      {
+        "term": "keep practicing",
+        "meaning": "練習を続ける",
+        "text": "keep practicing",
+        "start": 0.86,
+        "end": 2.005
       }
     ]
   },
@@ -4785,6 +8546,15 @@
         "after": 6,
         "time": 1.822
       }
+    ],
+    "learning": [
+      {
+        "term": "carrying",
+        "meaning": "持っている",
+        "text": "carrying",
+        "start": 0.636,
+        "end": 1.11
+      }
     ]
   },
   {
@@ -4798,6 +8568,15 @@
       {
         "after": 5,
         "time": 1.972
+      }
+    ],
+    "learning": [
+      {
+        "term": "be quiet",
+        "meaning": "静かにする",
+        "text": "be quiet",
+        "start": 2.224,
+        "end": 3.312
       }
     ]
   },
@@ -4814,6 +8593,15 @@
         "after": 5,
         "time": 1.396
       }
+    ],
+    "learning": [
+      {
+        "term": "bakery",
+        "meaning": "パン屋",
+        "text": "bakery",
+        "start": 0.83,
+        "end": 1.396
+      }
     ]
   },
   {
@@ -4827,6 +8615,22 @@
       {
         "after": 4,
         "time": 1.024
+      }
+    ],
+    "learning": [
+      {
+        "term": "so that",
+        "meaning": "～できるように",
+        "text": "so that",
+        "start": 1.024,
+        "end": 1.392
+      },
+      {
+        "term": "get lost",
+        "meaning": "道に迷う",
+        "text": "get lost",
+        "start": 1.96,
+        "end": 3.144
       }
     ]
   },
@@ -4842,6 +8646,15 @@
         "after": 6,
         "time": 2.082
       }
+    ],
+    "learning": [
+      {
+        "term": "ready",
+        "meaning": "準備ができている",
+        "text": "ready",
+        "start": 2.254,
+        "end": 3.144
+      }
     ]
   },
   {
@@ -4855,6 +8668,22 @@
       {
         "after": 7,
         "time": 2.45
+      }
+    ],
+    "learning": [
+      {
+        "term": "not only",
+        "meaning": "～だけでなく",
+        "text": "Not only",
+        "start": 0,
+        "end": 0.7
+      },
+      {
+        "term": "but also",
+        "meaning": "さらに～も",
+        "text": "but also",
+        "start": 1.182,
+        "end": 1.73
       }
     ]
   },
@@ -4870,6 +8699,15 @@
         "after": 5,
         "time": 1.63
       }
+    ],
+    "learning": [
+      {
+        "term": "boring",
+        "meaning": "退屈な",
+        "text": "boring",
+        "start": 1.09,
+        "end": 1.63
+      }
     ]
   },
   {
@@ -4883,6 +8721,15 @@
       {
         "after": 6,
         "time": 1.436
+      }
+    ],
+    "learning": [
+      {
+        "term": "froze",
+        "meaning": "凍った",
+        "text": "froze",
+        "start": 1.98,
+        "end": 3.144
       }
     ]
   },
@@ -4898,6 +8745,22 @@
         "after": 6,
         "time": 1.64
       }
+    ],
+    "learning": [
+      {
+        "term": "delicious",
+        "meaning": "おいしい",
+        "text": "delicious",
+        "start": 1.882,
+        "end": 3.144
+      },
+      {
+        "term": "baked",
+        "meaning": "焼かれた",
+        "text": "baked",
+        "start": 0.576,
+        "end": 0.896
+      }
     ]
   },
   {
@@ -4911,6 +8774,15 @@
       {
         "after": 6,
         "time": 2.0
+      }
+    ],
+    "learning": [
+      {
+        "term": "interview",
+        "meaning": "面接、インタビュー",
+        "text": "interview",
+        "start": 1.52,
+        "end": 2.0
       }
     ]
   },
@@ -4926,6 +8798,15 @@
         "after": 5,
         "time": 1.448
       }
+    ],
+    "learning": [
+      {
+        "term": "five hundred",
+        "meaning": "500",
+        "text": "five hundred",
+        "start": 1.836,
+        "end": 2.572
+      }
     ]
   },
   {
@@ -4939,6 +8820,15 @@
       {
         "after": 4,
         "time": 1.336
+      }
+    ],
+    "learning": [
+      {
+        "term": "last bus",
+        "meaning": "最終バス",
+        "text": "last bus",
+        "start": 1.878,
+        "end": 3.288
       }
     ]
   },
@@ -4954,6 +8844,15 @@
         "after": 5,
         "time": 1.722
       }
+    ],
+    "learning": [
+      {
+        "term": "alone",
+        "meaning": "一人で",
+        "text": "alone",
+        "start": 2.506,
+        "end": 3.48
+      }
     ]
   },
   {
@@ -4967,6 +8866,15 @@
       {
         "after": 4,
         "time": 1.52
+      }
+    ],
+    "learning": [
+      {
+        "term": "softly",
+        "meaning": "小さな声で",
+        "text": "softly",
+        "start": 0.924,
+        "end": 1.52
       }
     ]
   },
@@ -4982,6 +8890,15 @@
         "after": 7,
         "time": 2.274
       }
+    ],
+    "learning": [
+      {
+        "term": "weather forecast",
+        "meaning": "天気予報",
+        "text": "weather forecast",
+        "start": 1.07,
+        "end": 2.274
+      }
     ]
   },
   {
@@ -4995,6 +8912,22 @@
       {
         "after": 7,
         "time": 2.138
+      }
+    ],
+    "learning": [
+      {
+        "term": "on time",
+        "meaning": "時間どおりに",
+        "text": "on time",
+        "start": 3.058,
+        "end": 4.656
+      },
+      {
+        "term": "earlier train",
+        "meaning": "もっと早い電車",
+        "text": "earlier train",
+        "start": 1.15,
+        "end": 2.138
       }
     ]
   },
@@ -5010,6 +8943,15 @@
         "after": 3,
         "time": 0.836
       }
+    ],
+    "learning": [
+      {
+        "term": "mentor",
+        "meaning": "指導者",
+        "text": "mentor",
+        "start": 1.968,
+        "end": 3.096
+      }
     ]
   },
   {
@@ -5023,6 +8965,15 @@
       {
         "after": 2,
         "time": 0.708
+      }
+    ],
+    "learning": [
+      {
+        "term": "misunderstood",
+        "meaning": "誤解した",
+        "text": "misunderstood",
+        "start": 0.954,
+        "end": 1.84
       }
     ]
   },
@@ -5038,6 +8989,15 @@
         "after": 4,
         "time": 1.11
       }
+    ],
+    "learning": [
+      {
+        "term": "since",
+        "meaning": "～以来",
+        "text": "since",
+        "start": 1.11,
+        "end": 1.444
+      }
     ]
   },
   {
@@ -5051,6 +9011,15 @@
       {
         "after": 3,
         "time": 0.806
+      }
+    ],
+    "learning": [
+      {
+        "term": "recently",
+        "meaning": "最近",
+        "text": "recently",
+        "start": 1.58,
+        "end": 2.712
       }
     ]
   },
@@ -5066,6 +9035,15 @@
         "after": 4,
         "time": 1.13
       }
+    ],
+    "learning": [
+      {
+        "term": "online",
+        "meaning": "オンラインで",
+        "text": "online",
+        "start": 2.166,
+        "end": 3.264
+      }
     ]
   },
   {
@@ -5079,6 +9057,15 @@
       {
         "after": 4,
         "time": 1.03
+      }
+    ],
+    "learning": [
+      {
+        "term": "changed my plan",
+        "meaning": "計画を変えた",
+        "text": "changed my plan",
+        "start": 1.374,
+        "end": 3.0
       }
     ]
   }

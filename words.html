@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>単語・フレーズ | English Dictation Studio</title>
+    <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body>
+    <a href="#main" class="skip-link">本文へ移動</a>
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <span class="brand" lang="en"><svg class="icon" aria-hidden="true"><use href="icons.svg#sound"/></svg>English Dictation Studio</span>
+            <nav aria-label="メイン">
+                <a href="index.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#home"/></svg>ホーム</a>
+                <a href="words.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>単語・フレーズ</a>
+                <a href="grammar-quiz.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>文法チェック</a>
+                <a href="markdown-viewer.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#books"/></svg>学習資料</a>
+            </nav>
+        </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1">
+        <p id="save-notice" class="save-notice" role="status" hidden></p>
+        <p id="word-loading" class="panel" role="status">単語・フレーズを読み込んでいます…</p>
+        <section id="catalog" class="word-stack" hidden>
+            <div class="word-bar">
+                <h1 id="word-heading" tabindex="-1">単語・フレーズ</h1>
+                <button id="hide-meaning" type="button" class="ghost-btn" aria-pressed="false">訳を隠す</button>
+            </div>
+            <form id="filters" class="panel word-stack" role="search">
+                <input type="search" id="search" aria-label="英語・日本語で検索" placeholder="英語・日本語で検索" autocomplete="off" autocapitalize="off">
+                <div class="filter-row">
+                    <select id="kind" aria-label="種類">
+                        <option value="">全種類</option>
+                        <option value="word">単語</option>
+                        <option value="phrase">フレーズ</option>
+                    </select>
+                    <select id="filter" aria-label="学習状況">
+                        <option value="">すべて</option>
+                        <option value="due">今日の復習</option>
+                        <option value="saved">保存済み</option>
+                        <option value="hard">まだ難しい</option>
+                        <option value="known">覚えた</option>
+                    </select>
+                </div>
+                <details id="more-filters">
+                    <summary>例文の難易度・文法で絞る</summary>
+                    <div class="filter-row">
+                        <select id="level" aria-label="例文の難易度">
+                            <option value="">全難易度</option>
+                            <option value="easy">やさしめ</option>
+                            <option value="medium">標準</option>
+                            <option value="hard">チャレンジ</option>
+                        </select>
+                        <div class="setting-item">
+                            <div class="long-choice">
+                                <select id="category" aria-label="文法カテゴリ"><option value="">全文法</option></select>
+                                <span aria-hidden="true" id="category-value"></span>
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </form>
+            <div class="word-bar">
+                <h2 id="match-count" aria-live="polite" aria-atomic="true"></h2>
+                <button id="clear-filters" class="ghost-btn" type="button" hidden>条件をクリア</button>
+            </div>
+            <p id="list-note" role="status" class="help"></p>
+            <div id="word-list"></div>
+            <button type="button" id="more-words" class="secondary-btn" hidden>続きを表示</button>
+            <p class="help">保存と自己評価はこのブラウザに記録します。音声は例文中の発音です。</p>
+        </section>
+        <section id="word-detail" class="word-stack" hidden>
+            <div class="word-bar">
+                <a id="list-back" class="resource-link ghost-btn" href="words.html">一覧に戻る</a>
+                <a id="resume-lesson" class="resource-link secondary-btn" hidden>元の問題に戻る</a>
+                <span id="position" class="help"></span>
+            </div>
+            <div class="panel word-stack">
+                <div class="word-bar">
+                    <h1 id="term" tabindex="-1" lang="en"></h1>
+                    <button id="word-save" class="ghost-btn" type="button"></button>
+                </div>
+                <p id="meaning" class="answer-replay-text"></p>
+                <p class="help" id="spoken-form"></p>
+                <div class="word-actions">
+                    <button id="listen-word" type="button" class="secondary-btn">表現を聞く</button>
+                    <button id="listen-example" type="button" class="secondary-btn">例文を聞く</button>
+                </div>
+                <div class="playback-controls">
+                    <select id="playback-speed" aria-label="再生速度">
+                        <option value="0.75">0.75倍速</option>
+                        <option value="0.9">0.9倍速</option>
+                        <option value="1" selected>1倍速</option>
+                    </select>
+                    <button id="repeat-btn" type="button" class="ghost-btn" aria-pressed="false">反復オフ</button>
+                    <button id="stop-btn" type="button" class="ghost-btn">停止</button>
+                </div>
+                <p id="detail-note" class="help" role="status"></p>
+                <button id="test-word" type="button" class="primary-btn">英語を隠して書き取る</button>
+                <form id="word-test" class="word-stack" hidden>
+                    <label for="word-input">聞こえた英語を例文の形で入力</label>
+                    <input id="word-input" lang="en" type="text" autocorrect="off" autocapitalize="off" spellcheck="false" autocomplete="off" enterkeyhint="done">
+                    <div class="word-actions">
+                        <button type="submit" id="check-word" class="primary-btn" disabled>答え合わせ</button>
+                        <button id="reveal-word" type="button" class="ghost-btn">答えを見る</button>
+                    </div>
+                </form>
+                <p id="test-result" tabindex="-1" role="status"></p>
+                <div id="example-panel" class="word-stack">
+                    <div class="word-bar">
+                        <h2>例文</h2>
+                        <select id="example-choice" aria-label="例文を選択"></select>
+                    </div>
+                    <div class="word-example word-stack">
+                        <p id="example-text" lang="en" class="answer-replay-text"></p>
+                        <p id="example-ja"></p>
+                        <p class="help" id="example-info"></p>
+                    </div>
+                    <a id="dictate" class="resource-link secondary-btn">この例文を全文書き取り</a>
+                </div>
+                <div id="word-rating" class="word-stack">
+                    <div class="word-actions">
+                        <button id="hard" type="button" class="ghost-btn">まだ難しい</button>
+                        <button id="known" type="button" class="ghost-btn">覚えた</button>
+                    </div>
+                    <p class="help" role="status" id="rating-note"></p>
+                    <button type="button" id="next-word" class="secondary-btn">次の表現へ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="wrap site-info">
+        <a href="https://github.com/Ryuya-dot-com/EnglishDictation/commits/main/">更新履歴</a>
+        <a href="https://github.com/Ryuya-dot-com/EnglishDictation/issues">不具合の報告（GitHub・公開）</a>
+    </footer>
+    <script src="learning-tools.js?v=8"></script>
+    <script src="words.js?v=8"></script>
+</body>
+</html>

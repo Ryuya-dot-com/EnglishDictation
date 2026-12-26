@@ -11,6 +11,8 @@ const questionsPath = path.join(rootDir, "questions.json");
 
 const questions = JSON.parse(fs.readFileSync(questionsPath, "utf8"));
 const issues = [];
+const meanings = new Map();
+const ids = new Set();
 
 questions.forEach((question, index) => {
     const label = `Question ${index + 1}`;
@@ -39,6 +41,36 @@ questions.forEach((question, index) => {
     const id = question.id || `q-${index + 1}`;
     if (!fs.existsSync(path.join(rootDir, "audio", `${id}.mp3`))) issues.push(`${label}: missing audio.`);
 
+    if (ids.has(id)) issues.push(label + ": duplicate question ID.");
+    ids.add(id);
+    if (!Array.isArray(question.learning) || !question.learning.length) {
+        issues.push(label + ": missing vocabulary.");
+        return;
+    }
+    const terms = new Set();
+    for (const { term, meaning, text, start, end } of question.learning) {
+        if (![term, meaning, text].every(s => typeof s === "string" && s.trim() && s.trim() === s)
+            || terms.has(term) || (meanings.has(term) && meanings.get(term) !== meaning)) {
+            issues.push(label + ": ambiguous or missing vocabulary entry " + term);
+            continue;
+        }
+        terms.add(term);
+        meanings.set(term, meaning);
+        const position = question.en.indexOf(text);
+        if (position < 0 || countWholeWordMatches(question.en, text) !== 1 ||
+            !Number.isFinite(start) || !Number.isFinite(end) || start < 0 || end <= start) {
+            issues.push(label + ": invalid text or audio segment for " + term);
+            continue;
+        }
+        const before = question.en.slice(0, position).split(" ").length - 1;
+        const after = before + text.split(" ").length;
+        for (const point of question.phraseBreaks || []) {
+            if (point.after <= before ? point.time > start : point.after < after || point.time < end) {
+                issues.push(label + ": practice boundary cuts through " + text);
+            }
+        }
+    }
+
     const matchCount = countWholeWordMatches(question.en, question.blankWord);
     const blankOccurrence = Number.isInteger(question.blankOccurrence) ? question.blankOccurrence : 1;
 
@@ -62,7 +94,7 @@ if (issues.length > 0) {
     });
     process.exitCode = 1;
 } else {
-    console.log(`Validated ${questions.length} questions. No issues found.`);
+    console.log(`Validated ${questions.length} questions and ${meanings.size} vocabulary entries. No issues found.`);
 }
 
 function countWholeWordMatches(text, word) {

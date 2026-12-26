@@ -27,9 +27,14 @@ function page(html, script, storage = new Map()) {
                 removeItem: key => storage.delete(key)
             } },
         Audio: class { play() { return Promise.resolve(); } pause() {} addEventListener() {} },
-        Blob, TextEncoder, URLSearchParams, data
+        OfflineAudioContext: class {
+            decodeAudioData() { return { sampleRate: 24000, getChannelData: () => new Float32Array(120000) }; }
+        },
+        fetch: async () => ({ ok: true, arrayBuffer: () => new ArrayBuffer(0) }),
+        Blob, TextEncoder, URL, URLSearchParams, data
     });
     vm.runInContext(read("progress.js"), app);
+    if (script === "script.js") vm.runInContext(read("learning-tools.js"), app);
     vm.runInContext(read(script), app);
     return { run: code => vm.runInContext(code, app), nodes };
 }
@@ -108,6 +113,9 @@ assert.equal(run("studyHistory[0].finalAccuracy"), 60);
 assert.equal(nodes["res-final-accuracy"].textContent, "60%");
 assert.equal(nodes["res-independent-accuracy"].textContent, "40%");
 assert.equal(run("lessonProgress.offer()"), false);
+assert.equal(run("results[1].needsReview"), false);
+assert.equal(run("wordDue(results[1].question.learning[0].term)"), true);
+assert.equal(run("wordDue(results[0].question.learning[0].term)"), false);
 assert.equal(run("studyHistory[0].totalMistakes"), 1);
 assert.equal(run("mistakeBank.length"), 3);
 assert.equal(run("comparableSession({sessionMode:'practice'}, studyHistory[0])"), false);
@@ -130,7 +138,9 @@ const trial = listening(storage);
 trial.nodes["trial-btn"].click();
 await new Promise(resolve => setImmediate(resolve));
 assert.equal(trial.run("playQueue.length"), 3);
-assert.equal(trial.run("settings.type"), "blank");
+assert.equal(trial.run("playQueue.map(q => formatFor(q).type).join()"), "word,phrase,sentence");
+assert.equal(trial.run("playQueue.map(getTargetText).join()"), "soccer,after school,I enjoy playing tennis after school.");
+assert.equal(trial.nodes["live-feedback"].textContent, "");
 assert.equal(trial.run("settings.speed"), 0.75);
 const queue = trial.run("playQueue.map(q => q.id).join()");
 const field = trial.nodes["type-input"];
@@ -158,7 +168,7 @@ const draft = resume();
 assert.equal(draft.nodes["type-input"].value, "draft");
 assert.equal(draft.nodes["en-hint"].textContent, trial.nodes["en-hint"].textContent);
 assert.equal(draft.run("currentQuestionState.audioPlays"), 1);
-draft.nodes["type-input"].value = draft.run("playQueue[0].blankWord");
+draft.nodes["type-input"].value = draft.run("getTargetText(playQueue[0])");
 draft.nodes["type-input"].input({isComposing: true});
 assert.equal(draft.run("results.length"), 0);
 draft.nodes["type-input"].compositionend({});
@@ -182,16 +192,17 @@ for (let i = 0; i < 3; i++) {
     practice.nodes["reveal-confirm"].click();
     practice.nodes["next-btn"].click();
 }
-assert.equal(practice.run("mistakeBank.every(e => e.type === 'blank' && e.speed === 0.75)"), true);
+assert.equal(practice.run("mistakeBank.length === 3 && mistakeBank.every(e => e.type === settings.review[e.questionId].type && e.speed === 0.75)"), true);
 practice.nodes["retry-missed-btn"].click();
 assert.equal(practice.nodes["review-dialog"].open, true);
-assert.match(practice.nodes["review-options"].textContent, /穴埋め（0.75倍速）　3問/);
+assert.match(practice.nodes["review-options"].textContent, /単語（0.75倍速）　1問/);
 practice.nodes["review-full"].onclick();
 assert.equal(practice.run("settings.type"), "sentence");
 assert.equal(practice.run("settings.speed"), 0.75);
 practice.run("offerReview(getQuickReviewEntries('today-3').map(e => ({ ...e, question: questionLookup.get(e.questionId) })), settings)");
 practice.nodes["review-start"].onclick();
-assert.equal(practice.run("settings.type"), "blank");
+assert.equal(practice.run("formatFor(allQuestions[17]).type"), "word");
+assert.equal(practice.run("formatFor(allQuestions[14]).type"), "phrase");
 assert.equal(practice.run("settings.speed"), 0.75);
 practice.run(`beginReview([
     { question: allQuestions[0], type: "sentence", speed: 1 },
@@ -201,6 +212,42 @@ assert.equal(practice.run("getTargetText(playQueue[0])"), data[0].en);
 assert.equal(practice.run("getTargetText(playQueue[1])"), data[1].blankWord);
 assert.equal(practice.run("formatFor(playQueue[1]).speed"), 0.75);
 assert.equal(practice.run("reviewFormat({question: allQuestions[0]}).type"), "blank");
+
+// Vocabulary state is shared across examples, independent of listening grades.
+const records = new Map();
+const vocabulary = listening(records);
+vocabulary.run("changeWord('look forward to', 'save', 'q-188')");
+const again = listening(records);
+assert.equal(again.run("wordRecord('look forward to').id"), "q-188");
+assert.equal(again.run("wordDue('look forward to')"), true);
+again.run("changeWord('look forward to', 'known', 'q-41')");
+assert.equal(again.run("wordDue('look forward to')"), false);
+assert.equal(again.run("wordRecord('look forward to').saved"), true);
+again.run("changeWord('look forward to', 'suggest', 'q-188')");
+assert.equal(again.run("wordDue('look forward to')"), false);
+again.run("const now = Date.now(); Date.now = () => now + 7 * 86400000");
+assert.equal(again.run("wordDue('look forward to')"), true);
+again.run("changeWord('soccer', 'hard', 'q-18')");
+assert.equal(again.run("wordDue('soccer')"), true);
+assert.equal(again.run("mistakeBank.length"), 0);
+denied.run("changeWord('soccer', 'save', 'q-18')");
+assert.equal(denied.run("wordRecord('soccer').saved"), true);
+
+// Linked examples leave the unfinished lesson's state intact, even at completion.
+const linked = listening(storage);
+const checkpoint = storage.get("english-dictation-progress-listening-v1");
+assert.ok(checkpoint);
+linked.run("linkedWordUrl = wordLink(allQuestions[40], allQuestions[40].learning[0]); startSession([allQuestions[40]])");
+assert.equal(linked.run("currentQuestionState.audioPlays"), 0);
+await linked.run("playAudio()");
+linked.nodes["type-input"].value = data[40].en;
+linked.nodes["type-input"].input({});
+assert.match(linked.nodes["feedback-words"].innerHTML, /look forward to/);
+await linked.run("playAudio({kind:'chunk', chunkIndex:0})");
+assert.equal(linked.run("results[0].audioPlays"), 1);
+assert.equal(linked.run("results[0].chunkPlays"), 1);
+linked.nodes["next-btn"].click();
+assert.equal(storage.get("english-dictation-progress-listening-v1"), checkpoint);
 
 const quiz = page("grammar-quiz.html", "grammar-quiz.js");
 quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); quizItemLookup = new Map(allQuizItems.map(q => [q.id, q])); bindQuizEvents()`);

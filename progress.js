@@ -87,5 +87,8 @@ function createProgress(activity, validate, describe, resume) {
         pending = null;
         resume(data);
     });
-    return { save, clear, offer, allowNew };
+    function resumeQuestion(id) {
+        if (pending && pending.ids[pending.index] === id) document.getElementById("resume-btn").click();
+    }
+    return { save, clear, offer, allowNew, resumeQuestion };
 }

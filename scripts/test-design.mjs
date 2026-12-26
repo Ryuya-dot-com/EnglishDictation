@@ -35,7 +35,7 @@ for (const [foreground, background, min = 4.5] of [
     assert.ok(ratio >= min, foreground + " / " + background + " = " + ratio);
 }
 
-const pages = ["index.html", "grammar-quiz.html", "markdown-viewer.html"].map(read);
+const pages = ["index.html", "words.html", "grammar-quiz.html", "markdown-viewer.html"].map(read);
 const shared = html => html.match(/<header[\s\S]*?<\/header>/)[0].replace(' aria-current="page"', "");
 for (const html of pages) {
     assert.equal(shared(html), shared(pages[0]));

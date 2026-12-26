@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>English Dictation Studio</title>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     <a href="#main" class="skip-link">本文へ移動</a>
@@ -13,6 +13,7 @@
             <span class="brand" lang="en"><svg class="icon" aria-hidden="true"><use href="icons.svg#sound"/></svg>English Dictation Studio</span>
             <nav aria-label="メイン">
                 <a href="index.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="icons.svg#home"/></svg>ホーム</a>
+                <a href="words.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#book"/></svg>単語・フレーズ</a>
                 <a href="grammar-quiz.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#check"/></svg>文法チェック</a>
                 <a href="markdown-viewer.html"><svg class="icon" aria-hidden="true"><use href="icons.svg#books"/></svg>学習資料</a>
             </nav>
@@ -20,6 +21,7 @@
     </header>
     <main class="wrap" id="main" tabindex="-1">
         <p id="save-notice" class="save-notice" role="status" hidden></p>
+        <p id="word-notice" class="save-notice" role="status" hidden></p>
         <div id="setup-screen" class="screen active">
             <div class="banner listening">
                 <h1 id="setup-heading" tabindex="-1">リスニング練習</h1>
@@ -31,7 +33,7 @@
             <section id="trial-panel" class="panel session-offer">
                 <div>
                     <h2>はじめての練習</h2>
-                    <p class="help" id="trial-note">短い英文の空欄に1語を入力します。開始すると、音声がゆっくり流れます。</p>
+                    <p class="help" id="trial-note">単語 → 短いフレーズ → 英文の順に書き取ります。開始すると0.75倍速で音声が流れます。</p>
                 </div>
                 <button id="trial-btn" class="primary-btn" type="button" aria-describedby="trial-note" disabled><svg class="icon" aria-hidden="true"><use href="icons.svg#play"/></svg>まずは3問試す</button>
             </section>
@@ -43,6 +45,17 @@
                 <div class="offer-actions">
                     <button type="button" class="primary-btn" id="resume-btn">続きから再開</button>
                     <button type="button" class="ghost-btn" id="restart-btn">新しく始める</button>
+                </div>
+            </section>
+            <section class="panel session-offer" id="today-panel" hidden>
+                <div>
+                    <h2>今日の復習</h2>
+                    <p class="help" id="today-note"></p>
+                </div>
+                <div class="offer-actions">
+                    <a id="today-words" class="resource-link secondary-btn" href="words.html?filter=due"></a>
+                    <button id="today-listening" class="secondary-btn" type="button"></button>
+                    <a id="today-grammar" class="resource-link secondary-btn" href="grammar-quiz.html?review=missed"></a>
                 </div>
             </section>
             <div class="setup-layout">
@@ -248,6 +261,21 @@
                     <button id="feedback-audio-btn" class="secondary-btn answer-replay-btn" type="button">全文を聞く</button>
                 </div>
 
+                <div class="playback-controls">
+                    <select id="playback-speed" aria-label="再生速度">
+                        <option value="0.75">0.75倍速</option>
+                        <option value="0.9">0.9倍速</option>
+                        <option value="1" selected>1倍速</option>
+                    </select>
+                    <button id="repeat-btn" type="button" class="ghost-btn" aria-pressed="false">反復オフ</button>
+                    <button id="stop-btn" type="button" class="ghost-btn">停止</button>
+                </div>
+                <p id="playback-note" class="help" role="status"></p>
+                <details id="feedback-chunk-practice" class="chunk-practice hidden">
+                    <summary>区切って聞く</summary>
+                    <p id="feedback-chunk-summary" class="feedback-summary"></p>
+                    <div id="feedback-chunk-buttons" class="chunk-buttons"></div>
+                </details>
                 <div id="feedback-columns" class="feedback-columns">
                     <div class="feedback-block">
                         <span id="feedback-correct-label" class="feedback-label">正解</span>
@@ -271,6 +299,7 @@
                         <div id="feedback-user-diff" class="diff-tokens"></div>
                     </div>
                 </div>
+                <section id="feedback-words" aria-label="この例文の単語・フレーズ"></section>
                 <p id="feedback-tip-text" class="feedback-tip guidance"></p>
                 <p id="feedback-next-step" class="feedback-next-step guidance"></p>
                 <details id="self-evaluation">
@@ -282,11 +311,6 @@
                             <button id="shadowing-again-btn" class="after-btn" aria-pressed="false" type="button">もう一度練習</button>
                         </div>
                     </div>
-                </details>
-                <details id="feedback-chunk-practice" class="chunk-practice hidden">
-                    <summary>フレーズ反復</summary>
-                    <p id="feedback-chunk-summary" class="feedback-summary"></p>
-                    <div id="feedback-chunk-buttons" class="chunk-buttons"></div>
                 </details>
                 <details id="shadowing-recording-panel" class="recording-panel hidden">
                     <summary>録音と聞き返し</summary>
@@ -394,7 +418,8 @@
             <button id="review-cancel" type="button" class="ghost-btn">キャンセル</button>
         </div>
     </dialog>
-    <script src="progress.js?v=6"></script>
-    <script src="script.js?v=7"></script>
+    <script src="progress.js?v=8"></script>
+    <script src="learning-tools.js?v=8"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>
