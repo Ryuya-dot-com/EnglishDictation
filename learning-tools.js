@@ -140,7 +140,18 @@ function saveLabel(term) {
     return wordRecord(term).saved ? "保存済み" : "保存";
 }
 
+// Exact tokens shared with the original listening collection.
+const rootTerms = new Set("achievement affordable appointment beautiful bicycle careful carefully careless doctor express fluently important impossible impressive interview lecture mistake native paragraph player presentation project pronunciation quickly quietly relationship report review rewrite runner science scientist softly speaker submit succeed support teacher unexpected uniform unsure useful vital".split(" "));
+
+function rootLinks(question) {
+    const tokens = new Set(question.en.toLowerCase().match(/[a-z]+/g));
+    return [...tokens].filter(word => rootTerms.has(word)).map(word =>
+        '<a class="secondary-btn resource-link" href="../EnglishWordRoots/#word/' + word + '"><span lang="en">'
+        + word + '</span> の語源を見る</a>').join("");
+}
+
 function wordLink(question, item) {
+    if (question.rootWord) return "../EnglishWordRoots/#word/" + question.rootWord;
     return "words.html?term=" + encodeURIComponent(item.term) + "&q=" + encodeURIComponent(question.id);
 }
 
@@ -162,11 +173,13 @@ function stopModelAudio() {
 
 async function playModel(question, segment, speed, loop = false) {
     stopModelAudio();
-    const src = "audio/" + question.id + ".mp3";
+    const src = question.rootWord
+        ? "../EnglishWordRoots/audio/" + question.rootWord + (segment ? "" : "-ex") + ".mp3"
+        : "audio/" + question.id + ".mp3";
     const audio = new Audio();
     currentAudioElement = audio;
     try {
-        if (segment) {
+        if (segment && !question.rootWord) {
             if (decodedModel?.src !== src) decodedModel = { src, buffer: decodeModelAudio(src) };
             const buffer = await decodedModel.buffer;
             if (audio !== currentAudioElement) return false;

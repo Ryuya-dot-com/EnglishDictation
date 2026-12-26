@@ -260,6 +260,41 @@ assert.equal(linked.run("results[0].chunkPlays"), 1);
 linked.nodes["next-btn"].click();
 assert.equal(storage.get("english-dictation-progress-listening-v1"), checkpoint);
 
+// The companion lesson passes only a headword and a completion flag back for review.
+const roots = listening(storage);
+roots.run(`const centipede = rootExample({word:"centipede", ja:"ムカデ", cue:"百の足", example:"A centipede hid under a stone."});
+    linkedWordUrl = wordLink(centipede);
+    startSession([centipede])`);
+assert.equal(roots.run("linkedWordUrl"), "../EnglishWordRoots/#word/centipede");
+await roots.run("playAudio()");
+assert.equal(roots.run("currentAudioElement.src"), "../EnglishWordRoots/audio/centipede-ex.mp3");
+roots.nodes["type-input"].value = "A centipede hid under a stone.";
+roots.nodes["type-input"].input({});
+assert.match(roots.nodes["feedback-words"].innerHTML, /#word\/centipede/);
+await roots.run("playModel(centipede,centipede.learning[0],1)");
+assert.equal(roots.run("currentAudioElement.src"), "../EnglishWordRoots/audio/centipede.mp3");
+roots.nodes["next-btn"].click();
+const rootReview = "english-word-roots-listening-v1";
+assert.deepEqual(JSON.parse(storage.get(rootReview)), {centipede:true});
+roots.run("rememberRootResult({question:centipede,isCorrect:false})");
+assert.deepEqual(JSON.parse(storage.get(rootReview)), {centipede:false});
+assert.equal(storage.get("english-dictation-progress-listening-v1"), checkpoint);
+assert.equal(roots.run('rootLinks({en:"Teachers are here."})'), "");
+assert.match(roots.run('rootLinks({en:"The teacher is here."})'), /#word\/teacher/);
+
+const companion = new URL("../../EnglishWordRoots/catalog.json",import.meta.url);
+if (fs.existsSync(companion)) {
+    const words = JSON.parse(fs.readFileSync(companion,"utf8")).words;
+    const vocabulary = new Set(data.flatMap(q => q.en.toLowerCase().match(/[a-z]+/g)));
+    const overlap = words.map(w=>w.word).filter(w=>vocabulary.has(w)).sort();
+    assert.deepEqual(Array.from(roots.run("[...rootTerms]")).sort(),overlap);
+    for (const w of words) {
+        const item = roots.run("rootExample(" + JSON.stringify(w) + ")");
+        assert.equal(item.learning[0].text.toLowerCase(),w.word);
+    }
+    console.log(words.length, "linked sentences and", overlap.length, "shared terms OK");
+}
+
 const quiz = page("grammar-quiz.html", "grammar-quiz.js");
 quiz.run(`allQuizItems = parseQuizMarkdown(${JSON.stringify(read("docs/grammar-review-quiz.md"))}); quizItemLookup = new Map(allQuizItems.map(q => [q.id, q])); bindQuizEvents()`);
 const categories = [...new Set(data.map(q => q.category))];

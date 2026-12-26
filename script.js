@@ -326,6 +326,45 @@ document.getElementById("trial-btn").addEventListener("click", () => {
     startSession(queue);
 });
 
+function rootExample(entry) {
+    const text = entry.example.match(new RegExp("\\b" + entry.word + "\\b", "i"))[0];
+    return {
+        id: "roots-" + entry.word, rootWord: entry.word, en: entry.example,
+        ja: "注目語の意味　" + entry.ja, category: "語源の例文", explanation: entry.cue,
+        difficulty: deriveDifficulty(entry.example), wordCount: countWords(entry.example),
+        learning: [{ term: entry.word, text, meaning: entry.ja }]
+    };
+}
+
+async function loadRootExample(word) {
+    try {
+        const response = await fetch("../EnglishWordRoots/catalog.json?v=1");
+        if (!response.ok) throw new Error("Vocabulary unavailable");
+        const data = await response.json();
+        const entry = data.words.find(e => e.word === word && /^[a-z]+$/.test(e.word));
+        if (entry) return rootExample(entry);
+    } catch {
+        // A failed request for the companion site must not block the original lessons.
+    }
+    const notice = document.getElementById("word-notice");
+    notice.hidden = false;
+    notice.innerHTML = '語源の例文を開けませんでした。<a class="resource-link ghost-btn" href="../EnglishWordRoots/#words">単語一覧に戻る</a>';
+    return null;
+}
+
+function rememberRootResult(result) {
+    const key = "english-word-roots-listening-v1";
+    try {
+        const updates = JSON.parse(window.localStorage.getItem(key) || "{}");
+        updates[result.question.rootWord] = result.isCorrect;
+        window.localStorage.setItem(key, JSON.stringify(updates));
+    } catch {
+        const notice = document.getElementById("word-notice");
+        notice.hidden = false;
+        notice.textContent = "このブラウザでは語源の復習に結果を保存できません。";
+    }
+}
+
 window.onload = async () => {
     try {
         const response = await fetch("questions.json?v=8");
@@ -341,6 +380,8 @@ window.onload = async () => {
         studyHistory = loadStudyHistory();
         mistakeBank = loadMistakeBank().filter((entry) => questionLookup.has(entry.questionId) || isGrammarQuizEntry(entry));
 
+        const params = new URLSearchParams(window.location.search);
+        const root = params.has("root") ? await loadRootExample(params.get("root")) : null;
         populateCategoryOptions();
         document.getElementById("collection-count").textContent = `全${allQuestions.length}問`;
         document.getElementById("collection-category").textContent = `${new Set(allQuestions.map(q => q.category)).size}カテゴリ`;
@@ -349,17 +390,17 @@ window.onload = async () => {
         renderStudyDashboard();
         document.getElementById("trial-btn").disabled = trialQuestions().length < 3;
         const pending = lessonProgress.offer();
-        const params = new URLSearchParams(window.location.search);
-        const example = questionLookup.get(params.get("example"));
+        const example = root || questionLookup.get(params.get("example"));
         const item = example?.learning.find(entry => entry.term === params.get("term"));
-        if (item) {
+        if (root || item) {
             // A one-sentence detour must never replace a pending lesson.
             params.delete("example");
             params.set("q", example.id);
-            linkedWordUrl = "words.html?" + params;
+            linkedWordUrl = root ? wordLink(root) : "words.html?" + params;
             settings = { ...trialSettings(), count: 1, speed: 0.9, category: example.category, review: undefined };
-            elements.homeBtn.textContent = "単語・フレーズに戻る";
-            elements.retryBtn.textContent = "単語・フレーズに戻る";
+            const label = root ? "語源カードに戻る" : "単語・フレーズに戻る";
+            elements.homeBtn.textContent = label;
+            elements.retryBtn.textContent = label;
             startSession([example]);
         } else if (params.has("resume")) {
             history.replaceState(null, "", "index.html");
@@ -1765,7 +1806,9 @@ function finalizeQuestion(status) {
     const state = currentQuestionState;
     const answer = settings.mode === "shadowing" ? "" : elements.typeInput.value.trim();
     const result = makeResult(state.question, state, status, answer, Date.now() - state.startedAt);
-    if (!isShadowingResult(result) && (result.audioPlays >= 2 || result.needsReview)) {
+    if (result.question.rootWord) {
+        rememberRootResult(result);
+    } else if (!isShadowingResult(result) && (result.audioPlays >= 2 || result.needsReview)) {
         const question = result.question;
         const target = " " + normalizeForProgress(result.targetText) + " ";
         const answer = " " + normalizeForProgress(result.userAnswer) + " ";
@@ -2037,7 +2080,7 @@ function showResult() {
     document.getElementById("review-memo").hidden = !reviewCount;
     screens.result.querySelectorAll("details").forEach(panel => panel.open = false);
 
-    updateMistakeBankFromResults(results);
+    if (!results[0].question.rootWord) updateMistakeBankFromResults(results);
     studyHistory = [sessionSummary, ...studyHistory].slice(0, MAX_HISTORY_ITEMS);
     persistMistakeBank();
     persistStudyHistory();
@@ -2488,6 +2531,7 @@ function getHintText(question, level) {
 }
 
 function buildShadowingChunks(question) {
+    if (question.rootWord) return [];
     const words = question.en.split(/\s+/);
     const breaks = [{ after: 0, time: 0 }, ...(question.phraseBreaks || [])];
     return breaks.map((point, index) => ({
@@ -2548,6 +2592,14 @@ function shuffleArray(items) {
 
 const feedbackWords = document.getElementById("feedback-words");
 function renderFeedbackWords(question) {
+    if (question.rootWord) {
+        const item = question.learning[0];
+        feedbackWords.innerHTML = '<h3>注目語</h3><p><strong lang="en">' + escapeHtml(item.term)
+            + '</strong>　' + escapeHtml(item.meaning) + '</p><div class="word-actions">'
+            + '<button type="button" class="secondary-btn" data-listen="0">単語を聞く</button>'
+            + '<a class="resource-link ghost-btn" href="' + wordLink(question) + '">語源を復習する</a></div>';
+        return;
+    }
     feedbackWords.innerHTML = "<h3>この例文の単語・フレーズ</h3>" + question.learning.map((item, index) => {
         const term = escapeHtml(item.term);
         const record = wordRecord(item.term);
@@ -2568,7 +2620,7 @@ function renderFeedbackWords(question) {
             + '<button type="button" class="ghost-btn" data-save="' + index + '" aria-pressed="' + Boolean(record.saved)
             + '" aria-label="' + saveLabel(item.term) + '　' + term + '">' + saveLabel(item.term) + '</button>'
             + '<a class="resource-link ghost-btn" href="' + url + '" aria-label="練習　' + term + '">練習</a></div></div>';
-    }).join("");
+    }).join("") + rootLinks(question);
 }
 feedbackWords.addEventListener("click", event => {
     const button = event.target.closest("button");

@@ -182,6 +182,8 @@ function showDetail(entry, id, from, update = true) {
     if (update) history.replaceState(history.state, "", "words.html?" + params);
     params.delete("q");
     params.set("example", q.id);
+    byId("root-links").innerHTML = rootLinks(q);
+    byId("root-links").hidden = !byId("root-links").childElementCount;
     byId("dictate").href = "index.html?" + params;
     setTest(false);
     renderRating();
