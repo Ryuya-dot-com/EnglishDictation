@@ -62,6 +62,8 @@ async function initGrammarQuiz() {
 
         const markdown = await response.text();
         allQuizItems = parseQuizMarkdown(markdown);
+        document.getElementById("quiz-collection-count").textContent = `全${allQuizItems.length}問`;
+        document.getElementById("quiz-collection-category").textContent = "4択問題";
         quizItemLookup = new Map(allQuizItems.map((item) => [item.id, item]));
         populateSectionOptions();
         populateCategoryOptions();
@@ -70,6 +72,7 @@ async function initGrammarQuiz() {
         maybeStartStoredQuizReview();
     } catch (error) {
         console.error(error);
+        document.getElementById("quiz-collection-count").textContent = "読み込みエラー";
         quizElements.startBtn.disabled = true;
         quizElements.setupStatus.textContent = "問題を読み込めませんでした。通信を確認し、ページを再読み込みしてください。";
     }
@@ -285,6 +288,8 @@ function updateQuizSetupStatus() {
     syncQuizCustomCountControl();
 
     const settings = readQuizSettings();
+    document.getElementById("quiz-section-value").textContent = settings.section === "all" ? "" : settings.section;
+    document.getElementById("quiz-category-value").textContent = settings.category === "all" ? "" : settings.category;
     const pool = getFilteredQuizItems(settings);
     const requestedCount = readQuizQuestionCount(settings);
     const count = getQuizEffectiveQuestionCount(settings, pool.length);
@@ -370,14 +375,18 @@ function renderQuizQuestion() {
     }
 
     currentAnsweredIndex = null;
-    quizElements.progressText.textContent = `問題: ${currentQuizIndex + 1} / ${quizQueue.length}`;
+    quizElements.progressText.textContent = `問題 ${currentQuizIndex + 1} / ${quizQueue.length}`;
+    const progress = document.getElementById("quiz-progress");
+    progress.max = quizQueue.length;
+    progress.value = currentQuizIndex + 1;
     quizElements.sectionBadge.textContent = item.section;
     quizElements.categoryBadge.textContent = item.category;
     quizElements.scoreText.textContent = `正解: ${quizResults.filter((result) => result.isCorrect).length}問`;
     quizElements.remainingText.textContent = `残り: ${quizQueue.length - currentQuizIndex}問`;
-    quizElements.instruction.textContent = `${item.category} の見分け方を確認してください。`;
+    quizElements.instruction.textContent = item.question.includes("入らない") ? "入らないものを一つ選んでください。" : "最も適切なものを一つ選んでください。";
     quizElements.questionText.textContent = item.question;
-    quizElements.liveFeedback.textContent = item.question.includes("入らない") ? "入らないものを一つ選んでください。" : "最も適切なものを一つ選んでください。";
+    quizElements.questionText.lang = /[ぁ-んァ-ヶ一-龯]/.test(item.question) ? "ja" : "en";
+    quizElements.liveFeedback.textContent = "";
     quizElements.feedbackPanel.classList.add("hidden");
     quizElements.options.innerHTML = "";
 
@@ -385,10 +394,15 @@ function renderQuizQuestion() {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "secondary-btn quiz-option-btn";
-        button.innerHTML = `<strong>${index + 1}.</strong><span>${escapeHtml(option)}</span>`;
+        button.lang = /[ぁ-んァ-ヶ一-龯]/.test(option) ? "ja" : "en";
+        button.innerHTML = `<strong>${index + 1}</strong><span>${escapeHtml(option)}</span>`;
         button.addEventListener("click", () => submitQuizAnswer(index));
         quizElements.options.appendChild(button);
     });
+    if (currentQuizIndex > 0) {
+        window.scrollTo(0, 0);
+        quizElements.questionText.focus();
+    }
 }
 
 function submitQuizAnswer(selectedIndex) {
@@ -424,6 +438,8 @@ function submitQuizAnswer(selectedIndex) {
     quizElements.pointText.textContent = item.explanation;
     quizElements.nextBtn.textContent = currentQuizIndex === quizQueue.length - 1 ? "結果を見る" : "次の問題へ";
     quizElements.feedbackPanel.classList.remove("hidden");
+    quizElements.feedbackTitle.focus({ preventScroll: true });
+    quizElements.feedbackPanel.scrollIntoView({ block: "nearest" });
 }
 
 function goToNextQuizQuestion() {
@@ -462,8 +478,8 @@ function renderQuizResults() {
         card.className = "review-card is-clean";
         card.innerHTML = `
             <div class="review-header">
-                <h4>復習候補はありません</h4>
-                <span class="review-priority">All Correct</span>
+                <h3>復習候補はありません</h3>
+                <span class="review-priority">全問正解</span>
             </div>
             <p>選んだ問題はすべて正解です。</p>
         `;
@@ -474,7 +490,7 @@ function renderQuizResults() {
             card.className = "review-card";
             card.innerHTML = `
                 <div class="review-header">
-                    <h4>${escapeHtml(item.category)}</h4>
+                    <h3>${escapeHtml(item.category)}</h3>
                     <span class="review-priority">${escapeHtml(item.section)}</span>
                 </div>
                 <p class="review-diff">${escapeHtml(item.question)}</p>
@@ -591,6 +607,8 @@ function showQuizScreen(screenName) {
     Object.values(quizScreens).forEach((screen) => screen.classList.remove("active"));
     quizScreens[screenName].classList.add("active");
     window.scrollTo(0, 0);
+    if (screenName === "play") quizElements.questionText.focus();
+    else document.getElementById(`quiz-${screenName}-heading`).focus({ preventScroll: true });
 }
 
 function shuffleArray(items) {

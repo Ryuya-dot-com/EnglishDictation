@@ -10,7 +10,8 @@ function page(html, script) {
     const element = () => ({
         classList: { add() {}, remove() {}, toggle() {} },
         addEventListener(type, fn) { this[type] = fn; },
-        appendChild() {}, focus() {}, scrollIntoView() {}, querySelectorAll() { return []; }
+        appendChild() {}, focus() { this.focused = true; }, scrollIntoView() {}, querySelectorAll() { return []; },
+        setAttribute(key, value) { this[key] = value; }
     });
     const nodes = Object.fromEntries([...read(html).matchAll(/ id="([^"]+)"/g)]
         .map(([, id]) => [id, { ...element(), parentElement: element() }]));
@@ -27,6 +28,13 @@ function page(html, script) {
 
 const { run, nodes } = page("index.html", "script.js");
 run("allQuestions = prepareQuestions(data).questions");
+nodes["setting-mode"].elements = { mode: { value: "shadowing" } };
+nodes["setting-count"].value = "10";
+nodes["setting-mode"].change();
+assert.equal(nodes["setting-type"].disabled, true);
+nodes["setting-mode"].elements.mode.value = "practice";
+nodes["setting-mode"].change();
+assert.equal(nodes["setting-type"].disabled, false);
 for (const [i, q] of data.entries()) {
     const parts = run(`buildShadowingChunks(data[${i}])`);
     assert.equal(parts.map(x => x.text).join(" "), q.en);
@@ -64,6 +72,8 @@ for (const [i, outcome] of ["first", "replay", "hint", "reference", "incorrect"]
         field.input({ target: field });
     }
     assert.equal(run("results.at(-1).outcome"), outcome);
+    assert.equal(nodes.progress.value, i + 1);
+    assert.equal(nodes["question-feedback-title"].focused, true);
     await run("playAudio()");
     assert.equal(run("results.at(-1).audioPlays"), i === 1 ? 3 : 1);
     nodes["next-btn"].click();
@@ -80,6 +90,7 @@ nodes["shadowing-finish-btn"].click();
 assert.equal(run("results[0].needsReview"), false);
 assert.equal(nodes["feedback-diff-text"].textContent, "");
 nodes["shadowing-again-btn"].click();
+assert.equal(nodes["shadowing-again-btn"]["aria-pressed"], "true");
 assert.equal(run("results[0].needsReview"), true);
 
 const quiz = page("grammar-quiz.html", "grammar-quiz.js");
@@ -99,5 +110,6 @@ for (const category of categories) {
     assert.equal(quiz.run("quizQueue[0].options.length"), 4);
     quiz.run("submitQuizAnswer(quizQueue[0].correctIndex); goToNextQuizQuestion()");
     assert.equal(quiz.nodes["quiz-result-accuracy"].textContent, "100%");
+    assert.equal(quiz.nodes["quiz-result-heading"].focused, true);
 }
 console.log(`Passed learning flows and all ${categories.length} grammar categories.`);

@@ -26,9 +26,10 @@ python3 -m http.server 8000
 ```bash
 node scripts/validate-questions.mjs
 node scripts/test-learning.mjs
+node scripts/test-design.mjs
 ```
 
-問題の空欄、解説、音源、フレーズの境界、採点の内訳、文法チェックの出題と採点を確認できます。
+問題の空欄、解説、音源、フレーズの境界、採点の内訳、文法チェックの出題と採点を確認できます。画面の検査では余白、文字色と背景色のコントラスト、共通のナビゲーション、資料の表示構造も確認します。
 
 ## 教材を更新するとき
 
@@ -40,6 +41,7 @@ node scripts/test-learning.mjs
 
 ## 関連資料
 
+- [画面設計と検証基準（6つのデザインシステムの比較を含む）](docs/ui-design.md)
 - [文法の復習](docs/grammar-review.md)
 - [文法問題と解答](docs/grammar-review-quiz.md)
 - [文法の1問チェック](https://ryuya-dot-com.github.io/EnglishDictation/grammar-quiz.html)

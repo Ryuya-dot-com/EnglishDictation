@@ -195,6 +195,8 @@ window.onload = async () => {
         mistakeBank = loadMistakeBank().filter((entry) => questionLookup.has(entry.questionId) || isGrammarQuizEntry(entry));
 
         populateCategoryOptions();
+        document.getElementById("collection-count").textContent = `全${allQuestions.length}問`;
+        document.getElementById("collection-category").textContent = `${new Set(allQuestions.map(q => q.category)).size}カテゴリ`;
         syncModeDependentControls();
         updateSetupStatus();
         renderStudyDashboard();
@@ -205,6 +207,7 @@ window.onload = async () => {
 
     } catch (error) {
         elements.startBtn.disabled = true;
+        document.getElementById("collection-count").textContent = "読み込みエラー";
         elements.setupStatus.textContent = "問題を読み込めませんでした。通信を確認し、ページを再読み込みしてください。";
         console.error(error);
     }
@@ -217,7 +220,10 @@ Object.values(elements)
     });
 
 elements.settingCustomCount.addEventListener("input", updateSetupStatus);
-elements.settingMode.addEventListener("change", syncModeDependentControls);
+elements.settingMode.addEventListener("change", () => {
+    syncModeDependentControls();
+    updateSetupStatus();
+});
 
 elements.recommendedCategories.addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
@@ -227,6 +233,7 @@ elements.recommendedCategories.addEventListener("click", (event) => {
 
     elements.settingCategory.value = button.dataset.category;
     updateSetupStatus();
+    elements.settingCategory.focus();
 });
 
 elements.quickReviewActions.addEventListener("click", (event) => {
@@ -458,7 +465,7 @@ function prepareQuestions(rawQuestions) {
 function populateCategoryOptions() {
     const categories = [...new Set(allQuestions.map((question) => question.category))].sort((a, b) => a.localeCompare(b, "ja"));
 
-    elements.settingCategory.innerHTML = '<option value="all">すべてのカテゴリ</option>';
+    elements.settingCategory.innerHTML = '<option value="all">すべて</option>';
     categories.forEach((category) => {
         const option = document.createElement("option");
         option.value = category;
@@ -468,7 +475,7 @@ function populateCategoryOptions() {
 }
 
 function readSettings() {
-    const mode = elements.settingMode.value;
+    const mode = elements.settingMode.elements.mode.value;
     const type = mode === "shadowing" ? "sentence" : elements.settingType.value;
 
     return {
@@ -494,6 +501,13 @@ function updateSetupStatus() {
     elements.settingCustomCount.max = String(Math.max(allQuestions.length, 1));
 
     const nextSettings = readSettings();
+    document.getElementById("setting-category-value").textContent = nextSettings.category === "all" ? "" : nextSettings.category;
+    const shadowing = nextSettings.mode === "shadowing";
+    document.getElementById("guide-title").textContent = shadowing ? "音読の進め方" : "採点について";
+    elements.modeGuide.textContent = shadowing
+        ? "英文を表示すると、フレーズごとに再生できます。お手本に続けて音読し、自己評価を選びます。録音は任意です。"
+        : (nextSettings.mode === "test" ? "集中モードでは文法カテゴリや語数を伏せます。" : "") +
+          "ヒントなし正答率は、音声を聞き、英語のヒントや解答を見ずに正答した問題の割合です。日本語訳の表示や打ち直しは採点に影響しません。";
     const pool = getFilteredQuestionPool(nextSettings);
     const count = getEffectiveQuestionCount(nextSettings.count, pool.length);
 
@@ -514,10 +528,6 @@ function updateSetupStatus() {
     const validationNotice = validationIssues.length > 0
         ? ` / データ注意 ${validationIssues.length}件`
         : "";
-    elements.modeGuide.textContent = nextSettings.mode === "shadowing"
-        ? "全文を聞き、必要に応じて英文を表示してフレーズを選べます。音読後に自己評価を選びます。録音は任意です。"
-        : "ヒントなし正答率は、音声を再生し、英語のヒントや解答を見ずに正答した問題の割合です。日本語訳の表示と入力中の修正は採点に影響しません。";
-
     elements.startBtn.disabled = pool.length === 0;
     elements.setupStatus.textContent = pool.length === 0
         ? `条件に合う問題がありません${validationNotice}。カテゴリや難易度を見直してください。`
@@ -525,7 +535,7 @@ function updateSetupStatus() {
 }
 
 function syncModeDependentControls() {
-    const isShadowing = elements.settingMode.value === "shadowing";
+    const isShadowing = elements.settingMode.elements.mode.value === "shadowing";
     if (isShadowing) {
         elements.settingType.value = "sentence";
     }
@@ -816,7 +826,7 @@ function startQuickReviewSession(action) {
 
 function applyQuickReviewDefaults(entries) {
     const shadowingCount = entries.filter((entry) => isShadowingEntry(entry)).length;
-    elements.settingMode.value = shadowingCount === entries.length ? "shadowing" : "practice";
+    elements.settingMode.elements.mode.value = shadowingCount === entries.length ? "shadowing" : "practice";
     elements.settingType.value = "sentence";
     syncModeDependentControls();
     settings = readSettings();
@@ -940,12 +950,16 @@ function loadQuestion() {
         isRecording: false
     };
 
-    elements.progressText.textContent = `問題: ${currentIndex + 1} / ${playQueue.length}`;
+    elements.progressText.textContent = `問題 ${currentIndex + 1} / ${playQueue.length}`;
+    const progress = document.getElementById("progress");
+    progress.max = playQueue.length;
+    progress.value = currentIndex + 1;
     elements.categoryBadge.textContent = metaHidden ? "カテゴリは回答後に表示" : question.category;
     elements.difficultyBadge.textContent = metaHidden ? "集中モード" : difficultyLabel(question.difficulty);
     elements.focusSummary.textContent = LISTENING_CUES[question.category] || "";
     elements.focusSummary.parentElement.classList.toggle("hidden", metaHidden || !elements.focusSummary.textContent);
     elements.jaText.textContent = question.ja;
+    elements.enDisplay.lang = settings.type === "blank" && !isShadowing ? "en" : "ja";
     elements.jaText.classList.toggle("hidden", settings.translation === "hide" || isShadowing);
     elements.enDisplay.textContent = isShadowing
         ? "音声を聞いて、声に出してみてください。"
@@ -992,10 +1006,9 @@ function loadQuestion() {
 
     playAudio();
 
-    if (!isShadowing) {
-        elements.typeInput.focus({ preventScroll: true });
-    }
     window.scrollTo(0, 0);
+    if (isShadowing) elements.progressText.focus({ preventScroll: true });
+    else elements.typeInput.focus();
 }
 
 let currentAudioElement = null;
@@ -1138,6 +1151,7 @@ function revealShadowingScript() {
     const state = currentQuestionState;
     if (!state || state.finalized) return;
     state.transcriptVisible = !state.transcriptVisible;
+    elements.enDisplay.lang = state.transcriptVisible ? "en" : "ja";
     if (state.transcriptVisible) state.scriptReveals += 1;
     elements.enDisplay.textContent = state.transcriptVisible ? state.question.en : "音声のみ";
     elements.jaText.classList.toggle("hidden", !state.transcriptVisible || settings.translation === "hide");
@@ -1419,7 +1433,7 @@ function renderShadowingChunkPractice(questionState) {
     elements.shadowingChunkSummary.textContent = questionState.chunkPlays > 0
         ? `フレーズ再生　計 ${questionState.chunkPlays} 回`
         : "聞きたい部分を選んでください。";
-    elements.shadowingChunkButtons.innerHTML = renderShadowingChunkButtons(
+    renderShadowingChunkButtons(elements.shadowingChunkButtons,
         questionState.shadowingChunks,
         questionState.chunkPlayCounts,
         questionState.activeChunkIndex
@@ -1438,15 +1452,17 @@ function renderFeedbackChunkPractice(result) {
     elements.feedbackChunkSummary.textContent = result.chunkPlays > 0
         ? `フレーズ反復は ${result.chunkPlays} 回です。`
         : "全文ではなく、言いにくいフレーズだけを選んで再生できます。";
-    elements.feedbackChunkButtons.innerHTML = renderShadowingChunkButtons(
+    renderShadowingChunkButtons(elements.feedbackChunkButtons,
         result.shadowingChunks,
         result.chunkPlayCounts || [],
         result.activeChunkIndex
     );
 }
 
-function renderShadowingChunkButtons(chunks, counts, activeChunkIndex) {
-    return chunks
+function renderShadowingChunkButtons(container, chunks, counts, activeChunkIndex) {
+    const focused = document.activeElement;
+    const focusIndex = focused?.parentElement === container ? focused.dataset.chunkIndex : null;
+    container.innerHTML = chunks
         .map((chunk, index) => {
             const playCount = Number(counts[index] || 0);
             return `
@@ -1456,11 +1472,12 @@ function renderShadowingChunkButtons(chunks, counts, activeChunkIndex) {
                     data-chunk-index="${index}"
                 >
                     <strong>フレーズ ${index + 1}${playCount > 0 ? ` / ${playCount}回` : ""}</strong>
-                    <span>${escapeHtml(chunk.text)}</span>
+                    <span lang="en">${escapeHtml(chunk.text)}</span>
                 </button>
             `;
         })
         .join("");
+    if (focusIndex != null) container.children[focusIndex]?.focus({ preventScroll: true });
 }
 
 function answersMatch(input, target) {
@@ -1537,6 +1554,7 @@ function finalizeQuestion(status) {
     elements.shadowingPanel.classList.add("hidden");
 
     showQuestionFeedback(result);
+    elements.questionFeedbackTitle.focus({ preventScroll: true });
     elements.questionFeedback.scrollIntoView({ block: "start" });
 }
 
@@ -1676,6 +1694,8 @@ function updateShadowingConfidence(confidence) {
 }
 
 function setShadowingButtonState(confidence) {
+    elements.shadowingGoodBtn.setAttribute("aria-pressed", String(confidence === "ready"));
+    elements.shadowingAgainBtn.setAttribute("aria-pressed", String(confidence === "again"));
     elements.shadowingGoodBtn.classList.toggle("is-active", confidence === "ready");
     elements.shadowingAgainBtn.classList.toggle("is-active", confidence === "again");
     elements.shadowingAgainBtn.classList.toggle("is-warning", confidence === "again");
@@ -1765,7 +1785,7 @@ function renderReviewList() {
     if (reviewItems.length === 0) {
         elements.reviewList.innerHTML = `
             <div class="review-card is-clean">
-                <h4>復習候補はありません</h4>
+                <h3>復習候補はありません</h3>
             </div>
         `;
         return;
@@ -1782,13 +1802,12 @@ function renderReviewList() {
             return `
                 <div class="review-card">
                     <div class="review-header">
-                        <h4>${escapeHtml(result.question.category)} / ${escapeHtml(difficultyLabel(result.question.difficulty))}</h4>
+                        <h3>${escapeHtml(result.question.category)} / ${escapeHtml(difficultyLabel(result.question.difficulty))}</h3>
                         <span class="review-priority">${escapeHtml(analysis.priorityLabel)}</span>
                     </div>
-                    <p><strong>全文</strong>　${escapeHtml(result.question.en)}</p>
+                    <p><strong>全文</strong>　<span lang="en">${escapeHtml(result.question.en)}</span></p>
                     ${result.type === "blank" ? `<p><strong>空欄</strong>　${escapeHtml(result.targetText)}</p>` : ""}
                     <p><strong>${shadowingMode ? "練習ログ" : "あなたの入力"}:</strong> ${escapeHtml(shadowingMode ? getShadowingPracticeLog(result) : result.userAnswer || "未入力")}</p>
-                    <div class="insight-tags">${renderInsightTags(analysis.tags)}</div>
                     ${answersMatch(result.targetText, result.userAnswer) ? "" : renderDiffVisualMarkup(diffVisual)}
                     <p>${escapeHtml(getReviewSummary(result))}</p>
                     <p class="guidance">${escapeHtml(advice)}</p>
@@ -2237,6 +2256,7 @@ function showScreen(screenName) {
     Object.values(screens).forEach((screen) => screen.classList.remove("active"));
     screens[screenName].classList.add("active");
     window.scrollTo(0, 0);
+    if (screenName !== "play") document.getElementById(`${screenName}-heading`).focus({ preventScroll: true });
 }
 
 function shuffleArray(items) {
